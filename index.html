@@ -517,7 +517,7 @@ function todayHTML() {
     const left = Math.ceil((START - midnight) / 86400000);
     return '<div class="h2"><div class="h2date">' + DOW[START.getDay()] + ' · ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + '</div>' +
       '<div class="h2unit">Plan not started · ' + ar(left) + ' days to go</div>' +
-      '<div class="h2hero"><b>0</b><div><span>Today's tasks</span><em>Starts ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
+      '<div class="h2hero"><b>0</b><div><span>Tasks for today</span><em>Starts ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
       '<div class="h2card"><div class="h2ct">First thing to do</div><div class="h2task"><div class="h2tt">Unit 1 · ' + WEEKS[0].unit.en + '</div>' +
       '<div class="h2lrow">' + linksHTML([{label:'Open the unit', href:'weeks/w1/index.html', title:'Unit 1'}]) + '</div></div></div>' +
       more + foot(0, 96, 0) + '</div>';
@@ -527,7 +527,7 @@ function todayHTML() {
     const nWeek = Math.floor(nextIdx / 6) + 1, nUnit = WEEKS[nWeek - 1].unit;
     return '<div class="h2"><div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + '</div>' +
       '<div class="h2unit">Rest day · no tasks today</div>' +
-      '<div class="h2hero"><b>0</b><div><span>Today's tasks</span><em>Friday off</em></div></div>' +
+      '<div class="h2hero"><b>0</b><div><span>Tasks for today</span><em>Friday off</em></div></div>' +
       '<div class="h2card"><div class="h2ct">Tomorrow, Saturday</div><div class="h2task"><div class="h2tt">Week review · Unit ' + ar(nUnit.n) + '</div>' +
       '<div class="h2tn latin">' + nUnit.en + '</div></div></div>' + more + foot(nextIdx, 96, 0) + '</div>';
   }
@@ -544,7 +544,7 @@ function todayHTML() {
     {id:'rev-gram', t:'Grammar', d:'20 min', n:'', l:[{label:'Unit ' + ar(u.n), href:'weeks/w' + u.n + '/index.html', title:'Unit ' + ar(u.n)}]},
     {id:'rev-shadow', t:'Shadowing', d:'30 min', n:'', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
     {id:'rev-speak', t:'Speaking out loud', d:'15 min', n:'Questions · ' + cap(wk.eslTopic), l:[{label:'Questions', href:wk.esl, title:'Questions · ' + cap(wk.eslTopic)}]},
-    {id:'rev-rec', t:'Your recording', d:'10 min', n:'Listen to your week-1 recording, then today's, back to back.', l:[]}
+    {id:'rev-rec', t:'Your recording', d:'10 min', n:'Listen to your week-1 recording, then the one from today, back to back.', l:[]}
   ] : [
     {id:'dalilk', t:'Dalilk English', d:'30 min', n:'From the minute you stopped at.', l:[{label:'Video', href:wk.dalilk, src:ytSrc(wk.dalilk), ext:ytWatch(wk.dalilk), title:'Dalilk English'}]},
     {id:'shadow', t:'Shadowing', d:'45 min', n:'5 min: review the hardest part.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
@@ -562,9 +562,9 @@ function todayHTML() {
       '</div>').join('');
   const goneLine = gone.length ? '<div class="h2gone"><span>cleared from the screen</span>' + gone.map(t => '<s>' + t.t + '</s>').join('') + '</div>' : '';
   const wordsBlock = info.review ? '' :
-    '<div class="h2words"><div class="h2ct">Today's words · ' + ar(day.words.length) + '</div>' +
+    '<div class="h2words"><div class="h2ct">Words for today · ' + ar(day.words.length) + '</div>' +
     '<div class="h2wgrid">' + day.words.slice(0, 8).map(w => '<a href="' + ygPage(w.w) + '" data-src="' + ygEmbed(w.w) + '" data-ext="' + ygPage(w.w) + '" data-title="' + w.w + '"><b class="latin">' + w.w + '</b><span>' + w.t + '</span></a>').join('') + '</div>' +
-    '<a class="h2l" href="?s=book">All today's words</a></div>';
+    '<a class="h2l" href="?s=book">All the words for today</a></div>';
   return '<div class="h2" id="h2home" data-day="' + midnight.toISOString().slice(0, 10) + '">' +
     '<div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · day ' + ar(info.idx) + ' of 96</div>' +
     '<div class="h2unit">Unit ' + ar(u.n) + ' <span class="latin">' + u.en + '</span></div>' +

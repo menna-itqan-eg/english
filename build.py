@@ -5,6 +5,31 @@ DATA = json.dumps({'weeks': d['weeks'], 'days': d['days']}, ensure_ascii=False, 
 import os as _os
 VPLAN = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'video_plan.json'), encoding='utf-8'))
 
+
+from datetime import date as _date, timedelta as _td
+_START = _date(2027,1,10)
+_DAYNAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']
+def _iso(d): return d.isoformat()
+_weeks = []
+for _i in range(52):
+    _s = _START + _td(days=7*_i)
+    _days = []
+    for _k in range(7):
+        _d = _s + _td(days=_k)
+        _days.append({'name': _DAYNAMES[_k], 'date': _iso(_d), 'rest': _k == 5, 'review': _k == 6})
+    _unit = ''
+    if _i < 16:
+        _unit = d['weeks'][_i]['unit']['en']
+    if _i < 16:
+        _phase = 1; _group = ''
+    else:
+        _phase = 2
+        _j = _i - 16
+        _group = 'مجموعة ' + str(_j // 9 + 1)
+    _weeks.append({'n': _i + 1, 'start': _iso(_s), 'end': _iso(_s + _td(days=6)),
+                   'days': _days, 'unit': _unit, 'phase': _phase, 'group': _group})
+YEARWEEKS = json.dumps(_weeks, ensure_ascii=False, separators=(',', ':'))
+
 HTML = r'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -156,6 +181,28 @@ h4.group:first-child{margin-top:0}
 .yr-dot.on{background:var(--gold)}
 .yr-meta{font-size:12px;color:var(--muted);width:100%;padding-right:17px}
 .yr-now{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px;margin-right:auto}
+
+
+/* year weeks */
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.wk>summary::-webkit-details-marker{display:none}
+.wn{width:28px;height:28px;border-radius:9px;background:var(--gold-wash);color:var(--gold-deep);font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.wmain{flex:1;min-width:0}
+.wmain b{display:block;font-size:14px;font-weight:600}
+.wsub{display:block;font-size:11.5px;color:var(--muted)}
+.wbadge{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;flex:0 0 auto}
+.wbadge.p1{background:var(--gold);color:#fff}
+.wbadge.p2{background:var(--gold-wash);color:var(--gold-deep)}
+.days{padding:0 12px 10px}
+.day{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--line-soft);font-size:13px}
+.day a{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.day .dn{font-weight:600;min-width:52px;font-size:12.5px}
+.day .dd{color:var(--muted);font-size:11.5px;min-width:64px}
+.day .dt{flex:1;color:var(--ink-2);font-size:12.5px}
+.day .chev{color:var(--muted)}
+.day.rest{opacity:.62}
+.day.exam .dt{color:var(--gold-deep);font-weight:600}
 
 /* exams */
 .exam{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:14px}
@@ -482,20 +529,32 @@ document.getElementById('s-today').innerHTML = todayHTML();
 document.getElementById('s-plan').innerHTML = planHTML();
 document.getElementById('s-video').innerHTML = videoHTML();
 
+const YW = __YW__;
+const DN = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','السبت'];
+const MON2 = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dLabel(iso){const d=new Date(iso+'T12:00:00');return ar(d.getDate())+' '+MON2[d.getMonth()];}
 function yearHTML(){
-  return '<section class="card hero"><h3>السنة كلها</h3>' +
-    '<p>من ١٠ يناير لـ ٣١ ديسمبر ٢٠٢٧، على مرحلتين. المرحلة الأولى بتتفصّل يوم بيوم هنا؛ المرحلة التانية خريطة، وتتفصّل قبل ما تبدأ.</p>' +
-    '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>المرحلة ١ · من A1 لـ B1</b><span class="yr-meta">١٠ يناير → ١ مايو ٢٠٢٧ · ١٦ أسبوع</span><span class="yr-now">انتي هنا</span></div>' +
-    '<div class="yr-row"><span class="yr-dot"></span><b>المرحلة ٢ · من B1 لـ C1</b><span class="yr-meta">مايو → ديسمبر ٢٠٢٧ · ٣٢ أسبوع</span></div></div></section>' +
-    '<section class="card"><h4 class="group">المرحلة ١ · بالتفصيل</h4><ul class="rows">' +
-    '<li><span class="num">١</span><span class="body"><b>١٦ وحدة، وحدة كل أسبوع</b><span class="note">الأحد للخميس كلمات وتمارين، الجمعة راحة، السبت مراجعة.</span></span></li>' +
-    '<li><span class="num">٢</span><span class="body"><b>كل وحدة ٥ أجزاء + امتحان</b><span class="note">قواعد، كلمات، درس ومحادثة، مهارات، فونتكس، وبعدهم امتحان قصير.</span></span></li>' +
-    '<li><span class="num">٣</span><span class="body"><b>آخر يوم: السبت ١ مايو ٢٠٢٧</b><span class="note">بعدها مراجعة أسبوع وامتحان مستوى قبل المرحلة التانية.</span></span></li></ul>' +
-    '<span class="links"><button type="button" class="btn solid" data-go="today">افتحي النهاردة</button> <button type="button" class="btn" data-go="plan">الخطة</button></span></section>' +
-    '<section class="card"><h4 class="group">المرحلة ٢ · الخريطة</h4><ul class="rows">' +
-    '<li><span class="num">١</span><span class="body"><b>الهدف: من B1 لـ C1</b><span class="note">نفس شكل الوحدة الأسبوعية: ٥ أجزاء + امتحان، بس المستوى أعلى والنص أطول.</span></span></li>' +
-    '<li><span class="num">٢</span><span class="body"><b>٣٢ أسبوع · مايو → ديسمبر ٢٠٢٧</b><span class="note">أربع مجموعات، كل مجموعة ٨ أسابيع، وفي آخر كل مجموعة امتحان مستوى.</span></span></li>' +
-    '<li><span class="num">٣</span><span class="body"><b>التفصيل اليومي قبل البداية</b><span class="note">كل مجموعة بتتفصّل يوم بيوم قبل ما تبدأ بأسبوعين على الأقل.</span></span></li></ul></section>';
+  const rows = YW.map(w => {
+    const badge = w.phase === 1 ? 'مرحلة ١' : 'مرحلة ٢';
+    const sub = w.phase === 1 ? (w.unit || 'مراجعة') : (w.group + ' · B1→C1');
+    const days = w.days.map(dd => {
+      if (dd.rest) return '<li class="day rest"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">راحة · مفيش مهام</span></li>';
+      if (w.phase === 1) {
+        const kind = dd.review ? 'مراجعة الأسبوع' : '٥ مهام';
+        return '<li class="day"><a href="?d=' + dd.date + '"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + kind + '</span><span class="chev">‹</span></a></li>';
+      }
+      return '<li class="day"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">قواعد · كلمات · درس · مهارات · فونتكس</span></li>';
+    }).join('');
+    return '<details class="wk"><summary><span class="wn">' + ar(w.n) + '</span>' +
+      '<span class="wmain"><b>أسبوع ' + ar(w.n) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + sub + '</span></span>' +
+      '<span class="wbadge p' + w.phase + '">' + badge + '</span></summary>' +
+      '<ul class="days">' + days + '<li class="day exam"><span class="dn">امتحان</span><span class="dd">آخر الأسبوع</span><span class="dt">امتحان قصير على الأسبوع</span></li></ul></details>';
+  }).join('');
+  return '<section class="card hero"><h3>السنة · ٥٢ أسبوع</h3>' +
+    '<p>كل أسبوع ٦ أيام شغل والجمعة راحة. افتحي أي أسبوع تشوفي أيامه ومهام كل يوم، وفي آخر كل أسبوع امتحان قصير.</p>' +
+    '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>المرحلة ١ · من A1 لـ B1</b><span class="yr-meta">١٠ يناير → ١ مايو ٢٠٢٧ · ١٦ أسبوع · تفصيل يوم بيوم</span><span class="yr-now">انتي هنا</span></div>' +
+    '<div class="yr-row"><span class="yr-dot"></span><b>المرحلة ٢ · من B1 لـ C1</b><span class="yr-meta">مايو ٢٠٢٧ → يناير ٢٠٢٨ · ٣٦ أسبوع · أسبوع بأسبوع</span></div></div></section>' +
+    '<section class="card"><h4 class="group">الأسابيع</h4>' + rows + '</section>';
 }
 document.getElementById('s-year').innerHTML = yearHTML();
 
@@ -518,6 +577,6 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
 '''
 
 GV = json.dumps([[g['w'],g['unit'],g['title'],g['level'],g['why'],g['id']] for g in VPLAN['grammar']], ensure_ascii=False, separators=(',',':'))
-out = HTML.replace('__DATA__', DATA).replace('__GV__', GV)
+out = HTML.replace('__DATA__', DATA).replace('__GV__', GV).replace('__YW__', YEARWEEKS)
 open('/workspace/gh-site/index.html','w',encoding='utf-8').write(out)
 print('written', len(out), 'bytes')

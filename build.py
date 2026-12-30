@@ -4,6 +4,8 @@ d = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
 DATA = json.dumps({'weeks': d['weeks'], 'days': d['days']}, ensure_ascii=False, separators=(',', ':'))
 import os as _os
 VPLAN = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'video_plan.json'), encoding='utf-8'))
+_READY = [n for n in range(1, 17) if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'weeks', 'w%d' % n, 'index.html'))]
+READY = json.dumps(_READY)
 
 
 from datetime import date as _date, timedelta as _td
@@ -328,7 +330,9 @@ const site = (label, url, title, solid) => {
   const blocked = Object.keys(BLOCKED).some(d => url.indexOf(d) > -1);
   return vbtn(label, { src: url, ext: url, title: title || label, solid: solid, blocked: blocked });
 };
-const unit = (n, label, solid) => vbtn(label, { src: 'units/u' + n + '/index.html', ext: 'units/u' + n + '/index.html', title: 'الوحدة ' + ar(n), solid: solid });
+const READY = __READY__;
+const unitHref = n => READY.indexOf(n) > -1 ? 'weeks/w' + n + '/index.html' : 'units/u' + n + '/index.html';
+const unit = (n, label, solid) => vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'الوحدة ' + ar(n), solid: solid });
 
 /* ---------- viewer ---------- */
 const viewEl = document.getElementById('view');
@@ -512,7 +516,7 @@ function siteHTML() {
 function bookHTML() {
   return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
     '<p class="sub">كل وحدة مفتوحة تفاعليًا: دوسي على أي كلمة تسمعي نطقها، والتمارين بتتصحح لوحدها.</p>' +
-    WEEKS.map(w => '<a class="linkrow" href="units/u' + w.w + '/index.html" data-src="units/u' + w.w + '/index.html" data-ext="units/u' + w.w + '/index.html" data-title="الوحدة ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span><span class="chev">‹</span></a>').join('') + '</section>' +
+    WEEKS.map(w => '<a class="linkrow" href="' + unitHref(w.w) + '" data-src="' + unitHref(w.w) + '" data-ext="' + unitHref(w.w) + '" data-title="الوحدة ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span><span class="chev">‹</span></a>').join('') + '</section>' +
     '<section class="card"><h4 class="group">كتاب الكلمات · ٨٠ يوم</h4>' +
     '<p class="sub">٢٠ كلمة كل يوم، منها ٧ لـ ٩ جديدة. كلمات النهاردة بتظهر في تبويب النهاردة.</p>' +
     '<ul class="rows">' + DAYS.map(d => '<li><span class="num">' + ar(d.d) + '</span><span class="body"><b>' + d.topic + '</b>' +
@@ -586,6 +590,6 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
 '''
 
 GV = json.dumps([[g['w'],g['unit'],g['title'],g['level'],g['why'],g['id']] for g in VPLAN['grammar']], ensure_ascii=False, separators=(',',':'))
-out = HTML.replace('__DATA__', DATA).replace('__GV__', GV).replace('__YW__', YEARWEEKS)
+out = HTML.replace('__DATA__', DATA).replace('__GV__', GV).replace('__YW__', YEARWEEKS).replace('__READY__', READY)
 open('/workspace/gh-site/index.html','w',encoding='utf-8').write(out)
 print('written', len(out), 'bytes')

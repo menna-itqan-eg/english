@@ -7,6 +7,7 @@ MAP = {
 'أول زمن ماضي، ونفس ترتيب السلسلة':'The first past tense, in the same order as the series',
 'يكمّل الماضي، وبيقارن بينه وبين الماضي البسيط':'Finishes the past and compares it with the past simple',
 'قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو لو حبت تزوّد شرح':'The quantity rule in the same order as the unit, plus a video for more',
+'قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو FEW/LITTLE لو حبت تزوّد':'The quantity rule in the same order as the unit, plus a FEW / LITTLE video for more',
 'آدم لأدوات التعريف، وبطء ووضوح في الكلام مع أمثلة كتير':'Adam on articles: slow, clear speech with many examples',
 'الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة':'The difference between the possessive adjective and pronoun, the same confusion as the unit',
 'قواعد المودالز العامة الأول، وبعدها فيديو':'General modal rules first, then a video',

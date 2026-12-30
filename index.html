@@ -146,11 +146,35 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
   .wrap{max-width:600px}
   .card{padding:22px}
 }
+
+/* in-page viewer */
+#view{position:fixed;inset:0;z-index:80;background:#FBF4E4;display:none;flex-direction:column;height:100dvh}
+#view.on{display:flex}
+.v-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(251,244,228,.97);backdrop-filter:blur(8px)}
+.v-title{flex:1;min-width:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-close,.v-ext{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--gold-deep);font:inherit;font-size:13px;padding:0 10px;cursor:pointer}
+.v-body{flex:1;min-height:0;position:relative;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.v-fallback{display:none;position:absolute;inset:0;padding:28px 22px;text-align:center;background:var(--paper)}
+.v-fallback .big{font-size:30px;color:var(--gold);margin-bottom:10px}
+.v-fallback p{font-size:14px;color:var(--ink-2);line-height:1.75;margin:0 0 16px}
+.v-fallback .btn{font-size:14px;padding:11px 18px}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
+  <div id="view" aria-hidden="true">
+  <div class="v-bar">
+    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <div class="v-title"></div>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+  </div>
+  <div class="v-body">
+    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text"></p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+  </div>
+</div>
+<div class="wrap">
     <div class="brandrow">
       <h1 class="brand">إنجليزي<small>خطة ١٦ أسبوع · من A1 لـ B1</small></h1>
       <div class="today-date" id="dateline"></div>
@@ -207,16 +231,80 @@ function dayInfo(dt){
   return { idx:i+1, week, pos, review, wordDay:(week-1)*5 + (pos+1), wk:WEEKS[week-1] };
 }
 
+/* ---------- helpers ---------- */
+const YT = u => {
+  const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  const t = String(u).match(/[?&]t=(\d+)/);
+  return { id: m ? m[1] : '', start: t ? +t[1] : 0 };
+};
+const ytSrc = u => { const { id, start } = YT(u); return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&modestbranding=1' + (start ? '&start=' + start : ''); };
+const ytWatch = u => 'https://www.youtube.com/watch?v=' + YT(u).id + (YT(u).start ? '&t=' + YT(u).start + 's' : '');
+const ygEmbed = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340';
+const ygPage = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
+
+const BLOCKED = { 'istoria.app': 1, 'quillbot.com': 1 };
+function vbtn(label, o) {
+  const attrs = ['data-src="' + (o.src || '') + '"', 'data-title="' + (o.title || label).replace(/"/g, '&quot;') + '"', 'data-ext="' + (o.ext || o.src || '') + '"'];
+  if (o.blocked) attrs.push('data-blocked="1"');
+  return '<button type="button" class="btn' + (o.solid ? ' solid' : '') + '" ' + attrs.join(' ') + '>' + label + '</button>';
+}
+const vid = (label, url, title, solid) => vbtn(label, { src: ytSrc(url), ext: ytWatch(url), title: title, solid });
+const site = (label, url, title, solid) => {
+  const blocked = Object.keys(BLOCKED).some(d => url.indexOf(d) > -1);
+  return vbtn(label, { src: url, ext: url, title: title || label, solid: solid, blocked: blocked });
+};
+const unit = (n, label, solid) => vbtn(label, { src: 'units/u' + n + '/index.html', ext: 'units/u' + n + '/index.html', title: 'الوحدة ' + ar(n), solid: solid });
+
+/* ---------- viewer ---------- */
+const viewEl = document.getElementById('view');
+function openView(d) {
+  const frame = viewEl.querySelector('iframe');
+  const fb = viewEl.querySelector('.v-fallback');
+  viewEl.querySelector('.v-title').textContent = d.title || '';
+  viewEl.querySelector('.v-ext').href = d.ext || d.src || '#';
+  const blocked = d.blocked === '1';
+  if (blocked) {
+    frame.style.display = 'none';
+    frame.removeAttribute('src');
+    fb.style.display = 'block';
+    fb.querySelector('.v-fb-text').textContent = 'الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.';
+    fb.querySelector('.v-fb-btn').href = d.ext || d.src;
+  } else {
+    fb.style.display = 'none';
+    frame.style.display = 'block';
+    frame.src = d.src;
+  }
+  viewEl.classList.add('on');
+  viewEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeView() {
+  viewEl.classList.remove('on');
+  viewEl.setAttribute('aria-hidden', 'true');
+  const frame = viewEl.querySelector('iframe');
+  frame.removeAttribute('src');
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-src]');
+  if (!b) return;
+  e.preventDefault();
+  openView(b.dataset);
+});
+document.getElementById('vclose').addEventListener('click', closeView);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
+
 /* ---------- today ---------- */
-function todayHTML(){
+function todayHTML() {
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const info = dayInfo(midnight);
   const ygCard = '<section class="card"><h3>YouGlish</h3>' +
-    '<p class="note">اكتبي أي كلمة إنجليزي، ونتايجها بتتفتح على يوجليش في تاب جديد.</p>' +
+    '<p class="note">اكتبي أي كلمة إنجليزي وشوفيها بتتقال في فيديوهات حقيقية.</p>' +
     '<div class="search"><input id="ygq" dir="ltr" inputmode="latin" placeholder="word" aria-label="كلمة إنجليزي">' +
-    '<a class="btn solid" id="yggo" target="_blank" rel="noopener" href="https://youglish.com">دوّري</a></div></section>';
-  const prog = (done) => '<section class="card"><div class="rowtop"><h3>تقدّمك</h3><span class="pill">' + ar(Math.round(done/96*100)) + '٪</span></div>' +
-    '<div class="prog"><i style="width:' + Math.round(done/96*100) + '%"></i></div>' +
+    '<button type="button" class="btn solid" id="yggo">دوّري</button></div>' +
+    '<p class="note" id="ygnote" style="margin-top:8px"></p></section>';
+  const prog = done => '<section class="card"><div class="rowtop"><h3>تقدّمك</h3><span class="pill">' + ar(Math.round(done / 96 * 100)) + '٪</span></div>' +
+    '<div class="prog"><i style="width:' + Math.round(done / 96 * 100) + '%"></i></div>' +
     '<div class="progmeta"><span>١٠ يناير</span><span>١ مايو</span></div></section>';
 
   if (!info && midnight < START) {
@@ -224,7 +312,7 @@ function todayHTML(){
     return '<section class="card hero"><div class="rowtop"><h2>الخطة لسه ما بدأتش</h2><span class="pill">فاضل ' + ar(left) + ' يوم</span></div>' +
       '<p class="meta">تبدأ ' + DOW[START.getDay()] + ' ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + ' · الوحدة ١</p>' +
       '<p class="unit-en latin">' + WEEKS[0].unit.en + '</p><p class="unit-ar">' + WEEKS[0].unit.ar + '</p>' +
-      '<div class="links"><a class="btn" target="_blank" rel="noopener" href="' + WEEKS[0].unit.href + '">الوحدة ١</a></div></section>' + ygCard + prog(0);
+      '<div class="links">' + unit(1, 'الوحدة ١') + '</div></section>' + ygCard + prog(0);
   }
   if (!info && midnight.getDay() === FRIDAY) {
     const nextIdx = STUDY.findIndex(d => d.getTime() > midnight.getTime());
@@ -232,7 +320,7 @@ function todayHTML(){
     const nUnit = WEEKS[nWeek - 1].unit;
     return '<section class="card hero"><div class="rowtop"><h2>النهاردة راحة</h2><span class="pill">الجمعة</span></div>' +
       '<div class="rest"><div class="big">☾</div><p class="sub" style="margin:0">مفيش إنجليزي النهاردة. الكلام بيرجع بكرة.</p></div></section>' +
-      '<section class="card"><h3>بكرة السبت</h3><p class="sub">مراجعة الأسبوع · كلمات ' + ar((nWeek-1)*5+1) + ' لـ ' + ar(nWeek*5) + ' · الوحدة ' + ar(nUnit.n) + '</p>' +
+      '<section class="card"><h3>بكرة السبت</h3><p class="sub">مراجعة الأسبوع · كلمات ' + ar((nWeek - 1) * 5 + 1) + ' لـ ' + ar(nWeek * 5) + ' · الوحدة ' + ar(nUnit.n) + '</p>' +
       '<p class="unit-en latin">' + nUnit.en + '</p></section>' + ygCard + prog(nextIdx);
   }
   if (!info) {
@@ -248,46 +336,44 @@ function todayHTML(){
 
   const reviewBlocks = '<ol class="blocks">' +
     '<li><span class="num">١</span><span class="body"><span class="bt">مراجعة كلمات الأسبوع<span class="time">٢٠ دقيقة</span></span>' +
-      '<span class="note">كلمات ' + ar((info.week-1)*5+1) + ' لـ ' + ar(info.week*5) + '، بصوت عالي ومعاها الجملة.</span></span></li>' +
+      '<span class="note">كلمات ' + ar((info.week - 1) * 5 + 1) + ' لـ ' + ar(info.week * 5) + '، بصوت عالي ومعاها الجملة.</span></span></li>' +
     '<li><span class="num">٢</span><span class="body"><span class="bt">القاعدة<span class="time">٢٠ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + u.href + '">الوحدة ' + ar(u.n) + ' التفاعلية</a></span></span></li>' +
+      '<span class="links">' + unit(u.n, 'الوحدة ' + ar(u.n) + ' التفاعلية') + '</span></span></li>' +
     '<li><span class="num">٣</span><span class="body"><span class="bt">الشادوينج<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + wk.easy + '">Easy English</a>' +
-      '<a class="btn" target="_blank" rel="noopener" href="' + wk.elllo + '">ELLLO + كويز</a></span></span></li>' +
+      '<span class="links">' + vid('Easy English', wk.easy, 'فيديو الشادوينج') + vid('ELLLO', wk.elllo, 'ELLLO') + '</span></span></li>' +
     '<li><span class="num">٤</span><span class="body"><span class="bt">الكلام بصوت عالي<span class="time">١٥ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + wk.esl + '">أسئلة · ' + wk.eslTopic + '</a></span></span></li>' +
+      '<span class="links">' + site('أسئلة · ' + cap(wk.eslTopic), wk.esl, 'أسئلة · ' + cap(wk.eslTopic)) + '</span></span></li>' +
     '<li><span class="num">٥</span><span class="body"><span class="bt">تسجيلك<span class="time">١٠ دقايق</span></span>' +
       '<span class="note">اسمعي تسجيل أول أسبوع وتسجيل النهاردة ورا بعض.</span></span></li></ol>';
 
   const wordBlocks = '<ol class="blocks">' +
     '<li><span class="num">١</span><span class="body"><span class="bt">دليلك للانجليزي<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + wk.dalilk + '">افتحي من الدقيقة اللي وقفتي عندها</a></span></span></li>' +
+      '<span class="links">' + vid('افتحي من الدقيقة اللي وقفتي عندها', wk.dalilk, 'دليلك للانجليزي', true) + '</span></span></li>' +
     '<li><span class="num">٢</span><span class="body"><span class="bt">الشادوينج<span class="time">٤٥ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + wk.easy + '"><span dir="ltr" class="latin">Easy English</span></a>' +
-      '<a class="btn" target="_blank" rel="noopener" href="' + wk.elllo + '"><span dir="ltr" class="latin">ELLLO</span> + كويز</a></span>' +
+      '<span class="links">' + vid('Easy English', wk.easy, 'Easy English') + vid('ELLLO', wk.elllo, 'ELLLO') + '</span>' +
       '<span class="note">٥ دقايق راجعي أصعب جزء.</span></span></li>' +
     '<li><span class="num">٣</span><span class="body"><span class="bt">الكلمة بقصة<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="https://istoria.app"><span dir="ltr" class="latin">iStoria</span> · قصة <span dir="ltr" class="latin">A1</span></a></span>' +
+      '<span class="links">' + site('iStoria · قصة A1', 'https://istoria.app', 'iStoria') + '</span>' +
       '<span class="note">٥ كلمات من القصة، وكل واحدة في YouGlish.</span></span></li>' +
     '<li><span class="num">٤</span><span class="body"><span class="bt">السكريبت والتصحيح<span class="time">٣٠ دقيقة</span></span>' +
       '<span class="note">٥ جمل في الكشكول، بعدين </span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="https://quillbot.com/grammar-check">QuillBot</a></span>' +
+      '<span class="links">' + site('QuillBot', 'https://quillbot.com/grammar-check', 'QuillBot') + '</span>' +
       '<span class="note">واقريهم بصوت عالي.</span></span></li>' +
     '<li><span class="num">٥</span><span class="body"><span class="bt">الأسئلة بصوت عالي<span class="time">١٥ دقيقة</span></span>' +
-      '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + wk.esl + '">أسئلة · <bdi class="latin">' + cap(wk.eslTopic) + '</bdi></a></span>' +
+      '<span class="links">' + site('أسئلة · ' + cap(wk.eslTopic), wk.esl, 'أسئلة · ' + cap(wk.eslTopic)) + '</span>' +
       '<span class="note">٥ أسئلة، سجلي إجاباتك.</span></span></li></ol>';
 
   let wordsCard = '';
   if (!info.review) {
     wordsCard = '<section class="card"><div class="rowtop"><h3>كلمات النهاردة</h3><span class="pill">' + ar(day.words.length) + ' كلمة</span></div>' +
       '<p class="sub">' + day.topic + ' · يوم ' + ar(info.wordDay) + ' من ٨٠</p>' +
-      (day.link ? '<div class="links"><a class="btn" target="_blank" rel="noopener" href="' + day.link + '">فيديو النهاردة</a></div>' : '') +
-      '<p class="note" style="margin-top:10px">دوسي على أي كلمة تسمعيها في جمل حقيقية على YouGlish.</p>' +
-      '<ul class="words">' + day.words.map(w => '<li><a target="_blank" rel="noopener" href="' + yg(w.w) + '"><b class="latin">' + w.w + '</b><span class="latin">' + w.s + '</span></a></li>').join('') + '</ul></section>';
+      (day.link ? '<div class="links">' + vid('فيديو النهاردة', day.link, 'فيديو النهاردة') + '</div>' : '') +
+      '<p class="note" style="margin-top:10px">دوسي على أي كلمة تسمعيها في جمل حقيقية.</p>' +
+      '<ul class="words">' + day.words.map(w => '<li><a href="' + ygPage(w.w) + '" data-src="' + ygEmbed(w.w) + '" data-ext="' + ygPage(w.w) + '" data-title="' + w.w + '"><b class="latin">' + w.w + '</b><span class="latin">' + w.s + '</span></a></li>').join('') + '</ul></section>';
   } else {
-    const wdays = DAYS.slice((info.week-1)*5, info.week*5);
+    const wdays = DAYS.slice((info.week - 1) * 5, info.week * 5);
     wordsCard = '<section class="card"><h3>كلمات الأسبوع</h3><ul class="rows">' +
-      wdays.map((dd, i) => '<li><span class="num">' + ar((info.week-1)*5 + i + 1) + '</span><span class="body"><b>' + dd.topic + '</b><span class="note">' + ar(dd.words.length) + ' كلمة</span></span></li>').join('') +
+      wdays.map((dd, i) => '<li><span class="num">' + ar((info.week - 1) * 5 + i + 1) + '</span><span class="body"><b>' + dd.topic + '</b><span class="note">' + ar(dd.words.length) + ' كلمة</span></span></li>').join('') +
       '</ul></section>';
   }
 
@@ -295,59 +381,57 @@ function todayHTML(){
 }
 
 /* ---------- other tabs ---------- */
-function planHTML(){
+function planHTML() {
   return '<section class="card"><h4 class="group">الخطة · ١٦ أسبوع</h4><ul class="rows">' + WEEKS.map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
     '<span class="note">' + w.unit.ar + '</span>' +
-    '<span class="links"><a class="btn" target="_blank" rel="noopener" href="' + w.unit.href + '">الوحدة</a>' +
-    '<a class="btn" target="_blank" rel="noopener" href="' + w.dalilk + '">دليلك</a>' +
-    '<a class="btn" target="_blank" rel="noopener" href="' + w.easy + '">Easy English</a>' +
-    '<a class="btn" target="_blank" rel="noopener" href="' + w.elllo + '">ELLLO</a>' +
-    '<a class="btn" target="_blank" rel="noopener" href="' + w.esl + '">' + cap(w.eslTopic) + '</a></span></span></li>').join('') + '</ul></section>';
+    '<span class="links">' + unit(w.w, 'الوحدة') + vid('دليلك', w.dalilk, 'دليلك · أسبوع ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · أسبوع ' + ar(w.w)) +
+    vid('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul></section>';
 }
-function videoHTML(){
+function videoHTML() {
   const yasmin = [
-    ['دليلك الكامل عشان تتعلم انجليزي','المصادر والخطط والطرق المجانية','https://www.youtube.com/watch?v=GMJlKB1aoxo'],
-    ['اتكلم زي الأجانب في أقل من ٣٠ يوم','خطة شهر','https://www.youtube.com/watch?v=2KwLswwWgHk'],
-    ['٢٠ دقيقة كل يوم','كل الطرق والمواقع المجانية','https://www.youtube.com/watch?v=MWzc9GBPetc'],
-    ['ليه بنفهم إنجليزي ومش بنتكلم بيه؟','المشكلة والحل','https://www.youtube.com/watch?v=eY9Pz-HmMD4'],
-    ['٣ حاجات تحسّن الكلام من غير ما تتكلم مع حد','تدريب منفرد','https://www.youtube.com/watch?v=sV3Jnce2BTI']
+    ['دليلك الكامل عشان تتعلم انجليزي', 'المصادر والخطط والطرق المجانية', 'https://www.youtube.com/watch?v=GMJlKB1aoxo'],
+    ['اتكلم زي الأجانب في أقل من ٣٠ يوم', 'خطة شهر', 'https://www.youtube.com/watch?v=2KwLswwWgHk'],
+    ['٢٠ دقيقة كل يوم', 'كل الطرق والمواقع المجانية', 'https://www.youtube.com/watch?v=MWzc9GBPetc'],
+    ['ليه بنفهم إنجليزي ومش بنتكلم بيه؟', 'المشكلة والحل', 'https://www.youtube.com/watch?v=eY9Pz-HmMD4'],
+    ['٣ حاجات تحسّن الكلام من غير ما تتكلم مع حد', 'تدريب منفرد', 'https://www.youtube.com/watch?v=sV3Jnce2BTI']
   ];
   return '<section class="card"><h4 class="group">دليلك للانجليزي</h4>' +
     '<p class="sub">١٠٠ ساعة، ٣٠ دقيقة كل يوم من نفس الفيديو. كل أسبوع ليه توقيت بداية في تبويب الخطة.</p>' +
-    '<div class="links"><a class="btn solid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=nSrjNHK6slw">الفيديو</a>' +
-    '<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@dalilk4english">القناة</a></div></section>' +
+    '<div class="links">' + vid('الفيديو', 'https://www.youtube.com/watch?v=nSrjNHK6slw', 'دليلك للانجليزي', true) +
+    site('القناة', 'https://www.youtube.com/@dalilk4english', 'قناة دليلك للانجليزي') + '</div></section>' +
     '<section class="card"><h4 class="group">Easy English · فيديو كل أسبوع</h4>' + WEEKS.map(w =>
-      '<a class="linkrow" target="_blank" rel="noopener" href="' + w.easy + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b>فيديو الأسبوع ' + ar(w.w) + '</b></span><span class="chev">‹</span></a>').join('') + '</section>' +
+      '<a class="linkrow" href="' + w.easy + '" data-src="' + ytSrc(w.easy) + '" data-ext="' + ytWatch(w.easy) + '" data-title="Easy English · أسبوع ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b>فيديو الأسبوع ' + ar(w.w) + '</b></span><span class="chev">‹</span></a>').join('') + '</section>' +
     '<section class="card"><h4 class="group">ياسمين خالد</h4>' + yasmin.map(([t, d, u]) =>
-      '<a class="linkrow" target="_blank" rel="noopener" href="' + u + '"><span class="body"><b>' + t + '</b><span class="note">' + d + '</span></span><span class="chev">‹</span></a>').join('') + '</section>';
+      '<a class="linkrow" href="' + u + '" data-src="' + ytSrc(u) + '" data-ext="' + ytWatch(u) + '" data-title="' + t + '"><span class="body"><b>' + t + '</b><span class="note">' + d + '</span></span><span class="chev">‹</span></a>').join('') + '</section>';
 }
-function siteHTML(){
+function siteHTML() {
   const sites = [
-    ['ELLLO','استماع · درس الأسبوع + كويز','https://www.elllo.org/english/grammar/index-level1.htm'],
-    ['ESL Discussions','أسئلة كلام لكل موضوع','https://esldiscussions.com'],
-    ['iStoria','قصة قصيرة · الكلمة في سياق','https://istoria.app'],
-    ['QuillBot','تصحيح الجمل قبل ما تقوليها','https://quillbot.com/grammar-check'],
-    ['YouGlish','الكلمة في مئات الفيديوهات','https://youglish.com'],
-    ['Easy English','فيديو الشادوينج','https://www.youtube.com/@easyenglish551'],
-    ['ياسمين خالد','الطريقة والخطط','https://www.youtube.com/@yassminkhalid']
+    ['ELLLO', 'استماع · درس الأسبوع + كويز', 'https://www.elllo.org/english/grammar/index-level1.htm'],
+    ['ESL Discussions', 'أسئلة كلام لكل موضوع', 'https://esldiscussions.com'],
+    ['iStoria', 'قصة قصيرة · الكلمة في سياق', 'https://istoria.app'],
+    ['QuillBot', 'تصحيح الجمل قبل ما تقوليها', 'https://quillbot.com/grammar-check'],
+    ['YouGlish', 'الكلمة في مئات الفيديوهات', 'https://youglish.com'],
+    ['Easy English', 'فيديو الشادوينج', 'https://www.youtube.com/@easyenglish551'],
+    ['ياسمين خالد', 'الطريقة والخطط', 'https://www.youtube.com/@yassminkhalid']
   ];
-  return '<section class="card"><h4 class="group">مواقع التمرين</h4>' + sites.map(([n, w, u]) =>
-    '<a class="linkrow" target="_blank" rel="noopener" href="' + u + '"><span class="body"><b class="latin">' + n + '</b><span class="note">' + w + '</span></span><span class="chev">‹</span></a>').join('') + '</section>';
+  return '<section class="card"><h4 class="group">مواقع التمرين</h4>' + sites.map(([n, w, u]) => {
+    const blocked = Object.keys(BLOCKED).some(d => u.indexOf(d) > -1);
+    return '<a class="linkrow" href="' + u + '" data-src="' + u + '" data-ext="' + u + '" data-title="' + n + '"' + (blocked ? ' data-blocked="1"' : '') + '><span class="body"><b class="latin">' + n + '</b><span class="note">' + w + '</span></span><span class="chev">‹</span></a>';
+  }).join('') + '</section>';
 }
-function bookHTML(){
+function bookHTML() {
   return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
     '<p class="sub">كل وحدة مفتوحة تفاعليًا: دوسي على أي كلمة تسمعي نطقها، والتمارين بتتصحح لوحدها.</p>' +
-    WEEKS.map(w => '<a class="linkrow" target="_blank" rel="noopener" href="' + w.unit.href + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
-      '<span class="note">' + w.unit.ar + '</span></span><span class="chev">‹</span></a>').join('') + '</section>' +
+    WEEKS.map(w => '<a class="linkrow" href="units/u' + w.w + '/index.html" data-src="units/u' + w.w + '/index.html" data-ext="units/u' + w.w + '/index.html" data-title="الوحدة ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span><span class="chev">‹</span></a>').join('') + '</section>' +
     '<section class="card"><h4 class="group">كتاب الكلمات · ٨٠ يوم</h4>' +
     '<p class="sub">٢٠ كلمة كل يوم، منها ٧ لـ ٩ جديدة. كلمات النهاردة بتظهر في تبويب النهاردة.</p>' +
     '<ul class="rows">' + DAYS.map(d => '<li><span class="num">' + ar(d.d) + '</span><span class="body"><b>' + d.topic + '</b>' +
       '<span class="note">' + ar(d.words.length) + ' كلمة · أسبوع ' + ar(d.week) + '</span></span></li>').join('') + '</ul></section>';
 }
-function examHTML(){
-  const exams = [['تاريخ مصري قديم','السبت ٢٦ ديسمبر'],['آثار وحضارة فرعونية','الاثنين ٢٨ ديسمبر'],['Computer Science','الأربعاء ٣٠ ديسمبر'],
-    ['مبادئ الترميم العضوي','السبت ٢ يناير'],['اللغة العربية','الاثنين ٤ يناير'],['الحضارة اليونانية والرومانية','السبت ٩ يناير']];
+function examHTML() {
+  const exams = [['تاريخ مصري قديم', 'السبت ٢٦ ديسمبر'], ['آثار وحضارة فرعونية', 'الاثنين ٢٨ ديسمبر'], ['Computer Science', 'الأربعاء ٣٠ ديسمبر'],
+    ['مبادئ الترميم العضوي', 'السبت ٢ يناير'], ['اللغة العربية', 'الاثنين ٤ يناير'], ['الحضارة اليونانية والرومانية', 'السبت ٩ يناير']];
   return '<section class="card"><h4 class="group">امتحاناتك</h4>' + exams.map(([n, d]) =>
     '<div class="exam"><span>' + n + '</span><span class="d">' + d + '</span></div>').join('') + '</section>' +
     '<section class="card"><h4 class="group">امتحان المستوى</h4>' +
@@ -366,8 +450,12 @@ document.getElementById('s-exam').innerHTML = examHTML();
 show(new URLSearchParams(location.search).get('s') || 'today');
 
 const q = document.getElementById('ygq'), go = document.getElementById('yggo');
-q.addEventListener('input', () => { const w = q.value.trim(); go.href = w ? yg(w) : 'https://youglish.com'; });
-q.addEventListener('keydown', e => { if (e.key === 'Enter') { const w = q.value.trim(); if (w) window.open(yg(w), '_blank', 'noopener'); } });
+go.addEventListener('click', () => {
+  const w = (q.value || '').trim();
+  if (!w) { q.focus(); return; }
+  openView({ src: ygEmbed(w), ext: ygPage(w), title: w });
+});
+q.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
 </script>
 </body>
 </html>

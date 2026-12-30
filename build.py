@@ -268,7 +268,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .h2lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .h2l{font-size:12px;color:#5C5140;text-decoration:none;border-bottom:1px solid #E2DED6;padding-bottom:1px}
 .h2l:hover{border-color:#8C6820;color:#141310}
-.h2done{position:absolute;inset-inline-end:0;top:12px;font-family:"El Messiri",sans-serif;font-size:11.5px;color:#8C877C;background:#fff;border:1px solid #E8E4DC;border-radius:999px;padding:4px 12px;cursor:pointer}
+.h2done{font-family:"El Messiri",sans-serif;font-size:11px;color:#A8A29A;background:transparent;border:1px solid #E8E4DC;border-radius:999px;padding:3px 11px;cursor:pointer;margin-inline-start:12px}
 .h2done:hover{border-color:#141310;color:#141310}
 .h2gone{margin-top:14px;padding-top:12px;border-top:1px dashed #EDEAE3;font-size:12px;color:#C6C1B8;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .h2gone span{font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#D2CDC4}
@@ -504,10 +504,10 @@ function todayHTML() {
   const left = tasks.filter(t => doneIds.indexOf(t.id) < 0);
   const gone = tasks.filter(t => doneIds.indexOf(t.id) >= 0);
   const leftRows = left.map(t => '<div class="h2task" data-task="' + t.id + '">' +
-      '<div class="h2tt">' + t.t + '<em>' + t.d + '</em></div>' +
+      '<div class="h2tt"><span>' + t.t + '</span><em>' + t.d + '</em><button type="button" class="h2done" data-done="' + t.id + '">خلصت</button></div>' +
       (t.n ? '<div class="h2tn">' + t.n + '</div>' : '') +
       (t.l.length ? '<div class="h2lrow">' + linksHTML(t.l) + '</div>' : '') +
-      '<button type="button" class="h2done" data-done="' + t.id + '">خلصت</button></div>').join('');
+      '</div>').join('');
   const goneLine = gone.length ? '<div class="h2gone"><span>اتشالوا من الشاشة</span>' + gone.map(t => '<s>' + t.t + '</s>').join('') + '</div>' : '';
   const wordsBlock = info.review ? '' :
     '<div class="h2words"><div class="h2ct">كلمات النهاردة · ' + ar(day.words.length) + '</div>' +

@@ -9,6 +9,7 @@ MAP = {
 'قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو لو حبت تزوّد شرح':'The quantity rule in the same order as the unit, plus a video for more',
 'قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو FEW/LITTLE لو حبت تزوّد':'The quantity rule in the same order as the unit, plus a FEW / LITTLE video for more',
 'آدم لأدوات التعريف، وبطء ووضوح في الكلام مع أمثلة كتير':'Adam on articles: slow, clear speech with many examples',
+'شرح آدم لأدوات التعريف، وبطء ووضوح في الكلام مع أمثلة كتير':'Adam on articles: slow, clear speech with many examples',
 'الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة':'The difference between the possessive adjective and pronoun, the same confusion as the unit',
 'قواعد المودالز العامة الأول، وبعدها فيديو':'General modal rules first, then a video',
 'يبدأ بـ لأنه الأكثر استخدامًا، وبعده شرح كامل':'Starts with the most used one, then the full explanation',

@@ -28,67 +28,7 @@ def ybtn(w, label='Say it'):
 
 CSS = open(os.path.join(ROOT, 'unit_css.txt'), encoding='utf-8').read()
 
-JS = r'''
-const tabs=document.querySelectorAll('nav button');
-const screens=document.querySelectorAll('.screen');
-function show(id){
-  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
-  window.scrollTo({top:0,behavior:'instant'});
-}
-tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
-show(new URLSearchParams(location.search).get('p')||'grammar');
-document.addEventListener('click', function(e){
-  var f = e.target.closest ? e.target.closest('.vfacade') : null;
-  if(!f) return;
-  var id = f.getAttribute('data-vid'), t = f.getAttribute('data-title')||'';
-  var d = document.createElement('div'); d.className = 'vframe';
-  d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>';
-  f.parentNode.replaceChild(d, f);
-});
-document.addEventListener('keydown', function(e){
-  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('vfacade')){ e.preventDefault(); e.target.click(); }
-});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
-function openView(d){
-  viewEl.querySelector('.v-title').textContent=d.title||'';
-  viewEl.querySelector('.v-ext').href=d.ext||d.src||'#';
-  if(d.blocked==='1'){frame.style.display='none';frame.removeAttribute('src');fb.style.display='block';fb.querySelector('.v-fb-btn').href=d.ext||d.src;}
-  else{fb.style.display='none';frame.style.display='block';frame.src=d.src;}
-  viewEl.classList.add('on');document.body.style.overflow='hidden';
-}
-function closeView(){viewEl.classList.remove('on');frame.removeAttribute('src');document.body.style.overflow='';}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;e.preventDefault();openView(b.dataset);});
-document.getElementById('vclose').addEventListener('click',closeView);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
-document.querySelectorAll('[data-check]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const box=document.getElementById(btn.dataset.check);
-    let ok=0,total=0;
-    box.querySelectorAll('input.fill').forEach(inp=>{
-      total++;
-      const ans=(inp.dataset.a||'').split('|').map(s=>s.trim().toLowerCase());
-      const val=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
-      const good=ans.includes(val);
-      inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
-      if(good)ok++;
-    });
-    box.querySelectorAll('.mcq').forEach(q=>{
-      const pick=q.querySelector('input:checked');
-      if(!pick)return;
-      total++;
-      const right=q.dataset.a;
-      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
-      pick.closest('label').classList.add(pick.value===right?'ok':'no');
-      if(pick.value===right)ok++;
-      else{const t=q.querySelector('label[data-v="'+right+'"]');if(t)t.classList.add('ok');}
-    });
-    const out=document.getElementById(btn.dataset.check+'-fb');
-    if(out){out.textContent=ok+' of '+total+' correct';out.className='fb '+(ok===total?'good':'bad');}
-  });
-});
-'''
+JS = ''  # shared behaviour lives in ../../unit-app.js
 
 PAGE = '''<!doctype html>
 <html lang="en" dir="ltr">
@@ -101,7 +41,7 @@ PAGE = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>__CSS__</style>
+<link rel="stylesheet" href="../../unit.css">
 </head>
 <body>
 <div id="view" aria-hidden="true">
@@ -147,7 +87,9 @@ __SKILLS__
 __PHONICS__
 __EXAM__
 </main>
-<script>__JS__</script>
+<footer>English · Unit __UNIT_N__ · <a href="../../?s=plan">Back to the plan</a></footer>
+<script src="unit-data.js" defer></script>
+<script src="../../unit-app.js" defer></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(function(){});</script></body>
 </html>'''
 
@@ -352,47 +294,11 @@ def render(u, n):
   </div>
 </section>''' % ar(n)
 
-    exam_js = '''
-const EXAM=%s;
-const PART_TAB={Grammar:'grammar',Words:'words',Lesson:'lesson',Phonics:'phonics'};
-(function(){
-  const box=document.getElementById('exam-box');
-  if(!box)return;
-  box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+
-    '<p class="latin" style="direction:ltr;text-align:left;font-size:15px;color:var(--ink)">'+x.q+'</p>'+
-    '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
-    '<span class="'+([...o].some(c=>c>='A'&&c<='z')?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
-  const bestKey='w%s_exam_best';
-  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='Your best score so far: '+b+' of '+EXAM.length;};
-  showBest();
-  document.getElementById('exam-go').addEventListener('click',()=>{
-    let ok=0;const wrong=[];
-    EXAM.forEach((x,i)=>{
-      const q=box.querySelector('.exam-q[data-i="'+i+'"]');
-      const pick=q.querySelector('input:checked');
-      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
-      q.querySelector('.mcq label[data-v="'+x.a+'"]').classList.add('ok');
-      if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
-    });
-    const fb=document.getElementById('exam-fb');
-    fb.textContent=ok+' of '+EXAM.length;
-    fb.className='fb '+(ok===EXAM.length?'good':'bad');
-    const best=parseInt(localStorage.getItem(bestKey)||'0',10);
-    if(ok>best){localStorage.setItem(bestKey,String(ok));}
-    showBest();
-    const rev=document.getElementById('exam-review');
-    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">All correct. Close the unit and go to the next day.</p>';}
-    else{
-      const parts=[...new Set(wrong.map(w=>w.p))];
-      rev.innerHTML='<p class="note" style="margin-top:12px">Needs review: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
-      rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-    }
-  });
-})();
-''' % (json.dumps(u['exam'], ensure_ascii=False, separators=(',', ':')), n)
+    exam_js = ''  # per-unit exam data now lives in unit-data.js
 
     page = (PAGE.replace('__TITLE__', 'Unit ' + ar(n))
                 .replace('__UNIT__', 'Unit ' + ar(n))
+                .replace('__UNIT_N__', ar(n))
                 .replace('__EN__', esc(u['title_en']))
                 .replace('__CSS__', CSS)
                 .replace('__GRAMMAR__', grammar)
@@ -405,6 +311,9 @@ const PART_TAB={Grammar:'grammar',Words:'words',Lesson:'lesson',Phonics:'phonics
     out = os.path.join(ROOT, 'weeks', 'w%d' % n)
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
+    data_js = ('window.UNIT_N=%d;\nwindow.EXAM=%s;\n'
+               % (n, json.dumps(u['exam'], ensure_ascii=False, separators=(',', ':'))))
+    open(os.path.join(out, 'unit-data.js'), 'w', encoding='utf-8').write(data_js)
     print('wrote', out, len(page))
 
 

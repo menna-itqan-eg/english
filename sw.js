@@ -1,4 +1,4 @@
-const C = 'en-site-v1';
+const C = 'en-site-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
       return r;
     } catch (err) {
       const fb = await c.match('index.html') || await c.match('./');
-      return fb || new Response('غير متاح من غير إنترنت', { status: 504, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      return fb || new Response('Not available offline', { status: 504, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     }
   })());
 });

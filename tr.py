@@ -19,6 +19,7 @@ MAP = {
 'شرح كامل للمقارنة والتفضيل في فيديو واحد':'The full explanation of comparison and superlative in one video',
 'أصعب زمن في المرحلة، وبيجي بعد ما الأزمنة البسيطة ثبتت':'The hardest tense in this phase, after the simple tenses are solid',
 'مقارنة بين شكلين للمستقبل':'Two future forms compared',
+'مقارنة بين شكلين للمستقبل، مستوى أعلى من اللي قبله':'Two future forms compared, one level above the last',
 'مستوى أعلى من اللي قبله':'One level above the last',
 'شرح آدم لجمل الشرط، وبطء ووضوح مع أمثلة من الحياة اليومية':'Adam on conditionals: slow, clear, with everyday examples',
 'إيما بتشرح المبني للمجهول بأمثلة بسيطة من الأخبار':'Emma explains the passive with simple news examples',

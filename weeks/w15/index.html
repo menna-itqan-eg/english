@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E4">
+<title>الوحدة ١٥ · إنجليزي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4E4; --paper:#FFFDF8; --line:#EBDFC2; --line-soft:#F2E9D4;
+  --gold:#B58B34; --gold-deep:#8C6820; --gold-wash:#F5E9CC;
+  --ink:#2E2618; --ink-2:#5C5140; --muted:#867654;
+  --ok:#3E7A4E; --ok-wash:#E8F1E6; --no:#9C3A2E; --no-wash:#F8E7E3;
+  --r:16px; --shadow:0 1px 2px rgba(70,52,12,.05), 0 6px 20px -14px rgba(70,52,12,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.latin{font-family:"Inter","El Messiri",system-ui,sans-serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,228,.95);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:12px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{font-size:12.5px;color:var(--muted)}
+.brand{font-size:19px;font-weight:700;margin:0}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+nav{display:flex;gap:5px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 11px;
+  border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.screen{display:none;padding-top:16px}
+.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16.5px;font-weight:700}
+.card h4{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--gold-deep)}
+.card p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.hero{background:linear-gradient(180deg,#FFFDF8,#FCF6E8)}
+.unit-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold-deep);
+  background:var(--gold-wash);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+h2.big{margin:0 0 4px;font-size:21px;font-weight:700;line-height:1.4}
+h2.big .latin{display:block;font-size:16px;font-weight:600;color:var(--gold-deep);margin-top:2px}
+ul{margin:0;padding:0;list-style:none}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.latin,th.latin{text-align:left;direction:ltr}
+.rule{background:var(--gold-wash);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.rule b{color:var(--gold-deep)}
+.note{font-size:13px;color:var(--muted)}
+.ex li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.ex li:last-child{border-bottom:0}
+.ex .n{color:var(--muted);font-size:12px;min-width:16px}
+.ex .sen{direction:ltr;text-align:left;flex:1}
+input.fill{font:inherit;font-family:"Inter",system-ui,sans-serif;font-size:14px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px;min-width:74px;
+  text-align:center;color:var(--ink)}
+input.fill:focus{outline:2px solid var(--gold-wash);border-color:var(--gold)}
+input.fill.ok{border-color:var(--ok);background:var(--ok-wash)}
+input.fill.no{border-color:var(--no);background:var(--no-wash)}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:10px;padding:8px 16px;cursor:pointer;
+  border:1px solid var(--gold);background:#fff;color:var(--gold-deep)}
+.btn.solid{background:var(--gold);color:#fff}
+.btnrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fb{font-size:13px;color:var(--muted)}
+.fb.good{color:var(--ok);font-weight:600}
+.fb.bad{color:var(--no);font-weight:600}
+details.daybox{padding:0;overflow:hidden}
+details.daybox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px}
+details.daybox>summary::-webkit-details-marker{display:none}
+.dnum{width:26px;height:26px;border-radius:8px;background:var(--gold-wash);color:var(--gold-deep);
+  font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.dname{flex:1;font-weight:600;font-size:14.5px}
+.dname small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.dcount{font-size:11.5px;color:var(--muted)}
+.wlist{padding:0 16px 12px}
+.wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0}
+.wmain{flex:1;min-width:0}
+.wmain b{display:block;font-size:14.5px;font-weight:600}
+.wsent{display:block;font-size:13px;color:var(--ink-2);direction:ltr;text-align:left}
+.wgloss{display:block;font-size:12.5px;color:var(--muted)}
+.mini{font:inherit;font-size:11.5px;font-weight:600;color:var(--gold-deep);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.mini.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.text-en{direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14.5px;
+  line-height:1.85;color:var(--ink);background:#fff;border:1px solid var(--line-soft);
+  border-radius:12px;padding:14px;margin:8px 0}
+.text-en p{margin:0 0 10px;color:var(--ink);font-size:14.5px}
+.text-en p:last-child{margin:0}
+.dlg{display:grid;gap:6px;margin:8px 0}
+.dlg .line{display:flex;gap:8px;direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14px}
+.dlg .who{flex:0 0 auto;font-weight:600;color:var(--gold-deep);min-width:22px}
+.mcq{display:grid;gap:7px;margin:6px 0 0}
+.mcq label{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.mcq label.ok{border-color:var(--ok);background:var(--ok-wash)}
+.mcq label.no{border-color:var(--no);background:var(--no-wash)}
+.skills .card h3{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px}
+.checklist li{font-size:14px;color:var(--ink-2);padding:5px 0 5px 0;border-bottom:1px solid var(--line-soft)}
+.checklist li:last-child{border-bottom:0}
+.snd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.snd:last-child{border-bottom:0}
+.snd .ip{font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--gold-deep);min-width:44px}
+.snd .ex{flex:1;font-size:13.5px;color:var(--ink-2);direction:ltr;text-align:left}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pair span{font-family:"Inter",system-ui,sans-serif;font-size:13px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px}
+/* viewer */
+#view{position:fixed;inset:0;z-index:60;background:var(--cream);display:none}
+#view.on{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.v-close{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:34px;height:34px;cursor:pointer;color:var(--ink-2)}
+.v-title{flex:1;font-size:13.5px;font-weight:600;text-align:center;direction:ltr}
+.v-ext{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.v-body{flex:1;position:relative;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 0}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-fallback{display:none;padding:40px 24px;text-align:center}
+.v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
+.v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+.vfacade{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#1b1b1b;margin:8px 0 0;cursor:pointer}
+.vfacade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(181,139,52,.95);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.vfacade:hover img{opacity:.92}
+</style>
+</head>
+<body>
+<div id="view" aria-hidden="true">
+  <div class="v-bar">
+    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <div class="v-title"></div>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+  </div>
+  <div class="v-body">
+    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/english/">‹ الموقع</a>
+      <h1 class="brand">الوحدة ١٥<small class="latin">The passive: it was built</small></h1>
+    </div>
+    <nav>
+      <button type="button" data-s="grammar" class="on">القواعد</button>
+      <button type="button" data-s="words">كلمات</button>
+      <button type="button" data-s="lesson">درس ومحادثة</button>
+      <button type="button" data-s="skills">مهارات</button>
+      <button type="button" data-s="phonics">فونتكس</button>
+      <button type="button" data-s="exam">امتحان الوحدة</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="screen on" id="s-grammar">
+  <div class="card hero">
+    <span class="unit-tag">الوحدة ١٥ · أسبوع ١٥</span>
+    <h2 class="big">المبني للمجهول<span class="latin">The passive: it was built</span></h2>
+    <p>بنستخدم المبني للمجهول لما اللي عمل الحاجة مش مهم، أو مش معروف، أو عايزين نركّز على الحاجة نفسها.</p>
+  </div>
+  <div class="card"><h3>فيديو القاعدة</h3><p class="note">المستوى: Level 3 · إيما بتشرح المبني للمجهول بأمثلة بسيطة من الأخبار.</p><div class="vfacade" data-vid="nqSD7LB8HVY" data-title="Using PASSIVE in English to avoid responsibility" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/nqSD7LB8HVY/hqdefault.jpg" alt="Using PASSIVE in English to avoid responsibility" loading="lazy"><span class="vplay">▶</span></div><p class="note" style="margin-top:8px">Using PASSIVE in English to avoid responsibility · Emma · engVid</p></div>
+  <div class="card">
+    <h3>التصريف</h3>
+    <table><tr><th>الحالة</th><th class="latin">الشكل</th><th>مثال</th></tr><tr><td class="latin">المضارع البسيط</td><td class="latin">am / is / are + p.p.</td><td class="latin">The room is cleaned every day.</td></tr><tr><td class="latin">الماضي البسيط</td><td class="latin">was / were + p.p.</td><td class="latin">The school was built in 1990.</td></tr><tr><td class="latin">المضارع التام</td><td class="latin">has / have been + p.p.</td><td class="latin">The work has been finished.</td></tr><tr><td class="latin">المستقبل</td><td class="latin">will be + p.p.</td><td class="latin">The results will be announced.</td></tr><tr><td class="latin">مع الفاعل</td><td class="latin">by + الشخص</td><td class="latin">The book was written by Naguib Mahfouz.</td></tr></table>
+    <div class="rule">الشكل: <b class='latin'>be + التصريف التالت</b>، والفعل <span class='latin'>be</span> بيتغيّر حسب الزمن.</div><div class="rule">بنستخدمه لما الفاعل مش معروف أو مش مهم: <span class='latin'>My phone was stolen.</span></div><div class="rule">لو عايزين نقول مين عملها بنستخدم <b class='latin'>by</b>: <span class='latin'>The pyramids were built by the ancient Egyptians.</span></div><div class="rule">السلبي: <span class='latin'>The room isn't cleaned on Fridays.</span> والسؤال: <span class='latin'>Was the letter sent?</span></div><div class="rule">مش كل جملة تنفع مجهول: الأفعال اللي ملهاش مفعول زي <span class='latin'>sleep, arrive, happen</span> مبتتحولش.</div>
+    <p class="note">مبنقولش <span class='latin'>The school was build in 1990</span>. لازم التصريف التالت <span class='latin'>built</span>.</p><p class="note">التصريف التالت مهم: <span class='latin'>build → built · write → written · make → made · give → given</span>.</p>
+  </div>
+  <div class="card" id="ex1">
+    <h3>تمرين ١ · ١٥ جملة، حطّي الفعل الصح</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">The school <input class="fill" data-a="was built"> in 1990.</span></li><li><span class="n">٢</span><span class="sen">The room <input class="fill" data-a="is cleaned"> every day.</span></li><li><span class="n">٣</span><span class="sen">The letters <input class="fill" data-a="were sent"> yesterday.</span></li><li><span class="n">٤</span><span class="sen">This book <input class="fill" data-a="was written"> by a famous writer.</span></li><li><span class="n">٥</span><span class="sen">The work <input class="fill" data-a="has been finished">.</span></li><li><span class="n">٦</span><span class="sen">The results <input class="fill" data-a="will be announced"> tomorrow.</span></li><li><span class="n">٧</span><span class="sen">Arabic <input class="fill" data-a="is spoken"> in Egypt.</span></li><li><span class="n">٨</span><span class="sen">The window <input class="fill" data-a="was broken"> last night.</span></li><li><span class="n">٩</span><span class="sen">These cars <input class="fill" data-a="are made"> in Japan.</span></li><li><span class="n">١٠</span><span class="sen">The homework <input class="fill" data-a="must be done"> today.</span></li><li><span class="n">١١</span><span class="sen">The food <input class="fill" data-a="was cooked"> by my mother.</span></li><li><span class="n">١٢</span><span class="sen">The road <input class="fill" data-a="is being repaired"> now.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
+  </div>
+  <div class="card" id="ex2">
+    <h3>تمرين ٢ · النفي والسؤال (١٠)</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">The room <input class="fill" data-a="isn&#x27;t cleaned|is not cleaned"> on Fridays.</span></li><li><span class="n">٢</span><span class="sen">The letter <input class="fill" data-a="wasn&#x27;t sent|was not sent">.</span></li><li><span class="n">٣</span><span class="sen"><input class="fill" data-a="Was"> the letter sent?</span></li><li><span class="n">٤</span><span class="sen"><input class="fill" data-a="Are"> these cars made in Japan?</span></li><li><span class="n">٥</span><span class="sen">The results <input class="fill" data-a="haven&#x27;t been announced|have not been announced"> yet.</span></li><li><span class="n">٦</span><span class="sen">The door <input class="fill" data-a="was closed"> at nine.</span></li><li><span class="n">٧</span><span class="sen">English <input class="fill" data-a="is taught"> in this school.</span></li><li><span class="n">٨</span><span class="sen">The money <input class="fill" data-a="will be paid"> next week.</span></li><li><span class="n">٩</span><span class="sen"><input class="fill" data-a="Were"> the pyramids built by the Egyptians?</span></li><li><span class="n">١٠</span><span class="sen">The shop <input class="fill" data-a="was opened"> in 2019.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
+  </div>
+  <div class="card" id="ex3">
+    <h3>تمرين ٣ · اختاري الجملة الصح (٨)</h3>
+    <p style="margin-top:12px"><b><b>١</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g1" value="a"><span class="latin">The school was build in 1990.</span></label><label data-v="b"><input type="radio" name="g1" value="b"><span class="latin">The school was built in 1990.</span></label><label data-v="c"><input type="radio" name="g1" value="c"><span class="latin">The school built in 1990.</span></label></div><p style="margin-top:12px"><b><b>٢</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g2" value="a"><span class="latin">Arabic is speak in Egypt.</span></label><label data-v="b"><input type="radio" name="g2" value="b"><span class="latin">Arabic is spoken in Egypt.</span></label><label data-v="c"><input type="radio" name="g2" value="c"><span class="latin">Arabic speaks in Egypt.</span></label></div><p style="margin-top:12px"><b><b>٣</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g3" value="a"><span class="latin">The book was wrote by a writer.</span></label><label data-v="b"><input type="radio" name="g3" value="b"><span class="latin">The book was written by a writer.</span></label><label data-v="c"><input type="radio" name="g3" value="c"><span class="latin">The book was write by a writer.</span></label></div><p style="margin-top:12px"><b><b>٤</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g4" value="a"><span class="latin">The room cleans every day.</span></label><label data-v="b"><input type="radio" name="g4" value="b"><span class="latin">The room is cleaned every day.</span></label><label data-v="c"><input type="radio" name="g4" value="c"><span class="latin">The room is cleaning every day.</span></label></div><p style="margin-top:12px"><b><b>٥</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g5" value="a"><span class="latin">The results will announced tomorrow.</span></label><label data-v="b"><input type="radio" name="g5" value="b"><span class="latin">The results will be announced tomorrow.</span></label><label data-v="c"><input type="radio" name="g5" value="c"><span class="latin">The results will be announce tomorrow.</span></label></div><p style="margin-top:12px"><b><b>٦</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g6" value="a"><span class="latin">The letter wasn&#x27;t send.</span></label><label data-v="b"><input type="radio" name="g6" value="b"><span class="latin">The letter wasn&#x27;t sent.</span></label><label data-v="c"><input type="radio" name="g6" value="c"><span class="latin">The letter didn&#x27;t sent.</span></label></div><p style="margin-top:12px"><b><b>٧</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g7" value="a"><span class="latin">These cars are make in Japan.</span></label><label data-v="b"><input type="radio" name="g7" value="b"><span class="latin">These cars are made in Japan.</span></label><label data-v="c"><input type="radio" name="g7" value="c"><span class="latin">These cars make in Japan.</span></label></div><p style="margin-top:12px"><b><b>٨</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g8" value="a"><span class="latin">The homework must be did today.</span></label><label data-v="b"><input type="radio" name="g8" value="b"><span class="latin">The homework must be done today.</span></label><label data-v="c"><input type="radio" name="g8" value="c"><span class="latin">The homework must do today.</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">صحّحي</button><span class="fb" id="ex3-fb"></span></div>
+  </div>
+</section>
+<section class="screen" id="s-words">
+  <div class="card hero">
+    <h3>كلمات الأسبوع · ١٠٠ كلمة</h3>
+    <p>٢٠ كلمة في اليوم، خمس أيام. كل كلمة معاها جملة جاهزة، والكلمات الجديدة معاها معناها بالعربي.</p>
+  </div>
+repaired · shared · parents
+</section>
+
+<section class="screen" id="s-lesson">
+  <div class="card">
+    <h3>نص · How my street changed</h3>
+    <p class="note">اقري النص مرة واحدة من غير قاموس. بعدين اقري الأسئلة اللي تحته.</p>
+    <div class="text-en"><p>My street is very different now. Twenty years ago there was only one small shop, and the road was not paved.</p><p>The big school at the end of the street was built in 2005. Before that, the children were taught in a small building near the mosque. The new school was designed by an Egyptian engineer, and it was opened by the mayor.</p><p>Last year the street was repaired, and new lights were put on both sides. A small park was opened too, and trees were planted by the neighbours.</p><p>Now the street is cleaned every morning, and the rubbish is collected twice a week. My grandmother says the old days were quieter, but she likes the new park.</p></div>
+  </div>
+  <div class="card" id="ex4">
+    <h3>أسئلة على النص</h3>
+    <p style="margin-top:12px"><b><b>١ · المدرسة اتبنت إمتى؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="t1" value="a"><span class="">٢٠٠٥</span></label><label data-v="b"><input type="radio" name="t1" value="b"><span class="">٢٠١٠</span></label><label data-v="c"><input type="radio" name="t1" value="c"><span class="">١٩٩٥</span></label></div><p style="margin-top:12px"><b><b>٢ · قبل المدرسة كانوا بيتعلموا فين؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="t2" value="a"><span class="">مبنى صغير قريب من الجامع</span></label><label data-v="b"><input type="radio" name="t2" value="b"><span class="">البيت</span></label><label data-v="c"><input type="radio" name="t2" value="c"><span class="">مدرسة تانية</span></label></div><p style="margin-top:12px"><b><b>٣ · إيه اللي اتعمل السنة اللي فاتت؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="t3" value="a"><span class="">الشارع اتصلّح</span></label><label data-v="b"><input type="radio" name="t3" value="b"><span class="">المدرسة اتقفلت</span></label><label data-v="c"><input type="radio" name="t3" value="c"><span class="">المحل اتفتح</span></label></div><p style="margin-top:12px"><b><b>٤ · الزبالة بتتجمع كام مرة؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t4" value="a"><span class="">مرة</span></label><label data-v="b"><input type="radio" name="t4" value="b"><span class="">مرتين</span></label><label data-v="c"><input type="radio" name="t4" value="c"><span class="">تلاتة</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
+  </div>
+  <div class="card">
+    <h3>محادثة · Who built it?</h3>
+    <div class="dlg"><div class="line"><span class="who">Salma:</span><span>This building looks new. When was it built?</span></div><div class="line"><span class="who">Menna:</span><span>It was built last year. It is the new library.</span></div><div class="line"><span class="who">Salma:</span><span>Who designed it?</span></div><div class="line"><span class="who">Menna:</span><span>It was designed by a young architect from Alexandria.</span></div><div class="line"><span class="who">Salma:</span><span>Are the books there in English too?</span></div><div class="line"><span class="who">Menna:</span><span>Yes, some books are written in English. Most of them were bought from abroad.</span></div><div class="line"><span class="who">Salma:</span><span>Is it open every day?</span></div><div class="line"><span class="who">Menna:</span><span>It is closed on Fridays, but it is opened at nine every other day.</span></div><div class="line"><span class="who">Salma:</span><span>Let us go tomorrow.</span></div><div class="line"><span class="who">Menna:</span><span>Good. The membership is given for free this month.</span></div></div>
+    <p class="note">كلمات الأسبوع: was built · was designed · is opened · is closed · was bought · architect.</p>
+  </div>
+  <div class="card" id="ex5">
+    <h3>كمّلي المحادثة</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">Salma: When <input class="fill" data-a="was"> it built?</span></li><li><span class="n">٢</span><span class="sen">Menna: It was <input class="fill" data-a="designed"> by a young architect.</span></li><li><span class="n">٣</span><span class="sen">Menna: The membership is <input class="fill" data-a="given"> for free.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen skills" id="s-skills">
+  <div class="card">
+    <h3><span class="badge">استماع</span> اسمعي درس الأسبوع</h3>
+    <p>درس ELLLO للأسبوع ده فيه ناس بتوصف مبانٍ وحاجات اتعملت إمتى.</p>
+    <div class="btnrow">
+      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L2-01-AimeeTodd-Intros-BeVerb.htm" data-ext="https://www.elllo.org/english/grammar/L2-01-AimeeTodd-Intros-BeVerb.htm" data-title="ELLLO · Lesson">افتحي الدرس</button>
+    </div>
+    <p class="note">بعدها اوصفي حاجة في شارعك: <span class='latin'>The school was built in …</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كلام</span> دقيقة عن مكان</h3>
+    <ul class="checklist"><li>مكان قريب: <span class='latin'>The school was built in …</span></li><li>مين عمله: <span class='latin'>It was designed by …</span></li><li>حاجة بتتعمل كل يوم: <span class='latin'>The street is cleaned every …</span></li><li>حاجة لسه: <span class='latin'>The work hasn't been finished yet.</span></li><li>حاجة هتتعمل: <span class='latin'>The results will be announced …</span></li><li>حاجة مش مسموحة: <span class='latin'>Phones aren't allowed here.</span></li></ul>
+    <p class="note">سجّلي دقيقة، وبعدين اسمعيها: لو نسيتي القاعدة، أعيديها.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">قراية</span> النص بصوت عالي</h3>
+    <p>ارجعي لنص «How my street changed» واقريه بصوت عالي مرتين. المرة التانية في دقيقة ونص.</p>
+    <div class="btnrow"><button type="button" class="btn" data-go="lesson">افتحي النص</button></div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كتابة</span> سبع جمل مجهول</h3>
+    <ul class="checklist"><li>جملتين بـ <span class='latin'>was/were + p.p.</span></li><li>جملة بـ <span class='latin'>is + p.p.</span></li><li>جملة بـ <span class='latin'>will be + p.p.</span></li><li>جملة فيها <span class='latin'>by</span></li></ul>
+    <p class="note">راجعي: لازم التصريف التالت مش الأول (<span class="latin">built</span> مش <span class="latin">build</span>).</p>
+  </div>
+</section>
+
+<section class="screen" id="s-phonics">
+  <div class="card hero">
+    <h3>فونتكس الأسبوع · ٣ أصوات</h3>
+    <p>كل أسبوع ٣ أصوات من كلمات الوحدة. اسمعي الكلمة في YouGlish وكرّريها ٣ مرات بصوت عالي.</p>
+  </div>
+  <div class="card"><h3>١ · الصوت <span class="latin">/ɔː/</span></h3><p>زي «أو» ممدودة.</p><div class="snd"><span class="ip">/ɔː/</span><span class="ex">bought · floor · door</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/bought/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/bought/english/us?" data-title="bought">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/floor/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/floor/english/us?" data-title="floor">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/door/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/door/english/us?" data-title="door">نطق</button></div><div class="pair"><span>bought</span><span>but</span><span>floor</span><span>flow</span></div><div class="vfacade" style="margin-top:10px" data-vid="NUVCtfWZXgU" data-title="/ɔː/" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/NUVCtfWZXgU/hqdefault.jpg" alt="/ɔː/" loading="lazy"><span class="vplay">▶</span></div></div><div class="card"><h3>٢ · الصوت <span class="latin">/ʌ/</span></h3><p>زي «أَ» قصيرة في وسط الكلمة.</p><div class="snd"><span class="ip">/ʌ/</span><span class="ex">built · money · country</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/built/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/built/english/us?" data-title="built">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/money/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/money/english/us?" data-title="money">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/country/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/country/english/us?" data-title="country">نطق</button></div><div class="pair"><span>built</span><span>belt</span><span>money</span><span>many</span></div><div class="vfacade" style="margin-top:10px" data-vid="Q3nrd7Xm61E" data-title="/ʌ/" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/Q3nrd7Xm61E/hqdefault.jpg" alt="/ʌ/" loading="lazy"><span class="vplay">▶</span></div></div><div class="card"><h3>٣ · الصوت <span class="latin">/eə/</span></h3><p>زي «إيه» بعدها راء خفيفة.</p><div class="snd"><span class="ip">/eə/</span><span class="ex">repaired · shared · parents</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/repaired/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/repaired/english/us?" data-title="repaired">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/shared/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/shared/english/us?" data-title="shared">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/parents/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/parents/english/us?" data-title="parents">نطق</button></div><div class="pair"><span>repaired</span><span>repeated</span><span>parents</span><span>presents</span></div><div class="vfacade" style="margin-top:10px" data-vid="ElcNBKKTVBA" data-title="/eə/" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/ElcNBKKTVBA/hqdefault.jpg" alt="/eə/" loading="lazy"><span class="vplay">▶</span></div></div>
+  <div class="card" id="ex6">
+    <h3>دربي ودنك</h3>
+    <p style="margin-top:12px"><b><b>١ · أنهي كلمة فيها /ɔː/؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p1" value="a"><span class="latin">floor</span></label><label data-v="b"><input type="radio" name="p1" value="b"><span class="latin">built</span></label><label data-v="c"><input type="radio" name="p1" value="c"><span class="latin">repaired</span></label></div><p style="margin-top:12px"><b><b>٢ · أنهي كلمة فيها /ʌ/؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p2" value="a"><span class="latin">bought</span></label><label data-v="b"><input type="radio" name="p2" value="b"><span class="latin">money</span></label><label data-v="c"><input type="radio" name="p2" value="c"><span class="latin">shared</span></label></div><p style="margin-top:12px"><b><b>٣ · أنهي كلمة فيها /eə/؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p3" value="a"><span class="latin">repaired</span></label><label data-v="b"><input type="radio" name="p3" value="b"><span class="latin">floor</span></label><label data-v="c"><input type="radio" name="p3" value="c"><span class="latin">built</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">صحّحي</button><span class="fb" id="ex6-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen" id="s-exam">
+  <div class="card hero">
+    <h3>امتحان الوحدة ١٥</h3>
+    <p>١٢ سؤال على القواعد والكلمات والنص والفونتكس. جاوبي وبعدين دوسي «صحّحي» عشان تشوفي نتيجتك.</p>
+    <p class="note" id="exam-best"></p>
+  </div>
+  <div id="exam-box"></div>
+  <div class="card">
+    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">صحّحي الامتحان</button><span class="fb" id="exam-fb"></span></div>
+    <div id="exam-review"></div>
+  </div>
+</section>
+</main>
+<script>
+const tabs=document.querySelectorAll('nav button');
+const screens=document.querySelectorAll('.screen');
+function show(id){
+  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+show(new URLSearchParams(location.search).get('p')||'grammar');
+document.addEventListener('click', function(e){
+  var f = e.target.closest ? e.target.closest('.vfacade') : null;
+  if(!f) return;
+  var id = f.getAttribute('data-vid'), t = f.getAttribute('data-title')||'';
+  var d = document.createElement('div'); d.className = 'vframe';
+  d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>';
+  f.parentNode.replaceChild(d, f);
+});
+document.addEventListener('keydown', function(e){
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('vfacade')){ e.preventDefault(); e.target.click(); }
+});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
+function openView(d){
+  viewEl.querySelector('.v-title').textContent=d.title||'';
+  viewEl.querySelector('.v-ext').href=d.ext||d.src||'#';
+  if(d.blocked==='1'){frame.style.display='none';frame.removeAttribute('src');fb.style.display='block';fb.querySelector('.v-fb-btn').href=d.ext||d.src;}
+  else{fb.style.display='none';frame.style.display='block';frame.src=d.src;}
+  viewEl.classList.add('on');document.body.style.overflow='hidden';
+}
+function closeView(){viewEl.classList.remove('on');frame.removeAttribute('src');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;e.preventDefault();openView(b.dataset);});
+document.getElementById('vclose').addEventListener('click',closeView);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
+document.querySelectorAll('[data-check]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.check);
+    let ok=0,total=0;
+    box.querySelectorAll('input.fill').forEach(inp=>{
+      total++;
+      const ans=(inp.dataset.a||'').split('|').map(s=>s.trim().toLowerCase());
+      const val=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const good=ans.includes(val);
+      inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
+      if(good)ok++;
+    });
+    box.querySelectorAll('.mcq').forEach(q=>{
+      const pick=q.querySelector('input:checked');
+      if(!pick)return;
+      total++;
+      const right=q.dataset.a;
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      pick.closest('label').classList.add(pick.value===right?'ok':'no');
+      if(pick.value===right)ok++;
+      else{const t=q.querySelector('label[data-v="'+right+'"]');if(t)t.classList.add('ok');}
+    });
+    const out=document.getElementById(btn.dataset.check+'-fb');
+    if(out){out.textContent=ok+' من '+total+' صح';out.className='fb '+(ok===total?'good':'bad');}
+  });
+});
+
+const EXAM=[{"p":"قواعد","q":"The school ___ built in 1990.","o":["was","were","is"],"a":0},{"p":"قواعد","q":"Arabic is ___ in Egypt.","o":["spoken","spoke","speak"],"a":0},{"p":"قواعد","q":"The book was ___ by a famous writer.","o":["written","wrote","write"],"a":0},{"p":"قواعد","q":"The results ___ be announced tomorrow.","o":["will","are","have"],"a":0},{"p":"قواعد","q":"The room is ___ every day.","o":["cleaned","clean","cleaning"],"a":0},{"p":"كلمات","q":"معنى architect","o":["مهندس معماري","نجار","سواق"],"a":0},{"p":"كلمات","q":"معنى paved (طريق)","o":["مفروش/معبّد","واسع","طويل"],"a":0},{"p":"كلمات","q":"كمّلي: The rubbish is ___ twice a week. (بيتجمع)","o":["collected","collected up","gather"],"a":0},{"p":"الدرس","q":"مين صمّم المدرسة؟","o":["مهندس مصري","مهندس أجنبي","الحكومة"],"a":0},{"p":"الدرس","q":"المكتبة بتتقفل إمتى؟","o":["الجمعة","السبت","مبتتقفلش"],"a":0},{"p":"فونتكس","q":"أنهي كلمة فيها /ɔː/؟","o":["floor","built","repaired"],"a":0},{"p":"فونتكس","q":"أنهي كلمة فيها /ʌ/؟","o":["shared","money","bought"],"a":1}];
+const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فونتكس:'phonics'};
+(function(){
+  const box=document.getElementById('exam-box');
+  if(!box)return;
+  box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+
+    '<p class="latin" style="direction:ltr;text-align:left;font-size:15px;color:var(--ink)">'+x.q+'</p>'+
+    '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
+    '<span class="'+([...o].some(c=>c>='A'&&c<='z')?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
+  const bestKey='w15_exam_best';
+  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='أعلى نتيجة ليك لحد دلوقتي: '+b+' من '+EXAM.length;};
+  showBest();
+  document.getElementById('exam-go').addEventListener('click',()=>{
+    let ok=0;const wrong=[];
+    EXAM.forEach((x,i)=>{
+      const q=box.querySelector('.exam-q[data-i="'+i+'"]');
+      const pick=q.querySelector('input:checked');
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      q.querySelector('.mcq label[data-v="'+x.a+'"]').classList.add('ok');
+      if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
+    });
+    const fb=document.getElementById('exam-fb');
+    fb.textContent=ok+' من '+EXAM.length;
+    fb.className='fb '+(ok===EXAM.length?'good':'bad');
+    const best=parseInt(localStorage.getItem(bestKey)||'0',10);
+    if(ok>best){localStorage.setItem(bestKey,String(ok));}
+    showBest();
+    const rev=document.getElementById('exam-review');
+    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">كل حاجة صح. اقفلي الوحدة وروحي لليوم اللي بعده.</p>';}
+    else{
+      const parts=[...new Set(wrong.map(w=>w.p))];
+      rev.innerHTML='<p class="note" style="margin-top:12px">محتاجة مراجعة في: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
+      rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+    }
+  });
+})();
+</script>
+</body>
+</html>

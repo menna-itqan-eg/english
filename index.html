@@ -414,7 +414,7 @@ function grammarVideosHTML(){
       '<li><span class="num">' + ar(w) + '</span><span class="body"><b>' + title + '</b>' +
       '<span class="note latin" style="display:block">' + unit + '</span>' +
       '<span class="note" style="display:block">المستوى: ' + level + ' · ' + why + '</span>' +
-      '<span class="links"><button type="button" class="btn" data-src="' + ytById(id) + '" data-ext="https://www.youtube.com/watch?v=' + id + '" data-title="' + title + '">شوفي الفيديو</button></span>' +
+      '<span class="links">' + (id ? '<button type="button" class="btn" data-src="' + ytById(id) + '" data-ext="https://www.youtube.com/watch?v=' + id + '" data-title="' + title + '">شوفي الفيديو</button>' : '<span class="note">مفيش فيديو من Rebecca للقاعدة دي — مستنية قرارك</span>') + '</span>' +
       '</span></li>').join('') + '</ul></section>';
 }
 

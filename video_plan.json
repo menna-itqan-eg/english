@@ -1,26 +1,170 @@
 {
-  "grammar": [
-    {"w":1,"unit":"The verb be","id":"pQwWrlLplog","title":"شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)","level":"أساسيات ١","why":"أول قاعدة في الوحدة، ونفس ترتيبها: إثبات ثم نفي ثم سؤال."},
-    {"w":2,"unit":"The present simple","id":"rlbFDiuwlF0","title":"شرح زمن المضارع البسيط Present Simple","level":"أساسيات ١","why":"نفس قاعدة الأسبوع بالترتيب المصري، وأبطأ من اللي بعده."},
-    {"w":3,"unit":"The present continuous","id":"ZqQG54yds-Y","title":"شرح زمن المضارع المستمر Present Continuous","level":"أساسيات ٢","why":"بعد المضارع البسيط مباشرة عشان الفرق يثبت."},
-    {"w":4,"unit":"The past simple","id":"oSNLR7zep_E","title":"الماضي البسيط في اللغة الإنجليزية","level":"أساسيات ٢","why":"أول زمن ماضي، لسه في نفس المستوى."},
-    {"w":5,"unit":"The past continuous","id":"oBzkMfEXj1s","title":"شرح زمن الماضي المستمر Past Continuous","level":"أساسيات ٣","why":"يزوّد صعوبة بسيطة: زمنين ماضي في نفس الجملة."},
-    {"w":6,"unit":"Counting and quantity","id":"pSmb_JQqcqY","title":"شرح some و any (إثبات، نفي، سؤال)","level":"أساسيات ٣","why":"قاعدة الكميات بنفس تقسيمة الوحدة."},
-    {"w":7,"unit":"Articles and demonstratives","id":"8rrbrucTJHA","title":"شرح a / an / the","level":"متوسط ١","why":"أول قاعدة مش زمن، وبتحتاج تركيز أعلى."},
-    {"w":8,"unit":"Possession","id":"UtlDc0-D5nE","title":"صفات وضمائر الملكية my / mine","level":"متوسط ١","why":"يكمّل أدوات التعريف: ملكية بدل تنكير."},
-    {"w":9,"unit":"Modals 1","id":"2qceNc2222g","title":"شرح can / could / may / might (أفعال المودال)","level":"متوسط ٢","why":"أول مرة الأفعال الناقصة، وشرحها هنا مقارن."},
-    {"w":10,"unit":"Modals 2","id":"UnlxToin8Qc","title":"شرح must / mustn't / have to","level":"متوسط ٢","why":"يكمّل المودالز بالمعاني الأقوى."},
-    {"w":11,"unit":"Comparing","id":"NSZaT2_W8zo","title":"شرح المقارنة والتفضيل Comparative and Superlative","level":"متوسط ٣","why":"قاعدة وصفية أطول، ومحتاجة أمثلة كتير."},
-    {"w":12,"unit":"The present perfect","id":"cfYSzcZSw3U","title":"شرح زمن المضارع التام Present Perfect","level":"متوسط ٣","why":"أصعب زمن في المرحلة، بييجي بعد ما الأزمنة البسيطة ثبتت."},
-    {"w":13,"unit":"The future","id":"PRp7qezu02A","title":"المستقبل البسيط والفرق بين will و going to","level":"متوسط ٤","why":"مقارنة بين شكلين للمستقبل، مستوى أعلى من الوحدات اللي قبله."},
-    {"w":14,"unit":"The first conditional","id":"Mv0aDhlF77c","title":"شرح if الشرطية: الحالة الصفرية والأولى","level":"متوسط ٤","why":"جملة من شقين، أول قاعدة تركيب معقّد."},
-    {"w":15,"unit":"The passive","id":"ffJr9CG3k2k","title":"شرح المبني للمجهول Passive بالكامل","level":"أعلى ١","why":"تحويل كامل للجملة، أعلى حاجة في الـ١٦ أسبوع."},
-    {"w":16,"unit":"Review","id":"r4oIBU7M2GQ","title":"شرح أهم قواعد اللغة الإنجليزية في ٢٥ دقيقة","level":"مراجعة","why":"مراجعة الوحدة الأخيرة: كل القواعد في فيديو واحد."}
-  ],
-  "weekSources": [
-    {"weeks":"1-4","level":"مستوى ١ · أساسيات","sources":["دليلك للانجليزي من أول الكورس (توقيت الأسبوع)","ELLLO Level 1","ياسمين خالد: فيديو الخطة «٢٠ دقيقة كل يوم» كخريطة للطريقة"]},
-    {"weeks":"5-8","level":"مستوى ٢ · تثبيت","sources":["دليلك للانجليزي (توقيت الأسبوع)","ELLLO Level 1 ثم Level 2","Easy English للمحادثة البسيطة"]},
-    {"weeks":"9-12","level":"مستوى ٣ · متوسط","sources":["ELLLO Level 2 ثم Level 3","ياسمين خالد: «اتكلم زي الأجانب في أقل من ٣٠ يوم»","دليلك للانجليزي (توقيت الأسبوع)"]},
-    {"weeks":"13-16","level":"مستوى ٤ · أعلى","sources":["ELLLO Level 3 ثم Level 4","ياسمين خالد: «ليه بنفهم إنجليزي بس مش بنتكلم بيه؟»","دليلك للانجليزي (توقيت الأسبوع)"]}
-  ]
+ "grammar": [
+  {
+   "w": 1,
+   "unit": "The verb be: am / is / are",
+   "id": "-t1NyVAnOmc",
+   "title": "Basic English Grammar: Using \"to be\" to describe your life",
+   "level": "Level 1",
+   "why": "أول قاعدة، وشرحها بالإنجليزي المبسط مع أمثلة عن حياتك."
+  },
+  {
+   "w": 2,
+   "unit": "The present simple",
+   "id": "Z19NAX_gWxI",
+   "title": "Learn English Tenses: PRESENT SIMPLE",
+   "level": "Level 1",
+   "why": "نفس قاعدة الأسبوع، ومن سلسلة الأزمنة اللي بتبني على بعضها."
+  },
+  {
+   "w": 3,
+   "unit": "The present continuous",
+   "id": "w04YVmJR4w4",
+   "title": "Learn English Tenses: PRESENT CONTINUOUS (PRESENT PROGRESSIVE)",
+   "level": "Level 1",
+   "why": "بعد المضارع البسيط مباشرة في نفس السلسلة."
+  },
+  {
+   "w": 4,
+   "unit": "The past simple",
+   "id": "dmJrYbDjxQY",
+   "title": "Learn English Tenses: PAST SIMPLE",
+   "level": "Level 2",
+   "why": "أول زمن ماضي، ونفس ترتيب السلسلة."
+  },
+  {
+   "w": 5,
+   "unit": "The past continuous",
+   "id": "bTWa5M4UMO8",
+   "title": "Learn English Tenses: PAST CONTINUOUS",
+   "level": "Level 2",
+   "why": "يكمّل الماضي، وبيقارن بينه وبين الماضي البسيط."
+  },
+  {
+   "w": 6,
+   "unit": "Counting and quantity: some, any, much, many",
+   "id": "7A9MFMk8Kzg",
+   "title": "“SOME” or “ANY”? It’s easy!",
+   "level": "Level 2",
+   "why": "قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو FEW/LITTLE لو حبت تزوّد."
+  },
+  {
+   "w": 7,
+   "unit": "Articles and demonstratives: a, the, this, that",
+   "id": "McQnOYChcGs",
+   "title": "Grammar: Using THE with common and abstract nouns",
+   "level": "Level 2",
+   "why": "أقرب فيديو عندها لأدوات التعريف، بس بيغطي THE مش a/an — شوفي القرار تحت."
+  },
+  {
+   "w": 8,
+   "unit": "Possession: my, mine, 's",
+   "id": "ZyhKi0pRwEw",
+   "title": "“MY” or “MINE”? “YOUR” or “YOURS”? Possessive Pronouns & Adjectives",
+   "level": "Level 2",
+   "why": "الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة."
+  },
+  {
+   "w": 9,
+   "unit": "Modals 1: can, could, may, might",
+   "id": "5Dq7lEw7CKM",
+   "title": "No more mistakes with MODALS! 3 Easy Rules",
+   "level": "Level 3",
+   "why": "قواعد المودالز العامة الأول، وبعدها فيديو CAN/COULD."
+  },
+  {
+   "w": 10,
+   "unit": "Modals 2: must, have to, should",
+   "id": "kD_DXOAaDQU",
+   "title": "How to use the modal SHOULD in English",
+   "level": "Level 3",
+   "why": "يبدأ بـ SHOULD لأنه الأكثر استخدامًا، وبعده must/have to."
+  },
+  {
+   "w": 11,
+   "unit": "Comparing: bigger, the biggest",
+   "id": "cpQbmdKkNFs",
+   "title": "Comparative & Superlative Adjectives in English: Complete Guide",
+   "level": "Level 3",
+   "why": "شرح كامل للمقارنة والتفضيل في فيديو واحد."
+  },
+  {
+   "w": 12,
+   "unit": "The present perfect: I have done",
+   "id": "vd0yESrQMs0",
+   "title": "Learn English Tenses: PRESENT PERFECT",
+   "level": "Level 3",
+   "why": "أصعب زمن في المرحلة، وبيجي بعد ما الأزمنة البسيطة ثبتت."
+  },
+  {
+   "w": 13,
+   "unit": "The future: will and going to",
+   "id": "VX95vEL-OdU",
+   "title": "Learn English Tenses: FUTURE – “will” or “going to”?",
+   "level": "Level 4",
+   "why": "مقارنة بين شكلين للمستقبل، مستوى أعلى من اللي قبله."
+  },
+  {
+   "w": 14,
+   "unit": "If and when: the first conditional",
+   "id": "",
+   "title": "",
+   "level": "Level 4",
+   "why": "مفيش فيديو عندها للشرط الأول — محتاج قرار."
+  },
+  {
+   "w": 15,
+   "unit": "The passive: it was built",
+   "id": "",
+   "title": "",
+   "level": "Level 4",
+   "why": "مفيش فيديو عندها للمبني للمجهول — محتاج قرار."
+  },
+  {
+   "w": 16,
+   "unit": "Review",
+   "id": "aUJO_0phvbw",
+   "title": "Learn English Tenses: Review of ALL 12 TENSES in English",
+   "level": "Review",
+   "why": "مراجعة الوحدة الأخيرة: كل الأزمنة في فيديو واحد."
+  }
+ ],
+ "weekSources": [
+  {
+   "weeks": "1-4",
+   "level": "Level 1 · basics",
+   "sources": [
+    "Rebecca · engVid: فيديو القاعدة",
+    "دليلك للانجليزي (توقيت الأسبوع)",
+    "ELLLO Level 1"
+   ]
+  },
+  {
+   "weeks": "5-8",
+   "level": "Level 2 · consolidation",
+   "sources": [
+    "Rebecca · engVid: فيديو القاعدة",
+    "دليلك للانجليزي",
+    "ELLLO Level 1 → 2"
+   ]
+  },
+  {
+   "weeks": "9-12",
+   "level": "Level 3 · intermediate",
+   "sources": [
+    "Rebecca · engVid: فيديو القاعدة",
+    "ELLLO Level 2 → 3",
+    "ياسمين خالد (خطة المستوى)"
+   ]
+  },
+  {
+   "weeks": "13-16",
+   "level": "Level 4 · upper",
+   "sources": [
+    "Rebecca · engVid: فيديو القاعدة",
+    "ELLLO Level 3 → 4",
+    "ياسمين خالد B1/B2"
+   ]
+  }
+ ]
 }

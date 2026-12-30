@@ -91,9 +91,9 @@ _OLD_CSS = r'''
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);
-  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
   font-size:15.5px;line-height:1.75;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-.latin{font-family:"Inter","El Messiri",system-ui,sans-serif;letter-spacing:0}
+.latin{font-family:"Inter",system-ui,sans-serif;letter-spacing:0}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:20;background:rgba(251,244,228,.95);
@@ -601,10 +601,10 @@ def build_week1():
 </section>'''
 
     g = [x for x in VPLAN['grammar'] if x['w'] == 1][0]
-    grammar = (grammar.replace('__GLEVEL__', 'Level: ' + g['level'] + ' · ' + g['why'])
+    grammar = (grammar.replace('__GLEVEL__', g['level'] + ' · ' + g['why'])
                       .replace('__GID__', g['id']).replace('__GTITLE__', g['title'].replace('"', '&quot;')))
     page = '''<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

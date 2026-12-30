@@ -91,7 +91,7 @@ document.querySelectorAll('[data-check]').forEach(btn=>{
 '''
 
 PAGE = '''<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -179,7 +179,7 @@ def render(u, n):
     video = ''
     if g['id']:
         video = ('<div class="card"><h3>Grammar video</h3>'
-                 '<p class="note">Level: %s · %s</p>'
+                 '<p class="note">%s · %s</p>'
                  '<div class="vfacade" data-vid="%s" data-title="%s" role="button" tabindex="0" aria-label="Play video">'
                  '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" loading="lazy">'
                  '<span class="vplay">▶</span></div>'

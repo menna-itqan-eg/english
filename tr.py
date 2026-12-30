@@ -12,6 +12,7 @@ MAP = {
 'شرح آدم لأدوات التعريف، وبطء ووضوح في الكلام مع أمثلة كتير':'Adam on articles: slow, clear speech with many examples',
 'الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة':'The difference between the possessive adjective and pronoun, the same confusion as the unit',
 'قواعد المودالز العامة الأول، وبعدها فيديو':'General modal rules first, then a video',
+'قواعد المودالز العامة الأول، وبعدها فيديو CAN/COULD':'General modal rules first, then a CAN / COULD video',
 'يبدأ بـ لأنه الأكثر استخدامًا، وبعده شرح كامل':'Starts with the most used one, then the full explanation',
 'للمقارنة والتفضيل في فيديو واحد':'Comparison and superlative in one video',
 'أصعب زمن في المرحلة، وبيجي بعد ما الأزمنة البسيطة ثبتت':'The hardest tense in this phase, after the simple tenses are solid',

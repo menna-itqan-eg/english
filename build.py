@@ -87,11 +87,12 @@ nav{display:flex;gap:5px;overflow-x:auto;padding:12px 0 11px;scrollbar-width:non
 nav::-webkit-scrollbar{display:none}
 nav button{
   flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;
-  padding:7px 10px;border-radius:999px;border:1px solid var(--line);
-  background:var(--paper);color:var(--ink-2);cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s;
+  padding:9px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;
+  background:transparent;color:#A8A29A;cursor:pointer;
+  transition:color .15s,border-color .15s;
 }
-nav button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+nav button:hover{color:#141310}
+nav button.on{background:transparent;border-color:transparent;border-bottom-color:#141310;color:#141310;font-weight:600}
 
 /* cards */
 .screen{display:none;padding-top:16px}
@@ -247,6 +248,47 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .v-fallback .big{font-size:30px;color:var(--gold);margin-bottom:10px}
 .v-fallback p{font-size:14px;color:var(--ink-2);line-height:1.75;margin:0 0 16px}
 .v-fallback .btn{font-size:14px;padding:11px 18px}
+
+/* ---------- home: the screen that empties ---------- */
+.h2{max-width:640px;margin:0 auto;padding:26px 18px 40px}
+.h2date{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.14em;color:#BDB8AD;text-transform:uppercase}
+.h2unit{font-size:13px;color:#8C877C;margin-top:8px;line-height:1.8}
+.h2unit .latin{display:block;font-size:12px;color:#A8A29A;margin-top:2px}
+.h2hero{display:flex;align-items:flex-end;gap:14px;margin:16px 0 4px}
+.h2hero b{font-family:Inter,system-ui,sans-serif;font-size:76px;font-weight:600;line-height:.85;letter-spacing:-.04em;color:#141310}
+.h2hero div{padding-bottom:7px}
+.h2hero span{display:block;font-size:16px;color:#141310}
+.h2hero em{display:block;font-style:normal;font-size:11.5px;color:#BDB8AD;margin-top:3px}
+.h2list{margin-top:22px}
+.h2task{padding:16px 0;border-bottom:1px solid #F1EFEA;position:relative}
+.h2task:first-child{padding-top:6px}
+.h2tt{font-size:15.5px;color:#141310;display:flex;align-items:baseline;gap:10px}
+.h2tt em{font-style:normal;font-family:Inter,system-ui,sans-serif;font-size:11px;color:#BDB8AD;margin-inline-start:auto}
+.h2tn{font-size:12px;color:#A8A29A;margin-top:4px;line-height:1.8}
+.h2lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.h2l{font-size:12px;color:#5C5140;text-decoration:none;border-bottom:1px solid #E2DED6;padding-bottom:1px}
+.h2l:hover{border-color:#8C6820;color:#141310}
+.h2done{position:absolute;inset-inline-end:0;top:12px;font-family:"El Messiri",sans-serif;font-size:11.5px;color:#8C877C;background:#fff;border:1px solid #E8E4DC;border-radius:999px;padding:4px 12px;cursor:pointer}
+.h2done:hover{border-color:#141310;color:#141310}
+.h2gone{margin-top:14px;padding-top:12px;border-top:1px dashed #EDEAE3;font-size:12px;color:#C6C1B8;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.h2gone span{font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#D2CDC4}
+.h2gone s{color:#D2CDC4}
+.h2empty{padding:18px 0;color:#BDB8AD;font-size:13.5px}
+.h2card{margin-top:20px;border:1px solid #F0EDE7;border-radius:12px;padding:14px 16px}
+.h2ct{font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#C6C1B8;margin-bottom:10px}
+.h2words{margin-top:24px}
+.h2wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 16px}
+.h2wgrid a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid #F4F1EB;text-decoration:none;color:#141310;font-size:13.5px}
+.h2wgrid a b{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;direction:ltr}
+.h2wgrid a span{font-size:11px;color:#BDB8AD}
+.h2more{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;padding-top:16px;border-top:1px solid #F1EFEA}
+.h2more a{font-size:12px;color:#A8A29A;text-decoration:none}
+.h2more a:hover{color:#141310}
+.h2foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:#C6C1B8}
+.h2bars{display:flex;gap:3px;align-items:flex-end}
+.h2bars i{width:4px;height:14px;background:#F0EDE7;border-radius:1px;display:block}
+.h2bars i.on{background:#141310}
+@media (max-width:520px){.h2{padding:20px 16px 34px}.h2hero b{font-size:68px}.h2wgrid{grid-template-columns:1fr 1fr;gap:0 12px}}
 </style>
 </head>
 <body>
@@ -389,96 +431,95 @@ document.addEventListener('click', e => {
   openView(b.dataset);
 });
 document.getElementById('vclose').addEventListener('click', closeView);
+document.addEventListener('click', function (e) {
+  const b = e.target.closest ? e.target.closest('[data-done]') : null;
+  if (!b) return;
+  const host = document.getElementById('h2home');
+  if (!host) return;
+  const day = host.getAttribute('data-day');
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem('done:' + day) || '[]'); } catch (err) { arr = []; }
+  const id = b.getAttribute('data-done');
+  if (arr.indexOf(id) < 0) arr.push(id);
+  try { localStorage.setItem('done:' + day, JSON.stringify(arr)); } catch (err) {}
+  document.getElementById('s-today').innerHTML = todayHTML();
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
 
 /* ---------- today ---------- */
 function todayHTML() {
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const info = dayInfo(midnight);
-  const ygCard = '<section class="card"><h3>YouGlish</h3>' +
-    '<p class="note">اكتبي أي كلمة إنجليزي وشوفيها بتتقال في فيديوهات حقيقية.</p>' +
-    '<div class="search"><input id="ygq" dir="ltr" inputmode="latin" placeholder="word" aria-label="كلمة إنجليزي">' +
-    '<button type="button" class="btn solid" id="yggo">دوّري</button></div>' +
-    '<p class="note" id="ygnote" style="margin-top:8px"></p></section>';
-  const prog = done => '<section class="card"><div class="rowtop"><h3>تقدّمك</h3><span class="pill">' + ar(Math.round(done / 96 * 100)) + '٪</span></div>' +
-    '<div class="prog"><i style="width:' + Math.round(done / 96 * 100) + '%"></i></div>' +
-    '<div class="progmeta"><span>١٠ يناير</span><span>١ مايو</span></div></section>';
+  const q = new URLSearchParams(location.search).get('d');
+  const KEY = d => 'done:' + d.toISOString().slice(0, 10);
+  const getDone = d => { try { return JSON.parse(localStorage.getItem(KEY(d)) || '[]'); } catch (e) { return []; } };
+  const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
+  const linksHTML = ls => ls.map(l => '<a class="h2l" href="' + l.href + '" data-src="' + (l.src || l.href) + '" data-ext="' + (l.ext || l.href) + '" data-title="' + (l.title || l.label) + '">' + l.label + '</a>').join('');
+  const more = '<nav class="h2more" aria-label="أقسام الموقع"><a href="?s=plan">الخطة</a><a href="?s=year">السنة</a><a href="?s=video">فيديو</a><a href="?s=pod">بودكاست</a><a href="?s=site">مواقع</a><a href="?s=book">كتب</a><a href="?s=exam">امتحانات</a></nav>';
+  const foot = (dayN, total, words) => '<div class="h2foot"><span>' + ar(dayN) + ' من ' + ar(total) + ' يوم</span>' +
+    '<span class="h2bars">' + Array.from({length: 20}, (_, i) => '<i class="' + (i < Math.round(dayN / total * 20) ? 'on' : '') + '"></i>').join('') + '</span>' +
+    '<span>' + ar(words) + ' كلمة</span></div>';
 
   if (!info && midnight < START) {
     const left = Math.ceil((START - midnight) / 86400000);
-    return '<section class="card hero"><div class="rowtop"><h2>الخطة لسه ما بدأتش</h2><span class="pill">فاضل ' + ar(left) + ' يوم</span></div>' +
-      '<p class="meta">تبدأ ' + DOW[START.getDay()] + ' ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + ' · الوحدة ١</p>' +
-      '<p class="unit-en latin">' + WEEKS[0].unit.en + '</p><p class="unit-ar">' + WEEKS[0].unit.ar + '</p>' +
-      '<div class="links">' + unit(1, 'الوحدة ١') + '</div></section>' + ygCard + prog(0);
+    return '<div class="h2"><div class="h2date">' + DOW[START.getDay()] + ' · ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + '</div>' +
+      '<div class="h2unit">الخطة لسه ما بدأتش · فاضل ' + ar(left) + ' يوم</div>' +
+      '<div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام النهاردة</span><em>البداية ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">أول حاجة هتعمليها</div><div class="h2task"><div class="h2tt">الوحدة ١ · ' + WEEKS[0].unit.ar + '</div>' +
+      '<div class="h2lrow">' + linksHTML([{label:'افتحي الوحدة', href:'weeks/w1/index.html', title:'الوحدة ١'}]) + '</div></div></div>' +
+      more + foot(0, 96, 0) + '</div>';
   }
   if (!info && midnight.getDay() === FRIDAY) {
     const nextIdx = STUDY.findIndex(d => d.getTime() > midnight.getTime());
-    const nWeek = Math.floor(nextIdx / 6) + 1, nPos = nextIdx % 6;
-    const nUnit = WEEKS[nWeek - 1].unit;
-    return '<section class="card hero"><div class="rowtop"><h2>النهاردة راحة</h2><span class="pill">الجمعة</span></div>' +
-      '<div class="rest"><div class="big">☾</div><p class="sub" style="margin:0">مفيش إنجليزي النهاردة. الكلام بيرجع بكرة.</p></div></section>' +
-      '<section class="card"><h3>بكرة السبت</h3><p class="sub">مراجعة الأسبوع · كلمات ' + ar((nWeek - 1) * 5 + 1) + ' لـ ' + ar(nWeek * 5) + ' · الوحدة ' + ar(nUnit.n) + '</p>' +
-      '<p class="unit-en latin">' + nUnit.en + '</p></section>' + ygCard + prog(nextIdx);
+    const nWeek = Math.floor(nextIdx / 6) + 1, nUnit = WEEKS[nWeek - 1].unit;
+    return '<div class="h2"><div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + '</div>' +
+      '<div class="h2unit">راحة · مفيش مهام النهاردة</div>' +
+      '<div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام النهاردة</span><em>الجمعة راحة</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">بكرة السبت</div><div class="h2task"><div class="h2tt">مراجعة الأسبوع · الوحدة ' + ar(nUnit.n) + '</div>' +
+      '<div class="h2tn latin">' + nUnit.en + '</div></div></div>' + more + foot(nextIdx, 96, 0) + '</div>';
   }
   if (!info) {
-    return '<section class="card hero"><div class="rowtop"><h2>خلصت الـ١٦ أسبوع</h2></div>' +
-      '<p class="meta">آخر يوم كان ' + ar(STUDY[95].getDate()) + ' ' + MON[STUDY[95].getMonth()] + ' ' + ar(2027) + '.</p></section>' + prog(96);
+    return '<div class="h2"><div class="h2date">' + ar(STUDY[95].getDate()) + ' ' + MON[STUDY[95].getMonth()] + ' ' + ar(2027) + '</div>' +
+      '<div class="h2unit">خلصت الـ١٦ أسبوع</div><div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام فاضلة</span><em>وخلصت الخطة</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">اللي جاي</div><div class="h2task"><div class="h2tt">المرحلة ٢ · من B1 لـ C1</div>' +
+      '<div class="h2lrow">' + linksHTML([{label:'السنة كلها', href:'?s=year', title:'السنة'}]) + '</div></div></div>' + more + foot(96, 96, 0) + '</div>';
   }
 
-  const wk = info.wk, u = wk.unit;
-  const day = DAYS[info.wordDay - 1];
-  const head = '<div class="rowtop"><h2>النهاردة مطلوب منك</h2><span class="pill">أسبوع ' + ar(info.week) + ' من ١٦</span></div>' +
-    '<p class="meta">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · يوم ' + ar(info.idx) + ' من ٩٦ · ' + (info.review ? 'مراجعة' : 'يوم كلمات') + '</p>' +
-    '<p class="unit-en latin">' + u.en + '</p><p class="unit-ar">' + u.ar + ' · الوحدة ' + ar(u.n) + '</p>';
-
-  const reviewBlocks = '<ol class="blocks">' +
-    '<li><span class="num">١</span><span class="body"><span class="bt">مراجعة كلمات الأسبوع<span class="time">٢٠ دقيقة</span></span>' +
-      '<span class="note">كلمات ' + ar((info.week - 1) * 5 + 1) + ' لـ ' + ar(info.week * 5) + '، بصوت عالي ومعاها الجملة.</span></span></li>' +
-    '<li><span class="num">٢</span><span class="body"><span class="bt">القاعدة<span class="time">٢٠ دقيقة</span></span>' +
-      '<span class="links">' + unit(u.n, 'الوحدة ' + ar(u.n) + ' التفاعلية') + '</span></span></li>' +
-    '<li><span class="num">٣</span><span class="body"><span class="bt">الشادوينج<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links">' + vid('Easy English', wk.easy, 'فيديو الشادوينج') + site('ELLLO', wk.elllo, 'ELLLO') + '</span></span></li>' +
-    '<li><span class="num">٤</span><span class="body"><span class="bt">الكلام بصوت عالي<span class="time">١٥ دقيقة</span></span>' +
-      '<span class="links">' + site('أسئلة · ' + cap(wk.eslTopic), wk.esl, 'أسئلة · ' + cap(wk.eslTopic)) + '</span></span></li>' +
-    '<li><span class="num">٥</span><span class="body"><span class="bt">تسجيلك<span class="time">١٠ دقايق</span></span>' +
-      '<span class="note">اسمعي تسجيل أول أسبوع وتسجيل النهاردة ورا بعض.</span></span></li></ol>';
-
-  const wordBlocks = '<ol class="blocks">' +
-    '<li><span class="num">١</span><span class="body"><span class="bt">دليلك للانجليزي<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links">' + vid('افتحي من الدقيقة اللي وقفتي عندها', wk.dalilk, 'دليلك للانجليزي', true) + '</span></span></li>' +
-    '<li><span class="num">٢</span><span class="body"><span class="bt">الشادوينج<span class="time">٤٥ دقيقة</span></span>' +
-      '<span class="links">' + vid('Easy English', wk.easy, 'Easy English') + site('ELLLO', wk.elllo, 'ELLLO') + '</span>' +
-      '<span class="note">٥ دقايق راجعي أصعب جزء.</span></span></li>' +
-    '<li><span class="num">٣</span><span class="body"><span class="bt">الكلمة بقصة<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links">' + site('iStoria · قصة A1', 'https://istoria.app', 'iStoria') + '</span>' +
-      '<span class="note">٥ كلمات من القصة، وكل واحدة في YouGlish.</span></span></li>' +
-    '<li><span class="num">٤</span><span class="body"><span class="bt">السكريبت والتصحيح<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="note">٥ جمل في الكشكول، بعدين </span>' +
-      '<span class="links">' + site('QuillBot', 'https://quillbot.com/grammar-check', 'QuillBot') + '</span>' +
-      '<span class="note">واقريهم بصوت عالي.</span></span></li>' +
-    '<li><span class="num">٥</span><span class="body"><span class="bt">الأسئلة بصوت عالي<span class="time">١٥ دقيقة</span></span>' +
-      '<span class="links">' + site('أسئلة · ' + cap(wk.eslTopic), wk.esl, 'أسئلة · ' + cap(wk.eslTopic)) + '</span>' +
-      '<span class="note">٥ أسئلة، سجلي إجاباتك.</span></span></li></ol>';
-
-  let wordsCard = '';
-  if (!info.review) {
-    wordsCard = '<section class="card"><div class="rowtop"><h3>كلمات النهاردة</h3><span class="pill">' + ar(day.words.length) + ' كلمة</span></div>' +
-      '<p class="sub">' + day.topic + ' · يوم ' + ar(info.wordDay) + ' من ٨٠</p>' +
-      (day.link ? '<div class="links">' + vid('فيديو النهاردة', day.link, 'فيديو النهاردة') + '</div>' : '') +
-      '<p class="note" style="margin-top:10px">دوسي على أي كلمة تسمعيها في جمل حقيقية.</p>' +
-      '<ul class="words">' + day.words.map(w => '<li><a href="' + ygPage(w.w) + '" data-src="' + ygEmbed(w.w) + '" data-ext="' + ygPage(w.w) + '" data-title="' + w.w + '"><b class="latin">' + w.w + '</b><span class="latin">' + w.s + '</span></a></li>').join('') + '</ul></section>';
-  } else {
-    const wdays = DAYS.slice((info.week - 1) * 5, info.week * 5);
-    wordsCard = '<section class="card"><h3>كلمات الأسبوع</h3><ul class="rows">' +
-      wdays.map((dd, i) => '<li><span class="num">' + ar((info.week - 1) * 5 + i + 1) + '</span><span class="body"><b>' + dd.topic + '</b><span class="note">' + ar(dd.words.length) + ' كلمة</span></span></li>').join('') +
-      '</ul></section>';
-  }
-
-  const yearLine = '<div class="yearline"><b>السنة:</b> المرحلة ١ · من ١٠ يناير لـ ١ مايو ٢٠٢٧ <span class="yl-sep">·</span> بعدها المرحلة ٢ لحد ديسمبر</div>';
-  return yearLine + '<section class="card hero">' + head + (info.review ? reviewBlocks : wordBlocks) + '</section>' + wordsCard + ygCard + prog(info.idx);
+  const wk = info.wk, u = wk.unit, day = DAYS[info.wordDay - 1];
+  const tasks = info.review ? [
+    {id:'rev-words', t:'مراجعة كلمات الأسبوع', d:'٢٠ دقيقة', n:'كلمات ' + ar((info.week - 1) * 5 + 1) + ' لـ ' + ar(info.week * 5) + '، بصوت عالي ومعاها الجملة.', l:[]},
+    {id:'rev-gram', t:'القاعدة', d:'٢٠ دقيقة', n:'', l:[{label:'الوحدة ' + ar(u.n), href:'weeks/w' + u.n + '/index.html', title:'الوحدة ' + ar(u.n)}]},
+    {id:'rev-shadow', t:'الشادوينج', d:'٣٠ دقيقة', n:'', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'rev-speak', t:'الكلام بصوت عالي', d:'١٥ دقيقة', n:'أسئلة · ' + cap(wk.eslTopic), l:[{label:'الأسئلة', href:wk.esl, title:'أسئلة ' + cap(wk.eslTopic)}]},
+    {id:'rev-rec', t:'تسجيلك', d:'١٠ دقايق', n:'اسمعي تسجيل أول أسبوع وتسجيل النهاردة ورا بعض.', l:[]}
+  ] : [
+    {id:'dalilk', t:'دليلك للانجليزي', d:'٣٠ دقيقة', n:'من الدقيقة اللي وقفتي عندها.', l:[{label:'الفيديو', href:wk.dalilk, src:ytSrc(wk.dalilk), ext:ytWatch(wk.dalilk), title:'دليلك للانجليزي'}]},
+    {id:'shadow', t:'الشادوينج', d:'٤٥ دقيقة', n:'٥ دقايق راجعي أصعب جزء.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'istory', t:'الكلمة بقصة', d:'٣٠ دقيقة', n:'٥ كلمات من القصة، وكل واحدة في YouGlish.', l:[{label:'iStoria', href:'https://istoria.app', title:'iStoria'}]},
+    {id:'write', t:'السكريبت والتصحيح', d:'٣٠ دقيقة', n:'٥ جمل في الكشكول، واقريهم بصوت عالي.', l:[{label:'QuillBot', href:'https://quillbot.com/grammar-check', title:'QuillBot'}]},
+    {id:'speak', t:'الأسئلة بصوت عالي', d:'١٥ دقيقة', n:'٥ أسئلة، سجلي إجاباتك.', l:[{label:'أسئلة · ' + cap(wk.eslTopic), href:wk.esl, title:'أسئلة ' + cap(wk.eslTopic)}]}
+  ];
+  const doneIds = getDone(midnight);
+  const left = tasks.filter(t => doneIds.indexOf(t.id) < 0);
+  const gone = tasks.filter(t => doneIds.indexOf(t.id) >= 0);
+  const leftRows = left.map(t => '<div class="h2task" data-task="' + t.id + '">' +
+      '<div class="h2tt">' + t.t + '<em>' + t.d + '</em></div>' +
+      (t.n ? '<div class="h2tn">' + t.n + '</div>' : '') +
+      (t.l.length ? '<div class="h2lrow">' + linksHTML(t.l) + '</div>' : '') +
+      '<button type="button" class="h2done" data-done="' + t.id + '">خلصت</button></div>').join('');
+  const goneLine = gone.length ? '<div class="h2gone"><span>اتشالوا من الشاشة</span>' + gone.map(t => '<s>' + t.t + '</s>').join('') + '</div>' : '';
+  const wordsBlock = info.review ? '' :
+    '<div class="h2words"><div class="h2ct">كلمات النهاردة · ' + ar(day.words.length) + '</div>' +
+    '<div class="h2wgrid">' + day.words.slice(0, 8).map(w => '<a href="' + ygPage(w.w) + '" data-src="' + ygEmbed(w.w) + '" data-ext="' + ygPage(w.w) + '" data-title="' + w.w + '"><b class="latin">' + w.w + '</b><span>' + w.t + '</span></a>').join('') + '</div>' +
+    '<a class="h2l" href="?s=book">كل كلمات اليوم</a></div>';
+  return '<div class="h2" id="h2home" data-day="' + midnight.toISOString().slice(0, 10) + '">' +
+    '<div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · يوم ' + ar(info.idx) + ' من ٩٦</div>' +
+    '<div class="h2unit">' + u.ar + ' · الوحدة ' + ar(u.n) + ' <span class="latin">' + u.en + '</span></div>' +
+    '<div class="h2hero"><b>' + ar(left.length) + '</b><div><span>مهام فاضلة</span><em>' + (left.length ? 'وخلاص النهاردة' : 'خلصتي كل حاجة النهاردة') + '</em></div></div>' +
+    '<div class="h2list">' + (leftRows || '<div class="h2empty">مفيش حاجة فاضلة. الشاشة فضيت.</div>') + '</div>' +
+    goneLine + wordsBlock + more + foot(info.idx, 96, info.review ? 0 : (info.wordDay * 20)) + '</div>';
 }
 
-/* ---------- other tabs ---------- */
 function planHTML() {
   return '<section class="card"><h4 class="group">الخطة · ١٦ أسبوع</h4><ul class="rows">' + WEEKS.map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +

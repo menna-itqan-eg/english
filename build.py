@@ -105,5 +105,8 @@ HTML = r'''<!doctype html>
 
 GV = json.dumps([[g['w'],g['unit'],g['title'],g['level'],g['why'],g['id']] for g in VPLAN['grammar']], ensure_ascii=False, separators=(',',':'))
 out = HTML.replace('__DATA__', DATA).replace('__GV__', GV).replace('__YW__', YEARWEEKS).replace('__READY__', READY)
+APPJS = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'app.tpl.js'), encoding='utf-8').read()
+APPJS = APPJS.replace('__READY__', READY).replace('__GV__', GV).replace('__YW__', YEARWEEKS)
+open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'app.js'), 'w', encoding='utf-8').write(APPJS)
 open('/workspace/gh-site/index.html','w',encoding='utf-8').write(out)
 print('written', len(out), 'bytes')

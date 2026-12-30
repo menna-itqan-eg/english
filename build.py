@@ -140,6 +140,21 @@ h4.group:first-child{margin-top:0}
 .rest{text-align:center;padding:18px 6px 8px}
 .rest .big{font-size:34px;line-height:1;color:var(--gold);margin-bottom:10px}
 
+
+/* year */
+.yearline{font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;margin:0 0 12px;line-height:1.6}
+.yearline b{color:var(--gold-deep);font-weight:600}
+.yl-sep{color:var(--line)}
+.yr{display:grid;gap:8px;margin-top:12px}
+.yr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.yr-row b{font-size:13.5px;font-weight:600}
+.yr-dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:0 0 auto}
+.yr-dot.on{background:var(--gold)}
+.yr-meta{font-size:12px;color:var(--muted);width:100%;padding-right:17px}
+.yr-now{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px;margin-right:auto}
+
 /* exams */
 .exam{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:14px}
 .exam:first-child{border-top:0;padding-top:2px}
@@ -191,6 +206,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 <div class="wrap">
   <section class="screen" id="s-today"></section>
   <section class="screen" id="s-plan"></section>
+  <section class="screen" id="s-year"></section>
   <section class="screen" id="s-video"></section>
   <section class="screen" id="s-site"></section>
   <section class="screen" id="s-book"></section>
@@ -215,7 +231,7 @@ const STUDY = (() => {
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const yg = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
 
-const TABS = [['today','النهاردة'],['plan','الخطة'],['video','فيديو'],['site','مواقع'],['book','كتب'],['exam','امتحانات']];
+const TABS = [['today','النهاردة'],['plan','الخطة'],['year','السنة'],['video','فيديو'],['site','مواقع'],['book','كتب'],['exam','امتحانات']];
 const tabsEl = document.getElementById('tabs');
 tabsEl.innerHTML = TABS.map(([id,label]) => '<button type="button" data-s="'+id+'">'+label+'</button>').join('');
 function show(id){
@@ -382,7 +398,8 @@ function todayHTML() {
       '</ul></section>';
   }
 
-  return '<section class="card hero">' + head + (info.review ? reviewBlocks : wordBlocks) + '</section>' + wordsCard + ygCard + prog(info.idx);
+  const yearLine = '<div class="yearline"><b>السنة:</b> المرحلة ١ · من ١٠ يناير لـ ١ مايو ٢٠٢٧ <span class="yl-sep">·</span> بعدها المرحلة ٢ لحد ديسمبر</div>';
+  return yearLine + '<section class="card hero">' + head + (info.review ? reviewBlocks : wordBlocks) + '</section>' + wordsCard + ygCard + prog(info.idx);
 }
 
 /* ---------- other tabs ---------- */
@@ -449,6 +466,25 @@ function examHTML() {
 document.getElementById('s-today').innerHTML = todayHTML();
 document.getElementById('s-plan').innerHTML = planHTML();
 document.getElementById('s-video').innerHTML = videoHTML();
+
+function yearHTML(){
+  return '<section class="card hero"><h3>السنة كلها</h3>' +
+    '<p>من ١٠ يناير لـ ٣١ ديسمبر ٢٠٢٧، على مرحلتين. المرحلة الأولى بتتفصّل يوم بيوم هنا؛ المرحلة التانية خريطة، وتتفصّل قبل ما تبدأ.</p>' +
+    '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>المرحلة ١ · من A1 لـ B1</b><span class="yr-meta">١٠ يناير → ١ مايو ٢٠٢٧ · ١٦ أسبوع</span><span class="yr-now">انتي هنا</span></div>' +
+    '<div class="yr-row"><span class="yr-dot"></span><b>المرحلة ٢ · من B1 لـ C1</b><span class="yr-meta">مايو → ديسمبر ٢٠٢٧ · ٣٢ أسبوع</span></div></div></section>' +
+    '<section class="card"><h4 class="group">المرحلة ١ · بالتفصيل</h4><ul class="rows">' +
+    '<li><span class="num">١</span><span class="body"><b>١٦ وحدة، وحدة كل أسبوع</b><span class="note">الأحد للخميس كلمات وتمارين، الجمعة راحة، السبت مراجعة.</span></span></li>' +
+    '<li><span class="num">٢</span><span class="body"><b>كل وحدة ٥ أجزاء + امتحان</b><span class="note">قواعد، كلمات، درس ومحادثة، مهارات، فونتكس، وبعدهم امتحان قصير.</span></span></li>' +
+    '<li><span class="num">٣</span><span class="body"><b>آخر يوم: السبت ١ مايو ٢٠٢٧</b><span class="note">بعدها مراجعة أسبوع وامتحان مستوى قبل المرحلة التانية.</span></span></li></ul>' +
+    '<span class="links"><button type="button" class="btn solid" data-go="today">افتحي النهاردة</button> <button type="button" class="btn" data-go="plan">الخطة</button></span></section>' +
+    '<section class="card"><h4 class="group">المرحلة ٢ · الخريطة</h4><ul class="rows">' +
+    '<li><span class="num">١</span><span class="body"><b>الهدف: من B1 لـ C1</b><span class="note">نفس شكل الوحدة الأسبوعية: ٥ أجزاء + امتحان، بس المستوى أعلى والنص أطول.</span></span></li>' +
+    '<li><span class="num">٢</span><span class="body"><b>٣٢ أسبوع · مايو → ديسمبر ٢٠٢٧</b><span class="note">أربع مجموعات، كل مجموعة ٨ أسابيع، وفي آخر كل مجموعة امتحان مستوى.</span></span></li>' +
+    '<li><span class="num">٣</span><span class="body"><b>التفصيل اليومي قبل البداية</b><span class="note">كل مجموعة بتتفصّل يوم بيوم قبل ما تبدأ بأسبوعين على الأقل.</span></span></li></ul></section>';
+}
+document.getElementById('s-year').innerHTML = yearHTML();
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.getElementById('s-site').innerHTML = siteHTML();
 document.getElementById('s-book').innerHTML = bookHTML();
 document.getElementById('s-exam').innerHTML = examHTML();

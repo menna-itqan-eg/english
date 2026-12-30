@@ -155,6 +155,7 @@ details.daybox>summary::-webkit-details-marker{display:none}
       <button type="button" data-s="lesson">درس ومحادثة</button>
       <button type="button" data-s="skills">مهارات</button>
       <button type="button" data-s="phonics">فونتكس</button>
+      <button type="button" data-s="exam">امتحان الوحدة</button>
     </nav>
   </div>
 </header>
@@ -399,6 +400,19 @@ details.daybox>summary::-webkit-details-marker{display:none}
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
   </div>
 </section>
+
+<section class="screen" id="s-exam">
+  <div class="card hero">
+    <h3>امتحان الوحدة ١</h3>
+    <p>١٢ سؤال على القواعد والكلمات والنص والفونتكس. جاوبي وبعدين دوسي «صحّحي» عشان تشوفي نتيجتك.</p>
+    <p class="note" id="exam-best"></p>
+  </div>
+  <div id="exam-box"></div>
+  <div class="card">
+    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">صحّحي الامتحان</button><span class="fb" id="exam-fb"></span></div>
+    <div id="exam-review"></div>
+  </div>
+</section>
 </main>
 <script>
 const tabs=document.querySelectorAll('nav button');
@@ -427,6 +441,58 @@ document.getElementById('vclose').addEventListener('click',closeView);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
 
 /* self-checking exercises */
+
+/* ---------- unit exam ---------- */
+const EXAM=[
+ {p:'قواعد',q:'I ___ from Cairo.',o:['am','is','are'],a:0},
+ {p:'قواعد',q:'She ___ my classmate.',o:['am','is','are'],a:1},
+ {p:'قواعد',q:'They ___ at college now.',o:['am','is','are'],a:2},
+ {p:'قواعد',q:'He ___ a teacher. (نفي)',o:["isn't",'is','not is'],a:0},
+ {p:'قواعد',q:'___ you a student?',o:['Is','Are','Am'],a:1},
+ {p:'كلمات',q:'معنى hometown',o:['المدينة اللي اتولدت فيها','العنوان','الجنسية'],a:0},
+ {p:'كلمات',q:'معنى patient',o:['عنيد','صبور','كسول'],a:1},
+ {p:'كلمات',q:'كمّلي: Take ___ , Nour.',o:['care','sorry','later'],a:0},
+ {p:'الدرس',q:'في النص: مين سلمى؟',o:['المدرّسة','زميلة نور في الكلاس','أخت نور'],a:1},
+ {p:'الدرس',q:'في المحادثة: Is your teacher strict؟',o:["No, he isn't. He is patient.",'Yes, he is.','He is very strict.'],a:0},
+ {p:'فونتكس',q:'أنهي كلمة فيها الصوت /eɪ/؟',o:['name','dress','photo'],a:0},
+ {p:'فونتكس',q:'أنهي كلمة فيها الصوت /əʊ/؟',o:['friend','photo','grey'],a:1}
+];
+const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فونتكس:'phonics'};
+(function(){
+  const box=document.getElementById('exam-box');
+  if(!box)return;
+  box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+
+    '<p class="latin" style="direction:ltr;text-align:left;font-size:15px;color:var(--ink)">'+x.q+'</p>'+
+    '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
+    '<span class="'+(/[A-Za-z]/.test(o)?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
+  const bestKey='w1_exam_best';
+  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='أعلى نتيجة ليك لحد دلوقتي: '+b+' من '+EXAM.length;};
+  showBest();
+  document.getElementById('exam-go').addEventListener('click',()=>{
+    let ok=0;const wrong=[];
+    EXAM.forEach((x,i)=>{
+      const q=box.querySelector('.exam-q[data-i="'+i+'"]');
+      const pick=q.querySelector('input:checked');
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      q.querySelector('label[data-v="'+x.a+'"]').classList.add('ok');
+      if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
+    });
+    const fb=document.getElementById('exam-fb');
+    fb.textContent=ok+' من '+EXAM.length;
+    fb.className='fb '+(ok===EXAM.length?'good':'bad');
+    const best=parseInt(localStorage.getItem(bestKey)||'0',10);
+    if(ok>best){localStorage.setItem(bestKey,String(ok));}
+    showBest();
+    const rev=document.getElementById('exam-review');
+    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">كل حاجة صح. اقفلي الوحدة وروحي لليوم اللي بعده.</p>';}
+    else{
+      const parts=[...new Set(wrong.map(w=>w.p))];
+      rev.innerHTML='<p class="note" style="margin-top:12px">محتاجة مراجعة في: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
+      rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+    }
+  });
+})();
+
 document.querySelectorAll('[data-check]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const box=document.getElementById(btn.dataset.check);

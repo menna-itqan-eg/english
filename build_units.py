@@ -163,8 +163,8 @@ def render(u, n):
         video = ('<div class="card"><h3>فيديو القاعدة</h3>'
                  '<p class="note">المستوى: %s · %s</p>'
                  '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0&playsinline=1" title="%s" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>'
-                 '<p class="note" style="margin-top:8px">%s · Rebecca · engVid</p></div>'
-                 % (g['level'], g['why'], g['id'], esc(g['title']), esc(g['title'])))
+                 '<p class="note" style="margin-top:8px">%s · %s · engVid</p></div>'
+                 % (g['level'], g['why'], g['id'], esc(g['title']), esc(g['title']), g.get('teacher','Rebecca')))
     else:
         video = ('<div class="card"><h3>فيديو القاعدة</h3><p class="note">مفيش فيديو من Rebecca للقاعدة دي.</p></div>')
 

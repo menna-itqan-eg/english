@@ -515,7 +515,7 @@ function todayHTML() {
 
   if (!info && midnight < START) {
     const left = Math.ceil((START - midnight) / 86400000);
-    return '<div class="h2"><div class="h2date">' + DOW[START.getDay()] + ' · ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + '</div>' +
+    return '<div class="h2"><div class="h2date">' + DOW[midnight.getDay()] + ' · ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' ' + ar(midnight.getFullYear()) + '</div>' +
       '<div class="h2unit">Plan not started · ' + ar(left) + ' days to go</div>' +
       '<div class="h2hero"><b>0</b><div><span>Tasks for today</span><em>Starts ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
       '<div class="h2card"><div class="h2ct">First thing to do</div><div class="h2task"><div class="h2tt">Unit 1 · ' + WEEKS[0].unit.en + '</div>' +

@@ -34,7 +34,9 @@ for _i in range(52):
     else:
         _phase = 2
         _j = _i - 16
-        _group = 'مجموعة ' + str(_j // 9 + 1)
+        _g = _j // 9
+        _group = ['مجموعة ١ · لحد B1+', 'مجموعة ٢ · لحد B2',
+                  'مجموعة ٣ · لحد B2+', 'مجموعة ٤ · لحد C1'][_g]
     _weeks.append({'n': _i + 1, 'start': _iso(_s), 'end': _iso(_s + _td(days=6)),
                    'days': _days, 'unit': _unit, 'phase': _phase, 'group': _group})
 YEARWEEKS = json.dumps(_weeks, ensure_ascii=False, separators=(',', ':'))
@@ -596,7 +598,7 @@ function yearHTML(){
     const sub = w.phase === 1 ? (w.unit || 'مراجعة') : (w.group + ' · B1→C1');
     const T_WORD = ['دليلك للانجليزي · ٣٠ د','شادوينج · ٤٥ د','الكلمة بقصة · ٣٠ د','سكريبت وتصحيح · ٣٠ د','أسئلة بصوت عالي · ١٥ د'];
     const T_REV  = ['مراجعة كلمات الأسبوع · ٢٠ د','القاعدة · ٢٠ د','شادوينج · ٣٠ د','كلام بصوت عالي · ١٥ د','تسجيلك · ١٠ د'];
-    const T_P2   = ['قواعد','كلمات','درس ومحادثة','مهارات','فونتكس'];
+    const T_P2   = ['قواعد','كلمات','درس ومحادثة','مهارات','كلام بصوت عالي ٥ دقايق'];
     const days = w.days.map(dd => {
       if (dd.rest) return '<li class="day rest"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">راحة · مفيش مهام</span></div></li>';
       const tasks = w.phase === 1 ? (dd.review ? T_REV : T_WORD) : T_P2;
@@ -615,6 +617,13 @@ function yearHTML(){
     '<p>كل أسبوع ٦ أيام شغل والجمعة راحة. افتحي أي أسبوع تشوفي أيامه ومهام كل يوم، وفي آخر كل أسبوع امتحان قصير.</p>' +
     '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>المرحلة ١ · من A1 لـ B1</b><span class="yr-meta">١٠ يناير → ١ مايو ٢٠٢٧ · ١٦ أسبوع · تفصيل يوم بيوم</span><span class="yr-now">انتي هنا</span></div>' +
     '<div class="yr-row"><span class="yr-dot"></span><b>المرحلة ٢ · من B1 لـ C1</b><span class="yr-meta">مايو ٢٠٢٧ → يناير ٢٠٢٨ · ٣٦ أسبوع · أسبوع بأسبوع</span></div></div></section>' +
+    '<section class="card"><h4 class="group">المرحلة ٢ · أربع مجموعات</h4>' +
+    [['مجموعة ١', 'B1+', '٩ أسابيع', 'قواعد الباقية، كلام بصوت عالي كل يوم، ومهمة كلام واحدة في الأسبوع.'],
+     ['مجموعة ٢', 'B2', '٩ أسابيع', 'قراءة أطول وكتابة، ومحادثة أسبوعية ١٥ دقيقة مع شريك كلام.'],
+     ['مجموعة ٣', 'B2+', '٩ أسابيع', 'سمع بسرعة طبيعية، مناقشات، وتصحيح نطق بالتركيز على الفونتكس الصعب.'],
+     ['مجموعة ٤', 'C1', '٩ أسابيع', 'التركيز على الكلام والسمع: محادثة مرتين في الأسبوع، عرض قصير، وتسجيل صوتي أسبوعي.']]
+      .map(([g, lv, wks, d]) => '<div class="exam"><span>' + g + ' <b class="latin">' + lv + '</b></span><span class="d">' + wks + '</span></div><p class="note">' + d + '</p>').join('') +
+    '<p class="note">في آخر مجموعة، ومعاكم كلام كفاية، أحسن خطوة تبقى محادثة أسبوعية مع مدرّس أونلاين أو شريك كلام من برّه — دي أسرع طريقة توصلي C1 بجد.</p></section>' +
     '<section class="card"><h4 class="group">الأسابيع</h4>' + rows + '</section>';
 }
 document.getElementById('s-year').innerHTML = yearHTML();

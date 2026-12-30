@@ -7,6 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
+VPLAN = json.load(open(os.path.join(ROOT, 'video_plan.json'), encoding='utf-8'))
 DAYS = DATA['days']
 
 AR = '٠١٢٣٤٥٦٧٨٩'
@@ -190,6 +191,8 @@ details.daybox>summary::-webkit-details-marker{display:none}
 .v-ext{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
 .v-body{flex:1;position:relative;background:#fff}
 .v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 0}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .v-fallback{display:none;padding:40px 24px;text-align:center}
 .v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
 .v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
@@ -309,6 +312,13 @@ def build_week1():
     <span class="unit-tag">الوحدة ١ · أسبوع ١</span>
     <h2 class="big">فعل الكينونة<span class="latin">The verb be: am / is / are</span></h2>
     <p>كل جملة إنجليزي بتبدأ بإنك تقول <b class="latin">am / is / are</b>. معناها في العربي: (أنا، هو، هي…) + وصف. مفيش فعل تاني في الجملة.</p>
+  </div>
+
+  <div class="card">
+    <h3>فيديو القاعدة</h3>
+    <p class="note">المستوى: أساسيات ١ · ليه هنا: أول قاعدة في الوحدة، ونفس ترتيبها: إثبات ثم نفي ثم سؤال.</p>
+    <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/pQwWrlLplog?rel=0&playsinline=1" title="شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>
+    <p class="note" style="margin-top:8px">شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)</p>
   </div>
 
   <div class="card">

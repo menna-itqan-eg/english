@@ -1,7 +1,14 @@
 import json, io
 
 d = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
-DATA = json.dumps({'weeks': d['weeks'], 'days': d['days']}, ensure_ascii=False, separators=(',', ':'))
+_weeks_clean = []
+for _w in d['weeks']:
+    _w2 = dict(_w)
+    _u = dict(_w2.get('unit', {}))
+    _u.pop('href', None)
+    _w2['unit'] = _u
+    _weeks_clean.append(_w2)
+DATA = json.dumps({'weeks': _weeks_clean, 'days': d['days']}, ensure_ascii=False, separators=(',', ':'))
 import os as _os
 VPLAN = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'video_plan.json'), encoding='utf-8'))
 _READY = [n for n in range(1, 17) if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'weeks', 'w%d' % n, 'index.html'))]
@@ -170,6 +177,9 @@ h4.group:first-child{margin-top:0}
 .rest .big{font-size:34px;line-height:1;color:var(--gold);margin-bottom:10px}
 
 
+.btn.soon{display:inline-block;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:7px 12px;background:transparent}
+.linkrow.soon{opacity:.7}
+.soon-tag{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;flex:0 0 auto}
 /* year */
 .yearline{font-size:12.5px;color:var(--muted);background:var(--paper);border:1px solid var(--line);
   border-radius:12px;padding:9px 12px;margin:0 0 12px;line-height:1.6}
@@ -331,8 +341,13 @@ const site = (label, url, title, solid) => {
   return vbtn(label, { src: url, ext: url, title: title || label, solid: solid, blocked: blocked });
 };
 const READY = __READY__;
-const unitHref = n => READY.indexOf(n) > -1 ? 'weeks/w' + n + '/index.html' : 'units/u' + n + '/index.html';
-const unit = (n, label, solid) => vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'الوحدة ' + ar(n), solid: solid });
+const unitHref = n => READY.indexOf(n) > -1 ? 'weeks/w' + n + '/index.html' : '';
+const unit = (n, label, solid) => unitHref(n)
+  ? vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'الوحدة ' + ar(n), solid: solid })
+  : '<span class="btn soon">الوحدة لسه بتتجهز</span>';
+const unitRow = (n, inner) => unitHref(n)
+  ? '<a class="linkrow" href="' + unitHref(n) + '" data-src="' + unitHref(n) + '" data-ext="' + unitHref(n) + '" data-title="الوحدة ' + ar(n) + '">' + inner + '<span class="chev">‹</span></a>'
+  : '<div class="linkrow soon">' + inner + '<span class="soon-tag">لسه بتتجهز</span></div>';
 
 /* ---------- viewer ---------- */
 const viewEl = document.getElementById('view');
@@ -516,7 +531,7 @@ function siteHTML() {
 function bookHTML() {
   return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
     '<p class="sub">كل وحدة مفتوحة تفاعليًا: دوسي على أي كلمة تسمعي نطقها، والتمارين بتتصحح لوحدها.</p>' +
-    WEEKS.map(w => '<a class="linkrow" href="' + unitHref(w.w) + '" data-src="' + unitHref(w.w) + '" data-ext="' + unitHref(w.w) + '" data-title="الوحدة ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span><span class="chev">‹</span></a>').join('') + '</section>' +
+    WEEKS.map(w => unitRow(w.w, '<span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span>')).join('') + '</section>' +
     '<section class="card"><h4 class="group">كتاب الكلمات · ٨٠ يوم</h4>' +
     '<p class="sub">٢٠ كلمة كل يوم، منها ٧ لـ ٩ جديدة. كلمات النهاردة بتظهر في تبويب النهاردة.</p>' +
     '<ul class="rows">' + DAYS.map(d => '<li><span class="num">' + ar(d.d) + '</span><span class="body"><b>' + d.topic + '</b>' +

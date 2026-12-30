@@ -233,6 +233,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
   <section class="screen" id="s-plan"></section>
   <section class="screen" id="s-year"></section>
   <section class="screen" id="s-video"></section>
+  <section class="screen" id="s-pod"></section>
   <section class="screen" id="s-site"></section>
   <section class="screen" id="s-book"></section>
   <section class="screen" id="s-exam"></section>
@@ -256,7 +257,7 @@ const STUDY = (() => {
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const yg = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
 
-const TABS = [['today','النهاردة'],['plan','الخطة'],['year','السنة'],['video','فيديو'],['site','مواقع'],['book','كتب'],['exam','امتحانات']];
+const TABS = [['today','النهاردة'],['plan','الخطة'],['year','السنة'],['video','فيديو'],['pod','بودكاست'],['site','مواقع'],['book','كتب'],['exam','امتحانات']];
 const tabsEl = document.getElementById('tabs');
 tabsEl.innerHTML = TABS.map(([id,label]) => '<button type="button" data-s="'+id+'">'+label+'</button>').join('');
 function show(id){
@@ -288,7 +289,7 @@ const ytWatch = u => 'https://www.youtube.com/watch?v=' + YT(u).id + (YT(u).star
 const ygEmbed = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340';
 const ygPage = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
 
-const BLOCKED = { 'istoria.app': 1, 'quillbot.com': 1 };
+const BLOCKED = { 'istoria.app': 1, 'quillbot.com': 1, 'bbc.co.uk': 1, 'voanews.com': 1, 'eslpod.com': 1, 'allearsenglish.com': 1 };
 function vbtn(label, o) {
   const attrs = ['data-src="' + (o.src || '') + '"', 'data-title="' + (o.title || label).replace(/"/g, '&quot;') + '"', 'data-ext="' + (o.ext || o.src || '') + '"'];
   if (o.blocked) attrs.push('data-blocked="1"');
@@ -487,6 +488,38 @@ function siteHTML() {
     return '<a class="linkrow" href="' + u + '" data-src="' + u + '" data-ext="' + u + '" data-title="' + n + '"' + (blocked ? ' data-blocked="1"' : '') + '><span class="body"><b class="latin">' + n + '</b><span class="note">' + w + '</span></span><span class="chev">‹</span></a>';
   }).join('') + '</section>';
 }
+function podcastHTML() {
+  const shows = [
+    ['BBC 6 Minute English', 'A2 – B1', '٦ دقايق', 'حلقة قصيرة كل أسبوع، اتنين بيتكلموا عن موضوع واحد بلغة واضحة وسريعة شوية. أحسن حاجة تبدأي بيها.',
+     'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],
+    ['VOA Learning English', 'A1 – B1', '٥ – ١٥ دقيقة', 'كلام بطيء وواضح جدًا، والنص مكتوب جنب الصوت. مناسبة لأول ٣ شهور.',
+     'https://learningenglish.voanews.com/podcasts'],
+    ['ESL Pod', 'A2 – B2', '١٥ – ٢٠ دقيقة', 'الدكتور جيف بيشرح الكلام العامي كلمة كلمة، وبعدها بيعيد المحادثة بسرعة طبيعية.',
+     'https://eslpod.com/'],
+    ['Culips', 'B1 – B2', '١٥ – ٢٥ دقيقة', 'محادثات طبيعية بين متحدثين أصليين، ومعاها شرح للتعبيرات. للمرحلة الوسطانية.',
+     'https://www.culips.com/'],
+    ['All Ears English', 'B1 – C1', '١٥ – ٢٠ دقيقة', 'اتنين أمريكان بيتكلموا بسرعة طبيعية عن الحياة اليومية. للمرحلة الأخيرة قبل C1.',
+     'https://www.allearsenglish.com/']
+  ];
+  const rows = shows.map(([n, lv, dur, why, u]) =>
+    '<a class="linkrow" href="' + u + '" data-src="' + u + '" data-ext="' + u + '" data-title="' + n + '" data-blocked="1">' +
+    '<span class="body"><b class="latin">' + n + '</b><span class="note">' + lv + ' · ' + dur + '</span>' +
+    '<span class="note">' + why + '</span></span><span class="chev">‹</span></a>').join('');
+  const phases = [
+    ['أسابيع ١ – ١٦', 'VOA + 6 Minute English', 'حلقة واحدة في اليوم، ١٠ دقايق، مرة من غير نص ومرة بالنص.'],
+    ['أسابيع ١٧ – ٣٤', '6 Minute English + ESL Pod', 'حلقة 6 Minute English كل يوم، وحلقة ESL Pod مرة في الأسبوع بتركيز كامل.'],
+    ['أسابيع ٣٥ – ٥٢', 'Culips + All Ears English', 'حلقة كل يوم بالسرعة الطبيعية، ومعاها تسجيل صوتي ليكي بتلخيص اللي سمعتيه.']
+  ];
+  return '<section class="card hero"><h3>البودكاست · اسمعي كل يوم</h3>' +
+    '<p class="sub">السمع هو أسرع حاجة تفتح الودن. الهدف: ١٠ دقايق كل يوم، مش أكتر، بس كل يوم.</p>' +
+    '<p class="note">الطريقة: اسمعي الحلقة مرة كاملة من غير ما توقفي · اسمعيها تاني وانتي بتقرأي النص لو موجود · بعدها قولي ٣ جمل بصوت عالي عن اللي فهمتيه.</p></section>' +
+    '<section class="card"><h4 class="group">البرامج · بالترتيب من الأسهل</h4>' + rows + '</section>' +
+    '<section class="card"><h4 class="group">إمتى تسمعي إيه</h4>' +
+    phases.map(([w, s2, d]) => '<div class="exam"><span>' + w + '</span><span class="d latin">' + s2 + '</span></div>' +
+      '<p class="note">' + d + '</p>').join('') + '</section>' +
+    '<section class="card"><h4 class="group">لو مش لاقية وقت</h4>' +
+    '<p class="sub">١٠ دقايق في المواصلات أو وانتي بتعملي شغل البيت بتحسب. الأهم إنها كل يوم، مش ساعة مرة في الأسبوع.</p></section>';
+}
 function bookHTML() {
   return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
     '<p class="sub">كل وحدة صفحة كاملة: قواعد وفيديو، كلمات، درس ومحادثة، مهارات، فونتكس، وامتحان في الآخر.</p>' +
@@ -547,6 +580,7 @@ document.getElementById('s-year').innerHTML = yearHTML();
 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.getElementById('s-site').innerHTML = siteHTML();
+document.getElementById('s-pod').innerHTML = podcastHTML();
 document.getElementById('s-book').innerHTML = bookHTML();
 document.getElementById('s-exam').innerHTML = examHTML();
 show(new URLSearchParams(location.search).get('s') || 'today');

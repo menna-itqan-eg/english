@@ -2,6 +2,8 @@ import json, io
 
 d = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
 DATA = json.dumps({'weeks': d['weeks'], 'days': d['days']}, ensure_ascii=False, separators=(',', ':'))
+import os as _os
+VPLAN = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'video_plan.json'), encoding='utf-8'))
 
 HTML = r'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -411,7 +413,7 @@ function planHTML() {
     site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul></section>';
 }
 
-const GV = [[1,"The verb be","شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)","أساسيات ١","أول قاعدة في الوحدة، ونفس ترتيبها: إثبات ثم نفي ثم سؤال.","pQwWrlLplog"],[2,"The present simple","شرح زمن المضارع البسيط Present Simple","أساسيات ١","نفس قاعدة الأسبوع بالترتيب المصري، وأبطأ من اللي بعده.","rlbFDiuwlF0"],[3,"The present continuous","شرح زمن المضارع المستمر Present Continuous","أساسيات ٢","بعد المضارع البسيط مباشرة عشان الفرق يثبت.","ZqQG54yds-Y"],[4,"The past simple","الماضي البسيط في اللغة الإنجليزية","أساسيات ٢","أول زمن ماضي، لسه في نفس المستوى.","oSNLR7zep_E"],[5,"The past continuous","شرح زمن الماضي المستمر Past Continuous","أساسيات ٣","يزوّد صعوبة بسيطة: زمنين ماضي في نفس الجملة.","oBzkMfEXj1s"],[6,"Counting and quantity","شرح some و any (إثبات، نفي، سؤال)","أساسيات ٣","قاعدة الكميات بنفس تقسيمة الوحدة.","pSmb_JQqcqY"],[7,"Articles and demonstratives","شرح a / an / the","متوسط ١","أول قاعدة مش زمن، وبتحتاج تركيز أعلى.","8rrbrucTJHA"],[8,"Possession","صفات وضمائر الملكية my / mine","متوسط ١","يكمّل أدوات التعريف: ملكية بدل تنكير.","UtlDc0-D5nE"],[9,"Modals 1","شرح can / could / may / might (أفعال المودال)","متوسط ٢","أول مرة الأفعال الناقصة، وشرحها هنا مقارن.","2qceNc2222g"],[10,"Modals 2","شرح must / mustn't / have to","متوسط ٢","يكمّل المودالز بالمعاني الأقوى.","UnlxToin8Qc"],[11,"Comparing","شرح المقارنة والتفضيل Comparative and Superlative","متوسط ٣","قاعدة وصفية أطول، ومحتاجة أمثلة كتير.","NSZaT2_W8zo"],[12,"The present perfect","شرح زمن المضارع التام Present Perfect","متوسط ٣","أصعب زمن في المرحلة، بييجي بعد ما الأزمنة البسيطة ثبتت.","cfYSzcZSw3U"],[13,"The future","المستقبل البسيط والفرق بين will و going to","متوسط ٤","مقارنة بين شكلين للمستقبل، مستوى أعلى من الوحدات اللي قبله.","PRp7qezu02A"],[14,"The first conditional","شرح if الشرطية: الحالة الصفرية والأولى","متوسط ٤","جملة من شقين، أول قاعدة تركيب معقّد.","Mv0aDhlF77c"],[15,"The passive","شرح المبني للمجهول Passive بالكامل","أعلى ١","تحويل كامل للجملة، أعلى حاجة في الـ١٦ أسبوع.","ffJr9CG3k2k"],[16,"Review","شرح أهم قواعد اللغة الإنجليزية في ٢٥ دقيقة","مراجعة","مراجعة الوحدة الأخيرة: كل القواعد في فيديو واحد.","r4oIBU7M2GQ"]];
+const GV = __GV__;
 const ytById = id => 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&modestbranding=1';
 function grammarVideosHTML(){
   return '<section class="card"><h4 class="group">فيديو القاعدة · وحدة لكل أسبوع</h4>' +
@@ -515,6 +517,7 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
 </html>
 '''
 
-out = HTML.replace('__DATA__', DATA)
+GV = json.dumps([[g['w'],g['unit'],g['title'],g['level'],g['why'],g['id']] for g in VPLAN['grammar']], ensure_ascii=False, separators=(',',':'))
+out = HTML.replace('__DATA__', DATA).replace('__GV__', GV)
 open('/workspace/gh-site/index.html','w',encoding='utf-8').write(out)
 print('written', len(out), 'bytes')

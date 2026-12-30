@@ -417,8 +417,8 @@ function grammarVideosHTML(){
   return '<section class="card"><h4 class="group">فيديو القاعدة · وحدة لكل أسبوع</h4>' +
     '<ul class="rows">' + GV.map(([w, unit, title, level, why, id]) =>
       '<li><span class="num">' + ar(w) + '</span><span class="body"><b>' + title + '</b>' +
-      '<span class="note latin">' + unit + '</span>' +
-      '<span class="note">المستوى: ' + level + ' · ' + why + '</span>' +
+      '<span class="note latin" style="display:block">' + unit + '</span>' +
+      '<span class="note" style="display:block">المستوى: ' + level + ' · ' + why + '</span>' +
       '<span class="links"><button type="button" class="btn" data-src="' + ytById(id) + '" data-ext="https://www.youtube.com/watch?v=' + id + '" data-title="' + title + '">شوفي الفيديو</button></span>' +
       '</span></li>').join('') + '</ul></section>';
 }

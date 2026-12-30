@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E4">
+<title>الوحدة ٤ · إنجليزي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4E4; --paper:#FFFDF8; --line:#EBDFC2; --line-soft:#F2E9D4;
+  --gold:#B58B34; --gold-deep:#8C6820; --gold-wash:#F5E9CC;
+  --ink:#2E2618; --ink-2:#5C5140; --muted:#867654;
+  --ok:#3E7A4E; --ok-wash:#E8F1E6; --no:#9C3A2E; --no-wash:#F8E7E3;
+  --r:16px; --shadow:0 1px 2px rgba(70,52,12,.05), 0 6px 20px -14px rgba(70,52,12,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.latin{font-family:"Inter","El Messiri",system-ui,sans-serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,228,.95);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:12px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{font-size:12.5px;color:var(--muted)}
+.brand{font-size:19px;font-weight:700;margin:0}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+nav{display:flex;gap:5px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 11px;
+  border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.screen{display:none;padding-top:16px}
+.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16.5px;font-weight:700}
+.card h4{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--gold-deep)}
+.card p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.hero{background:linear-gradient(180deg,#FFFDF8,#FCF6E8)}
+.unit-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold-deep);
+  background:var(--gold-wash);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+h2.big{margin:0 0 4px;font-size:21px;font-weight:700;line-height:1.4}
+h2.big .latin{display:block;font-size:16px;font-weight:600;color:var(--gold-deep);margin-top:2px}
+ul{margin:0;padding:0;list-style:none}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.latin,th.latin{text-align:left;direction:ltr}
+.rule{background:var(--gold-wash);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.rule b{color:var(--gold-deep)}
+.note{font-size:13px;color:var(--muted)}
+.ex li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.ex li:last-child{border-bottom:0}
+.ex .n{color:var(--muted);font-size:12px;min-width:16px}
+.ex .sen{direction:ltr;text-align:left;flex:1}
+input.fill{font:inherit;font-family:"Inter",system-ui,sans-serif;font-size:14px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px;min-width:74px;
+  text-align:center;color:var(--ink)}
+input.fill:focus{outline:2px solid var(--gold-wash);border-color:var(--gold)}
+input.fill.ok{border-color:var(--ok);background:var(--ok-wash)}
+input.fill.no{border-color:var(--no);background:var(--no-wash)}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:10px;padding:8px 16px;cursor:pointer;
+  border:1px solid var(--gold);background:#fff;color:var(--gold-deep)}
+.btn.solid{background:var(--gold);color:#fff}
+.btnrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fb{font-size:13px;color:var(--muted)}
+.fb.good{color:var(--ok);font-weight:600}
+.fb.bad{color:var(--no);font-weight:600}
+details.daybox{padding:0;overflow:hidden}
+details.daybox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px}
+details.daybox>summary::-webkit-details-marker{display:none}
+.dnum{width:26px;height:26px;border-radius:8px;background:var(--gold-wash);color:var(--gold-deep);
+  font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.dname{flex:1;font-weight:600;font-size:14.5px}
+.dname small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.dcount{font-size:11.5px;color:var(--muted)}
+.wlist{padding:0 16px 12px}
+.wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0}
+.wmain{flex:1;min-width:0}
+.wmain b{display:block;font-size:14.5px;font-weight:600}
+.wsent{display:block;font-size:13px;color:var(--ink-2);direction:ltr;text-align:left}
+.wgloss{display:block;font-size:12.5px;color:var(--muted)}
+.mini{font:inherit;font-size:11.5px;font-weight:600;color:var(--gold-deep);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.mini.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.text-en{direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14.5px;
+  line-height:1.85;color:var(--ink);background:#fff;border:1px solid var(--line-soft);
+  border-radius:12px;padding:14px;margin:8px 0}
+.text-en p{margin:0 0 10px;color:var(--ink);font-size:14.5px}
+.text-en p:last-child{margin:0}
+.dlg{display:grid;gap:6px;margin:8px 0}
+.dlg .line{display:flex;gap:8px;direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14px}
+.dlg .who{flex:0 0 auto;font-weight:600;color:var(--gold-deep);min-width:22px}
+.mcq{display:grid;gap:7px;margin:6px 0 0}
+.mcq label{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.mcq label.ok{border-color:var(--ok);background:var(--ok-wash)}
+.mcq label.no{border-color:var(--no);background:var(--no-wash)}
+.skills .card h3{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px}
+.checklist li{font-size:14px;color:var(--ink-2);padding:5px 0 5px 0;border-bottom:1px solid var(--line-soft)}
+.checklist li:last-child{border-bottom:0}
+.snd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.snd:last-child{border-bottom:0}
+.snd .ip{font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--gold-deep);min-width:44px}
+.snd .ex{flex:1;font-size:13.5px;color:var(--ink-2);direction:ltr;text-align:left}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pair span{font-family:"Inter",system-ui,sans-serif;font-size:13px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px}
+/* viewer */
+#view{position:fixed;inset:0;z-index:60;background:var(--cream);display:none}
+#view.on{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.v-close{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:34px;height:34px;cursor:pointer;color:var(--ink-2)}
+.v-title{flex:1;font-size:13.5px;font-weight:600;text-align:center;direction:ltr}
+.v-ext{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.v-body{flex:1;position:relative;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 0}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-fallback{display:none;padding:40px 24px;text-align:center}
+.v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
+.v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+</style>
+</head>
+<body>
+<div id="view" aria-hidden="true">
+  <div class="v-bar">
+    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <div class="v-title"></div>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+  </div>
+  <div class="v-body">
+    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/english/">‹ الموقع</a>
+      <h1 class="brand">الوحدة ٤<small class="latin">The past simple: I worked, I went</small></h1>
+    </div>
+    <nav>
+      <button type="button" data-s="grammar" class="on">القواعد</button>
+      <button type="button" data-s="words">كلمات</button>
+      <button type="button" data-s="lesson">درس ومحادثة</button>
+      <button type="button" data-s="skills">مهارات</button>
+      <button type="button" data-s="phonics">فونتكس</button>
+      <button type="button" data-s="exam">امتحان الوحدة</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="screen on" id="s-grammar">
+  <div class="card hero">
+    <span class="unit-tag">الوحدة ٤ · أسبوع ٤</span>
+    <h2 class="big">الماضي البسيط<span class="latin">The past simple: I worked, I went</span></h2>
+    <p>بنستخدم الماضي البسيط لحاجة خلصت في وقت معروف: امبارح، الأسبوع اللي فات، سنة ٢٠٢٠.</p>
+  </div>
+  <div class="card"><h3>فيديو القاعدة</h3><p class="note">المستوى: Level 2 · أول زمن ماضي، ونفس ترتيب السلسلة.</p><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/dmJrYbDjxQY?rel=0&playsinline=1" title="Learn English Tenses: PAST SIMPLE" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div><p class="note" style="margin-top:8px">Learn English Tenses: PAST SIMPLE · Rebecca · engVid</p></div>
+  <div class="card">
+    <h3>التصريف</h3>
+    <table><tr><th>الضمير</th><th class="latin">الشكل</th><th>مثال</th></tr><tr><td class="latin">كل الضمائر · فعل عادي</td><td class="latin">worked</td><td class="latin">I worked yesterday.</td></tr><tr><td class="latin">كل الضمائر · فعل شاذ</td><td class="latin">went</td><td class="latin">She went home.</td></tr><tr><td class="latin">النفي والسؤال</td><td class="latin">didn't / did</td><td class="latin">I didn't work. Did you work?</td></tr></table>
+    <div class="rule">الفعل العادي بياخد <b class='latin'>-ed</b>: <span class='latin'>work → worked</span> · <span class='latin'>live → lived</span> · <span class='latin'>study → studied</span> · <span class='latin'>stop → stopped</span>.</div><div class="rule">أفعال شاذة بتتغير: <span class='latin'>go → went · see → saw · have → had · do → did · make → made · come → came · take → took · get → got</span>.</div><div class="rule">النفي والسؤال بـ <span class='latin'>did</span> والفعل يرجع أصله: <span class='latin'>I didn't go. Did she go?</span></div><div class="rule">معاه: <span class='latin'>yesterday, last week, two days ago, in 2020</span>.</div>
+    <p class="note"><span class='latin'>Did you went?</span> غلط. الصح <span class='latin'>Did you go?</span></p>
+  </div>
+  <div class="card" id="ex1">
+    <h3>تمرين ١ · ١٥ جملة، حطّي الفعل الصح</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">I <input class="fill" data-a="worked"> in the garden yesterday.</span></li><li><span class="n">٢</span><span class="sen">She <input class="fill" data-a="went"> to the market last Friday.</span></li><li><span class="n">٣</span><span class="sen">They <input class="fill" data-a="moved"> in last week.</span></li><li><span class="n">٤</span><span class="sen">He <input class="fill" data-a="saw"> the landlord yesterday.</span></li><li><span class="n">٥</span><span class="sen">We <input class="fill" data-a="had"> guests on Saturday.</span></li><li><span class="n">٦</span><span class="sen">My father <input class="fill" data-a="fixed"> the tap.</span></li><li><span class="n">٧</span><span class="sen">I <input class="fill" data-a="lost"> my keys two days ago.</span></li><li><span class="n">٨</span><span class="sen">The neighbours <input class="fill" data-a="complained"> about the noise.</span></li><li><span class="n">٩</span><span class="sen">She <input class="fill" data-a="cleaned"> the flat in the morning.</span></li><li><span class="n">١٠</span><span class="sen">They <input class="fill" data-a="bought"> new furniture.</span></li><li><span class="n">١١</span><span class="sen">He <input class="fill" data-a="paid"> the rent on time.</span></li><li><span class="n">١٢</span><span class="sen">We <input class="fill" data-a="watched"> a film last night.</span></li><li><span class="n">١٣</span><span class="sen">My sister <input class="fill" data-a="came"> home late.</span></li><li><span class="n">١٤</span><span class="sen">I <input class="fill" data-a="found"> my keys under the chair.</span></li><li><span class="n">١٥</span><span class="sen">The electrician <input class="fill" data-a="replaced"> the old wires.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
+  </div>
+  <div class="card" id="ex2">
+    <h3>تمرين ٢ · النفي والسؤال (١٠)</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">I <input class="fill" data-a="didn&#x27;t work|did not work"> yesterday.</span></li><li><span class="n">٢</span><span class="sen">She <input class="fill" data-a="didn&#x27;t come|did not come"> to the party.</span></li><li><span class="n">٣</span><span class="sen"><input class="fill" data-a="Did"> you see the landlord?</span></li><li><span class="n">٤</span><span class="sen">They <input class="fill" data-a="didn&#x27;t pay|did not pay"> the rent.</span></li><li><span class="n">٥</span><span class="sen"><input class="fill" data-a="Did"> he fix the tap?</span></li><li><span class="n">٦</span><span class="sen">We <input class="fill" data-a="didn&#x27;t have|did not have"> guests.</span></li><li><span class="n">٧</span><span class="sen"><input class="fill" data-a="Did"> she find her keys?</span></li><li><span class="n">٨</span><span class="sen">He <input class="fill" data-a="didn&#x27;t complain|did not complain"> about the noise.</span></li><li><span class="n">٩</span><span class="sen"><input class="fill" data-a="Did"> they move in last week?</span></li><li><span class="n">١٠</span><span class="sen">I <input class="fill" data-a="didn&#x27;t buy|did not buy"> anything.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
+  </div>
+  <div class="card" id="ex3">
+    <h3>تمرين ٣ · اختاري الجملة الصح (٨)</h3>
+    <p style="margin-top:12px"><b><b>١</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g1" value="a"><span class="latin">Did you went home?</span></label><label data-v="b"><input type="radio" name="g1" value="b"><span class="latin">Did you go home?</span></label><label data-v="c"><input type="radio" name="g1" value="c"><span class="latin">Did you going home?</span></label></div><p style="margin-top:12px"><b><b>٢</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g2" value="a"><span class="latin">She didn&#x27;t came.</span></label><label data-v="b"><input type="radio" name="g2" value="b"><span class="latin">She didn&#x27;t come.</span></label><label data-v="c"><input type="radio" name="g2" value="c"><span class="latin">She not came.</span></label></div><p style="margin-top:12px"><b><b>٣</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="g3" value="a"><span class="latin">I worked yesterday.</span></label><label data-v="b"><input type="radio" name="g3" value="b"><span class="latin">I work yesterday.</span></label><label data-v="c"><input type="radio" name="g3" value="c"><span class="latin">I was work yesterday.</span></label></div><p style="margin-top:12px"><b><b>٤</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g4" value="a"><span class="latin">He goed to the market.</span></label><label data-v="b"><input type="radio" name="g4" value="b"><span class="latin">He went to the market.</span></label><label data-v="c"><input type="radio" name="g4" value="c"><span class="latin">He gone to the market.</span></label></div><p style="margin-top:12px"><b><b>٥</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g5" value="a"><span class="latin">We didn&#x27;t had guests.</span></label><label data-v="b"><input type="radio" name="g5" value="b"><span class="latin">We didn&#x27;t have guests.</span></label><label data-v="c"><input type="radio" name="g5" value="c"><span class="latin">We not had guests.</span></label></div><p style="margin-top:12px"><b><b>٦</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="g6" value="a"><span class="latin">They moved in last week.</span></label><label data-v="b"><input type="radio" name="g6" value="b"><span class="latin">They move in last week.</span></label><label data-v="c"><input type="radio" name="g6" value="c"><span class="latin">They was move in last week.</span></label></div><p style="margin-top:12px"><b><b>٧</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g7" value="a"><span class="latin">Did she found her keys?</span></label><label data-v="b"><input type="radio" name="g7" value="b"><span class="latin">Did she find her keys?</span></label><label data-v="c"><input type="radio" name="g7" value="c"><span class="latin">Did she finds her keys?</span></label></div><p style="margin-top:12px"><b><b>٨</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g8" value="a"><span class="latin">I didn&#x27;t saw him.</span></label><label data-v="b"><input type="radio" name="g8" value="b"><span class="latin">I didn&#x27;t see him.</span></label><label data-v="c"><input type="radio" name="g8" value="c"><span class="latin">I not saw him.</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">صحّحي</button><span class="fb" id="ex3-fb"></span></div>
+  </div>
+</section>
+<section class="screen" id="s-words">
+  <div class="card hero">
+    <h3>كلمات الأسبوع · ١٠٠ كلمة</h3>
+    <p>٢٠ كلمة في اليوم، خمس أيام. كل كلمة معاها جملة جاهزة، والكلمات الجديدة معاها معناها بالعربي.</p>
+  </div>
+replace · waste · neighbourhood
+</section>
+
+<section class="screen" id="s-lesson">
+  <div class="card">
+    <h3>نص · The day everything broke</h3>
+    <p class="note">اقري النص مرة واحدة من غير قاموس. بعدين اقري الأسئلة اللي تحته.</p>
+    <div class="text-en"><p>Last Saturday was a long day. I woke up early because the washing machine made a terrible noise.</p><p>My father called the electrician, but he did not come. So my father fixed the machine alone. Then the tap in the kitchen broke, and water went everywhere.</p><p>I looked for the keys to the balcony, but I did not find them. My sister found them in her pocket. We laughed.</p><p>In the evening our guests arrived. We served tea and cutlery, and my mother brought a big dessert. We ran out of bread, so I went to the shop. It was a busy day, but it was a good day.</p></div>
+  </div>
+  <div class="card" id="ex4">
+    <h3>أسئلة على النص</h3>
+    <p style="margin-top:12px"><b><b>١ · إمتى كان اليوم الطويل؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t1" value="a"><span class="">الجمعة</span></label><label data-v="b"><input type="radio" name="t1" value="b"><span class="">السبت</span></label><label data-v="c"><input type="radio" name="t1" value="c"><span class="">الأحد</span></label></div><p style="margin-top:12px"><b><b>٢ · مين صلّح الغسالة؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t2" value="a"><span class="">الكهربائي</span></label><label data-v="b"><input type="radio" name="t2" value="b"><span class="">الأب</span></label><label data-v="c"><input type="radio" name="t2" value="c"><span class="">الأم</span></label></div><p style="margin-top:12px"><b><b>٣ · فين لقوا المفاتيح؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t3" value="a"><span class="">في الدرج</span></label><label data-v="b"><input type="radio" name="t3" value="b"><span class="">في جيب الأخت</span></label><label data-v="c"><input type="radio" name="t3" value="c"><span class="">تحت الكرسي</span></label></div><p style="margin-top:12px"><b><b>٤ · إيه اللي خلص في البيت؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="t4" value="a"><span class="">العيش</span></label><label data-v="b"><input type="radio" name="t4" value="b"><span class="">الشاي</span></label><label data-v="c"><input type="radio" name="t4" value="c"><span class="">الحلو</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
+  </div>
+  <div class="card">
+    <h3>محادثة · Something is broken</h3>
+    <div class="dlg"><div class="line"><span class="who">Nour:</span><span>Good morning. The tap in my kitchen is broken.</span></div><div class="line"><span class="who">Landlord:</span><span>Broken again? When did it break?</span></div><div class="line"><span class="who">Nour:</span><span>It broke yesterday evening. Water went everywhere.</span></div><div class="line"><span class="who">Landlord:</span><span>I am sorry. Did you call the electrician?</span></div><div class="line"><span class="who">Nour:</span><span>Yes, I called him, but he did not come.</span></div><div class="line"><span class="who">Landlord:</span><span>OK. I will send a repair man today. Is it under warranty?</span></div><div class="line"><span class="who">Nour:</span><span>The tap is new. I bought it last month.</span></div><div class="line"><span class="who">Landlord:</span><span>Good. I will pay for the repair.</span></div><div class="line"><span class="who">Nour:</span><span>Thank you. And please tell the man to come early.</span></div><div class="line"><span class="who">Landlord:</span><span>I will.</span></div></div>
+    <p class="note">كلمات الأسبوع: broken · repair · warranty · electrician · everywhere · landlord.</p>
+  </div>
+  <div class="card" id="ex5">
+    <h3>كمّلي المحادثة</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">Nour: The tap in my kitchen <input class="fill" data-a="is"> broken.</span></li><li><span class="n">٢</span><span class="sen">Nour: Yes, I <input class="fill" data-a="called"> him, but he did not come.</span></li><li><span class="n">٣</span><span class="sen">Landlord: When <input class="fill" data-a="did"> it break?</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen skills" id="s-skills">
+  <div class="card">
+    <h3><span class="badge">استماع</span> اسمعي درس الأسبوع</h3>
+    <p>درس ELLLO للأسبوع ده عن الماضي البسيط ووصف المدينة.</p>
+    <div class="btnrow">
+      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L1-05-MegTodd-Cities-Adjective.htm" data-ext="https://www.elllo.org/english/grammar/L1-05-MegTodd-Cities-Adjective.htm" data-title="ELLLO · Lesson">افتحي الدرس</button>
+    </div>
+    <p class="note">بعدها احكي ٣ حاجات عملتيها امبارح: <span class='latin'>Yesterday I went … I saw … I didn't …</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كلام</span> دقيقة عن يوم فات</h3>
+    <ul class="checklist"><li><span class='latin'>Last weekend I …</span></li><li><span class='latin'>In the morning I …</span></li><li><span class='latin'>Then I …</span></li><li><span class='latin'>I didn't …</span></li><li><span class='latin'>My family …</span></li><li><span class='latin'>It was a … day.</span></li></ul>
+    <p class="note">سجّلي دقيقة، وبعدين اسمعيها: لو نسيتي القاعدة، أعيديها.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">قراية</span> النص بصوت عالي</h3>
+    <p>ارجعي لنص «The day everything broke» واقريه بصوت عالي مرتين. المرة التانية في دقيقة ونص.</p>
+    <div class="btnrow"><button type="button" class="btn" data-go="lesson">افتحي النص</button></div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كتابة</span> ست جمل عن يوم فات</h3>
+    <ul class="checklist"><li>٣ جمل بفعل عادي بـ <span class='latin'>-ed</span></li><li>جملتين بفعل شاذ (<span class='latin'>went / saw / had</span>)</li><li>جملة نفي بـ <span class='latin'>didn't</span></li></ul>
+    <p class="note">راجعي: بعد didn't الفعل بيرجع أصله.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-phonics">
+  <div class="card hero">
+    <h3>فونتكس الأسبوع · ٣ أصوات</h3>
+    <p>كل أسبوع ٣ أصوات من كلمات الوحدة. اسمعي الكلمة في YouGlish وكرّريها ٣ مرات بصوت عالي.</p>
+  </div>
+  <div class="card"><h3>١ · الصوت <span class="latin">/ɔː/</span></h3><p>زي «أو» طويلة.</p><div class="snd"><span class="ip">/ɔː/</span><span class="ex">drawer · bought · water</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/drawer/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/drawer/english/us?" data-title="drawer">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/bought/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/bought/english/us?" data-title="bought">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/water/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/water/english/us?" data-title="water">نطق</button></div><div class="pair"><span>bought</span><span>boat</span><span>drawer</span><span>drama</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/NUVCtfWZXgU?rel=0&playsinline=1" title="/ɔː/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div><div class="card"><h3>٢ · الصوت <span class="latin">/ʌ/</span></h3><p>زي «أَ» قصيرة.</p><div class="snd"><span class="ip">/ʌ/</span><span class="ex">under · run out · cutlery</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/under/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/under/english/us?" data-title="under">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/run%20out/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/run%20out/english/us?" data-title="run out">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/cutlery/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/cutlery/english/us?" data-title="cutlery">نطق</button></div><div class="pair"><span>under</span><span>order</span><span>much</span><span>match</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/Q3nrd7Xm61E?rel=0&playsinline=1" title="/ʌ/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div><div class="card"><h3>٣ · الصوت <span class="latin">/eɪ/</span></h3><p>زي «إيه» ممدودة.</p><div class="snd"><span class="ip">/eɪ/</span><span class="ex">replace · waste · neighbourhood</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/replace/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/replace/english/us?" data-title="replace">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/waste/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/waste/english/us?" data-title="waste">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/neighbourhood/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/neighbourhood/english/us?" data-title="neighbourhood">نطق</button></div><div class="pair"><span>late</span><span>let</span><span>wait</span><span>wet</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/UUHLcWniVjs?rel=0&playsinline=1" title="/eɪ/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div>
+  <div class="card" id="ex6">
+    <h3>دربي ودنك</h3>
+    <p style="margin-top:12px"><b><b>١ · أنهي كلمة فيها /ɔː/؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p1" value="a"><span class="latin">bought</span></label><label data-v="b"><input type="radio" name="p1" value="b"><span class="latin">under</span></label><label data-v="c"><input type="radio" name="p1" value="c"><span class="latin">replace</span></label></div><p style="margin-top:12px"><b><b>٢ · أنهي كلمة فيها /ʌ/؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p2" value="a"><span class="latin">drawer</span></label><label data-v="b"><input type="radio" name="p2" value="b"><span class="latin">cutlery</span></label><label data-v="c"><input type="radio" name="p2" value="c"><span class="latin">waste</span></label></div><p style="margin-top:12px"><b><b>٣ · أنهي كلمة فيها /eɪ/؟</b></b></p><div class="mcq" data-a="2"><label data-v="a"><input type="radio" name="p3" value="a"><span class="latin">under</span></label><label data-v="b"><input type="radio" name="p3" value="b"><span class="latin">repair</span></label><label data-v="c"><input type="radio" name="p3" value="c"><span class="latin">neighbourhood</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">صحّحي</button><span class="fb" id="ex6-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen" id="s-exam">
+  <div class="card hero">
+    <h3>امتحان الوحدة ٤</h3>
+    <p>١٢ سؤال على القواعد والكلمات والنص والفونتكس. جاوبي وبعدين دوسي «صحّحي» عشان تشوفي نتيجتك.</p>
+    <p class="note" id="exam-best"></p>
+  </div>
+  <div id="exam-box"></div>
+  <div class="card">
+    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">صحّحي الامتحان</button><span class="fb" id="exam-fb"></span></div>
+    <div id="exam-review"></div>
+  </div>
+</section>
+</main>
+<script>
+const tabs=document.querySelectorAll('nav button');
+const screens=document.querySelectorAll('.screen');
+function show(id){
+  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+show(new URLSearchParams(location.search).get('p')||'grammar');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
+function openView(d){
+  viewEl.querySelector('.v-title').textContent=d.title||'';
+  viewEl.querySelector('.v-ext').href=d.ext||d.src||'#';
+  if(d.blocked==='1'){frame.style.display='none';frame.removeAttribute('src');fb.style.display='block';fb.querySelector('.v-fb-btn').href=d.ext||d.src;}
+  else{fb.style.display='none';frame.style.display='block';frame.src=d.src;}
+  viewEl.classList.add('on');document.body.style.overflow='hidden';
+}
+function closeView(){viewEl.classList.remove('on');frame.removeAttribute('src');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;e.preventDefault();openView(b.dataset);});
+document.getElementById('vclose').addEventListener('click',closeView);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
+document.querySelectorAll('[data-check]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.check);
+    let ok=0,total=0;
+    box.querySelectorAll('input.fill').forEach(inp=>{
+      total++;
+      const ans=(inp.dataset.a||'').split('|').map(s=>s.trim().toLowerCase());
+      const val=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const good=ans.includes(val);
+      inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
+      if(good)ok++;
+    });
+    box.querySelectorAll('.mcq').forEach(q=>{
+      const pick=q.querySelector('input:checked');
+      if(!pick)return;
+      total++;
+      const right=q.dataset.a;
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      pick.closest('label').classList.add(pick.value===right?'ok':'no');
+      if(pick.value===right)ok++;
+      else{const t=q.querySelector('label[data-v="'+right+'"]');if(t)t.classList.add('ok');}
+    });
+    const out=document.getElementById(btn.dataset.check+'-fb');
+    if(out){out.textContent=ok+' من '+total+' صح';out.className='fb '+(ok===total?'good':'bad');}
+  });
+});
+
+const EXAM=[{"p":"قواعد","q":"I ___ in the garden yesterday.","o":["work","worked","working"],"a":1},{"p":"قواعد","q":"She ___ to the market last Friday.","o":["go","went","gone"],"a":1},{"p":"قواعد","q":"___ you see the landlord?","o":["Do","Did","Was"],"a":1},{"p":"قواعد","q":"They ___ pay the rent.","o":["didn't","don't","wasn't"],"a":0},{"p":"قواعد","q":"He ___ the tap yesterday.","o":["fix","fixed","fixing"],"a":1},{"p":"كلمات","q":"معنى landlord","o":["صاحب الشقة","جار","كهربائي"],"a":0},{"p":"كلمات","q":"معنى warranty","o":["ضمان","إيجار","فاتورة"],"a":0},{"p":"كلمات","q":"كمّلي: We ___ out of bread.","o":["run","ran","running"],"a":1},{"p":"الدرس","q":"مين صلّح الغسالة؟","o":["الكهربائي","الأب","الأخت"],"a":1},{"p":"الدرس","q":"الحنفية اتكسرت إمتى؟","o":["امبارح بالليل","الصبح","الأسبوع اللي فات"],"a":0},{"p":"فونتكس","q":"أنهي كلمة فيها /ɔː/؟","o":["bought","cutlery","replace"],"a":0},{"p":"فونتكس","q":"أنهي كلمة فيها /eɪ/؟","o":["under","waste","bought"],"a":1}];
+const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فونتكس:'phonics'};
+(function(){
+  const box=document.getElementById('exam-box');
+  if(!box)return;
+  box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+
+    '<p class="latin" style="direction:ltr;text-align:left;font-size:15px;color:var(--ink)">'+x.q+'</p>'+
+    '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
+    '<span class="'+([...o].some(c=>c>='A'&&c<='z')?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
+  const bestKey='w4_exam_best';
+  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='أعلى نتيجة ليك لحد دلوقتي: '+b+' من '+EXAM.length;};
+  showBest();
+  document.getElementById('exam-go').addEventListener('click',()=>{
+    let ok=0;const wrong=[];
+    EXAM.forEach((x,i)=>{
+      const q=box.querySelector('.exam-q[data-i="'+i+'"]');
+      const pick=q.querySelector('input:checked');
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      q.querySelector('.mcq label[data-v="'+x.a+'"]').classList.add('ok');
+      if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
+    });
+    const fb=document.getElementById('exam-fb');
+    fb.textContent=ok+' من '+EXAM.length;
+    fb.className='fb '+(ok===EXAM.length?'good':'bad');
+    const best=parseInt(localStorage.getItem(bestKey)||'0',10);
+    if(ok>best){localStorage.setItem(bestKey,String(ok));}
+    showBest();
+    const rev=document.getElementById('exam-review');
+    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">كل حاجة صح. اقفلي الوحدة وروحي لليوم اللي بعده.</p>';}
+    else{
+      const parts=[...new Set(wrong.map(w=>w.p))];
+      rev.innerHTML='<p class="note" style="margin-top:12px">محتاجة مراجعة في: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
+      rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+    }
+  });
+})();
+</script>
+</body>
+</html>

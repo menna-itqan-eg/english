@@ -530,7 +530,7 @@ function siteHTML() {
 }
 function bookHTML() {
   return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
-    '<p class="sub">كل وحدة مفتوحة تفاعليًا: دوسي على أي كلمة تسمعي نطقها، والتمارين بتتصحح لوحدها.</p>' +
+    '<p class="sub">كل وحدة صفحة كاملة: قواعد وفيديو، كلمات، درس ومحادثة، مهارات، فونتكس، وامتحان في الآخر.</p>' +
     WEEKS.map(w => unitRow(w.w, '<span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span>')).join('') + '</section>' +
     '<section class="card"><h4 class="group">كتاب الكلمات · ٨٠ يوم</h4>' +
     '<p class="sub">٢٠ كلمة كل يوم، منها ٧ لـ ٩ جديدة. كلمات النهاردة بتظهر في تبويب النهاردة.</p>' +

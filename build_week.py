@@ -194,6 +194,9 @@ details.daybox>summary::-webkit-details-marker{display:none}
 .v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 0}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfacade{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#1b1b1b;margin:8px 0 0;cursor:pointer}
+.vfacade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(181,139,52,.95);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .v-fallback{display:none;padding:40px 24px;text-align:center}
 .v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
 .v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
@@ -209,6 +212,14 @@ function show(id){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
 show(new URLSearchParams(location.search).get('p')||'grammar');
+document.addEventListener('click', function(e){
+  var f = e.target.closest ? e.target.closest('.vfacade') : null;
+  if(!f) return;
+  var id = f.getAttribute('data-vid'), t = f.getAttribute('data-title')||'';
+  var d = document.createElement('div'); d.className = 'vframe';
+  d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>';
+  f.parentNode.replaceChild(d, f);
+});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 
 /* viewer */
@@ -318,7 +329,7 @@ def build_week1():
   <div class="card">
     <h3>فيديو القاعدة</h3>
     <p class="note">__GLEVEL__</p>
-    <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/__GID__?rel=0&playsinline=1" title="__GTITLE__" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>
+    <div class="vfacade" data-vid="__GID__" data-title="__GTITLE__" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/__GID__/hqdefault.jpg" alt="__GTITLE__" loading="lazy"><span class="vplay">▶</span></div>
     <p class="note" style="margin-top:8px">__GTITLE__</p>
   </div>
 

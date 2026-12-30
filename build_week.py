@@ -126,6 +126,7 @@ td.latin,th.latin{text-align:left;direction:ltr}
 .ex li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
 .ex li:last-child{border-bottom:0}
 .ex .n{color:var(--muted);font-size:12px;min-width:16px}
+.ex .sen{direction:ltr;text-align:left;flex:1}
 input.fill{font:inherit;font-family:"Inter",system-ui,sans-serif;font-size:14px;
   border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px;min-width:74px;
   text-align:center;color:var(--ink)}
@@ -338,21 +339,21 @@ def build_week1():
   <div class="card" id="ex1">
     <h3>تمرين ١ · ١٥ جملة، حطّي الفعل الصح</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span>I <input class="fill" data-a="am"> from Cairo.</span></li>
-      <li><span class="n">٢</span><span>She <input class="fill" data-a="is"> my classmate.</span></li>
-      <li><span class="n">٣</span><span>They <input class="fill" data-a="are"> at college now.</span></li>
-      <li><span class="n">٤</span><span>My name <input class="fill" data-a="is"> Menna.</span></li>
-      <li><span class="n">٥</span><span>We <input class="fill" data-a="are"> in the same class.</span></li>
-      <li><span class="n">٦</span><span>You <input class="fill" data-a="are"> very kind.</span></li>
-      <li><span class="n">٧</span><span>It <input class="fill" data-a="is"> a big college.</span></li>
-      <li><span class="n">٨</span><span>My parents <input class="fill" data-a="are"> from Giza.</span></li>
-      <li><span class="n">٩</span><span>My brother <input class="fill" data-a="is"> nineteen years old.</span></li>
-      <li><span class="n">١٠</span><span>His friends <input class="fill" data-a="are"> friendly.</span></li>
-      <li><span class="n">١١</span><span>The teacher <input class="fill" data-a="is"> patient.</span></li>
-      <li><span class="n">١٢</span><span>My sister and I <input class="fill" data-a="are"> students.</span></li>
-      <li><span class="n">١٣</span><span>This <input class="fill" data-a="is"> my first week.</span></li>
-      <li><span class="n">١٤</span><span>Those students <input class="fill" data-a="are"> from Alexandria.</span></li>
-      <li><span class="n">١٥</span><span>My hometown <input class="fill" data-a="is"> near Cairo.</span></li>
+      <li><span class="n">١</span><span class="sen">I <input class="fill" data-a="am"> from Cairo.</span></li>
+      <li><span class="n">٢</span><span class="sen">She <input class="fill" data-a="is"> my classmate.</span></li>
+      <li><span class="n">٣</span><span class="sen">They <input class="fill" data-a="are"> at college now.</span></li>
+      <li><span class="n">٤</span><span class="sen">My name <input class="fill" data-a="is"> Menna.</span></li>
+      <li><span class="n">٥</span><span class="sen">We <input class="fill" data-a="are"> in the same class.</span></li>
+      <li><span class="n">٦</span><span class="sen">You <input class="fill" data-a="are"> very kind.</span></li>
+      <li><span class="n">٧</span><span class="sen">It <input class="fill" data-a="is"> a big college.</span></li>
+      <li><span class="n">٨</span><span class="sen">My parents <input class="fill" data-a="are"> from Giza.</span></li>
+      <li><span class="n">٩</span><span class="sen">My brother <input class="fill" data-a="is"> nineteen years old.</span></li>
+      <li><span class="n">١٠</span><span class="sen">His friends <input class="fill" data-a="are"> friendly.</span></li>
+      <li><span class="n">١١</span><span class="sen">The teacher <input class="fill" data-a="is"> patient.</span></li>
+      <li><span class="n">١٢</span><span class="sen">My sister and I <input class="fill" data-a="are"> students.</span></li>
+      <li><span class="n">١٣</span><span class="sen">This <input class="fill" data-a="is"> my first week.</span></li>
+      <li><span class="n">١٤</span><span class="sen">Those students <input class="fill" data-a="are"> from Alexandria.</span></li>
+      <li><span class="n">١٥</span><span class="sen">My hometown <input class="fill" data-a="is"> near Cairo.</span></li>
     </ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
   </div>
@@ -360,16 +361,16 @@ def build_week1():
   <div class="card" id="ex2">
     <h3>تمرين ٢ · النفي والسؤال (١٠)</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span>I <input class="fill" data-a="am not|i'm not"> shy. (نفي)</span></li>
-      <li><span class="n">٢</span><span>He <input class="fill" data-a="is not|isn't"> a teacher. (نفي)</span></li>
-      <li><span class="n">٣</span><span>They <input class="fill" data-a="are not|aren't"> at home. (نفي)</span></li>
-      <li><span class="n">٤</span><span>My classmate <input class="fill" data-a="is not|isn't"> rude. (نفي)</span></li>
-      <li><span class="n">٥</span><span>We <input class="fill" data-a="are not|aren't"> late. (نفي)</span></li>
-      <li><span class="n">٦</span><span><input class="fill" data-a="are"> you a student? (سؤال)</span></li>
-      <li><span class="n">٧</span><span><input class="fill" data-a="is"> she from Cairo? (سؤال)</span></li>
-      <li><span class="n">٨</span><span><input class="fill" data-a="is"> your teacher strict? (سؤال)</span></li>
-      <li><span class="n">٩</span><span><input class="fill" data-a="are"> they at college? (سؤال)</span></li>
-      <li><span class="n">١٠</span><span><input class="fill" data-a="is"> it a big college? (سؤال)</span></li>
+      <li><span class="n">١</span><span class="sen">I <input class="fill" data-a="am not|i'm not"> shy. (نفي)</span></li>
+      <li><span class="n">٢</span><span class="sen">He <input class="fill" data-a="is not|isn't"> a teacher. (نفي)</span></li>
+      <li><span class="n">٣</span><span class="sen">They <input class="fill" data-a="are not|aren't"> at home. (نفي)</span></li>
+      <li><span class="n">٤</span><span class="sen">My classmate <input class="fill" data-a="is not|isn't"> rude. (نفي)</span></li>
+      <li><span class="n">٥</span><span class="sen">We <input class="fill" data-a="are not|aren't"> late. (نفي)</span></li>
+      <li><span class="n">٦</span><span class="sen"><input class="fill" data-a="are"> you a student? (سؤال)</span></li>
+      <li><span class="n">٧</span><span class="sen"><input class="fill" data-a="is"> she from Cairo? (سؤال)</span></li>
+      <li><span class="n">٨</span><span class="sen"><input class="fill" data-a="is"> your teacher strict? (سؤال)</span></li>
+      <li><span class="n">٩</span><span class="sen"><input class="fill" data-a="are"> they at college? (سؤال)</span></li>
+      <li><span class="n">١٠</span><span class="sen"><input class="fill" data-a="is"> it a big college? (سؤال)</span></li>
     </ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
     <p class="note">اكتبي <span class="latin">am not</span> أو <span class="latin">I'm not</span>، والاتنين بيتقبلوا.</p>
@@ -461,9 +462,9 @@ def build_week1():
   <div class="card" id="ex4">
     <h3>كمّلي المحادثة</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span>Omar: Yes, I <input class="fill" data-a="am">. This is my first week.</span></li>
-      <li><span class="n">٢</span><span>Nour: <input class="fill" data-a="is"> the college big?</span></li>
-      <li><span class="n">٣</span><span>Omar: No, he <input class="fill" data-a="isn't|is not">. He is patient.</span></li>
+      <li><span class="n">١</span><span class="sen">Omar: Yes, I <input class="fill" data-a="am">. This is my first week.</span></li>
+      <li><span class="n">٢</span><span class="sen">Nour: <input class="fill" data-a="is"> the college big?</span></li>
+      <li><span class="n">٣</span><span class="sen">Omar: No, he <input class="fill" data-a="isn't|is not">. He is patient.</span></li>
     </ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
   </div>

@@ -632,7 +632,6 @@ function planHTML() {
   const wkDone = Math.max(0, Math.min(16, Math.floor((now - START) / (7 * 86400000)) + 1));
   return '<section class="card"><h4 class="group">Plan · 16 weeks</h4><ul class="rows">' + WEEKS.map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
-    '<span class="note">' + w.unit.ar + '</span>' +
     '<span class="links">' + unit(w.w, 'Unit') + vid('Dalilk', w.dalilk, 'Dalilk · week ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · week ' + ar(w.w)) +
     site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul>' +
     pLine('Units · ' + ar(wkDone) + ' of ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>';

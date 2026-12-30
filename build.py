@@ -87,9 +87,9 @@ HTML = r'''<!doctype html>
   <main id="main">
   <section class="screen" id="s-today"></section>
   <section class="screen" id="s-plan"></section>
-  <section class="screen" id="s-year"></section>
+  <section class="screen" id="s-levels"></section>
   <section class="screen" id="s-video"></section>
-  <section class="screen" id="s-pod"></section>
+  <section class="screen" id="s-extras"></section>
   <section class="screen" id="s-site"></section>
   <section class="screen" id="s-book"></section>
   <section class="screen" id="s-exam"></section>

@@ -31,11 +31,9 @@
       <h1 class="brand">Unit 8<small class="latin">Possession: my, mine, &#x27;s</small></h1>
     </div>
     <nav>
-      <button type="button" data-s="grammar" class="on">Grammar</button>
-      <button type="button" data-s="words">Words</button>
-      <button type="button" data-s="lesson">Lesson</button>
-      <button type="button" data-s="skills">Skills</button>
-      <button type="button" data-s="phonics">Phonics</button>
+      <button type="button" data-s="words" class="on">Words</button>
+      <button type="button" data-s="explanation">Explanation</button>
+      <button type="button" data-s="exercise">Exercise</button>
       <button type="button" data-s="exam">Unit test</button>
     </nav>
   </div>
@@ -43,7 +41,13 @@
 
 <main class="wrap">
 
-<section class="screen on" id="s-grammar">
+<section class="screen on" id="s-words">
+  <div class="card hero">
+    <h3>Words this week · 100 words</h3>
+    <p>20 words a day for five days. Every word comes with a ready sentence, and new words are marked.</p>
+  </div>
+four · your · door
+</section><section class="screen" id="s-explanation">
   <div class="card hero">
     <span class="unit-tag">Unit 8 · week 8</span>
     <h2 class="big">Possession<span class="latin">Possession: my, mine, &#x27;s</span></h2>
@@ -56,7 +60,7 @@
     <div class="rule">Possessive adjectives come before the noun: <span class='latin'>my, your, his, her, its, our, their</span>.</div><div class="rule">Possessive pronouns stand alone with no noun: <span class='latin'>mine, yours, his, hers, ours, theirs</span>. We do not say <span class='latin'>It is mine book</span>.</div><div class="rule"><b class='latin'>'s</b> for people: <span class='latin'>Menna's phone</span>. If a plural ends in <span class='latin'>s</span>, add only the apostrophe: <span class='latin'>my parents' house</span>.</div><div class="rule">For things we use <span class='latin'>of</span> more: <span class='latin'>the colour of the wall</span>.</div><div class="rule">Careful: <span class='latin'>its</span> = belonging to it, and <span class='latin'>it's</span> = it is.</div>
     <p class="note">We do not say <span class='latin'>a friend of me</span>. The right form is <span class='latin'>a friend of mine</span>.</p><p class="note">No <span class='latin'>'s</span> with pronouns: <span class='latin'>the book of me</span> is wrong; say <span class='latin'>my book</span>.</p>
   </div>
-  <div class="card" id="ex1">
+  </section><section class="screen" id="s-exercise"><div class="card" id="ex1">
     <h3>Exercise 1 · 15 sentences, put the right verb</h3>
     <ul class="ex"><li><span class="n">1</span><span class="sen">This is <input class="fill" data-a="my"> bag.</span></li><li><span class="n">2</span><span class="sen">She lost <input class="fill" data-a="her"> keys.</span></li><li><span class="n">3</span><span class="sen">The boys cleaned <input class="fill" data-a="their"> room.</span></li><li><span class="n">4</span><span class="sen">Is this pen <input class="fill" data-a="yours">?</span></li><li><span class="n">5</span><span class="sen">That car is <input class="fill" data-a="mine">.</span></li><li><span class="n">6</span><span class="sen">We visited <input class="fill" data-a="our"> grandmother.</span></li><li><span class="n">7</span><span class="sen">The dog is eating <input class="fill" data-a="its"> food.</span></li><li><span class="n">8</span><span class="sen">These books are <input class="fill" data-a="theirs">.</span></li><li><span class="n">9</span><span class="sen">This is <input class="fill" data-a="Menna&#x27;s"> notebook.</span></li><li><span class="n">10</span><span class="sen">The colour <input class="fill" data-a="of"> the wall is white.</span></li><li><span class="n">11</span><span class="sen">My sister borrowed <input class="fill" data-a="my"> jacket.</span></li><li><span class="n">12</span><span class="sen">The house is <input class="fill" data-a="ours">.</span></li></ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">Check</button><span class="fb" id="ex1-fb"></span></div>
@@ -71,16 +75,7 @@
     <p style="margin-top:12px"><b><b>1</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g1" value="a"><span class="latin">This is mine book.</span></label><label data-v="b"><input type="radio" name="g1" value="b"><span class="latin">This is my book.</span></label><label data-v="c"><input type="radio" name="g1" value="c"><span class="latin">This is book my.</span></label></div><p style="margin-top:12px"><b><b>2</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g2" value="a"><span class="latin">The bag is my.</span></label><label data-v="b"><input type="radio" name="g2" value="b"><span class="latin">The bag is mine.</span></label><label data-v="c"><input type="radio" name="g2" value="c"><span class="latin">The bag is me.</span></label></div><p style="margin-top:12px"><b><b>3</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g3" value="a"><span class="latin">She lost hers keys.</span></label><label data-v="b"><input type="radio" name="g3" value="b"><span class="latin">She lost her keys.</span></label><label data-v="c"><input type="radio" name="g3" value="c"><span class="latin">She lost she keys.</span></label></div><p style="margin-top:12px"><b><b>4</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="g4" value="a"><span class="latin">This is Menna&#x27;s bag.</span></label><label data-v="b"><input type="radio" name="g4" value="b"><span class="latin">This is the bag of Menna&#x27;s.</span></label><label data-v="c"><input type="radio" name="g4" value="c"><span class="latin">This is bag Menna&#x27;s.</span></label></div><p style="margin-top:12px"><b><b>5</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g5" value="a"><span class="latin">A friend of me helped me.</span></label><label data-v="b"><input type="radio" name="g5" value="b"><span class="latin">A friend of mine helped me.</span></label><label data-v="c"><input type="radio" name="g5" value="c"><span class="latin">A friend of my helped me.</span></label></div><p style="margin-top:12px"><b><b>6</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g6" value="a"><span class="latin">The dog eats it is food.</span></label><label data-v="b"><input type="radio" name="g6" value="b"><span class="latin">The dog eats its food.</span></label><label data-v="c"><input type="radio" name="g6" value="c"><span class="latin">The dog eats it&#x27;s food.</span></label></div><p style="margin-top:12px"><b><b>7</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g7" value="a"><span class="latin">This is my parents house.</span></label><label data-v="b"><input type="radio" name="g7" value="b"><span class="latin">This is my parents&#x27; house.</span></label><label data-v="c"><input type="radio" name="g7" value="c"><span class="latin">This is my parent&#x27;s house.</span></label></div><p style="margin-top:12px"><b><b>8</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g8" value="a"><span class="latin">These books are their.</span></label><label data-v="b"><input type="radio" name="g8" value="b"><span class="latin">These books are theirs.</span></label><label data-v="c"><input type="radio" name="g8" value="c"><span class="latin">These books are them.</span></label></div>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">Check</button><span class="fb" id="ex3-fb"></span></div>
   </div>
-</section>
-<section class="screen" id="s-words">
-  <div class="card hero">
-    <h3>Words this week · 100 words</h3>
-    <p>20 words a day for five days. Every word comes with a ready sentence, and new words are marked.</p>
-  </div>
-four · your · door
-</section>
 
-<section class="screen" id="s-lesson">
   <div class="card">
     <h3>Text · Whose things are these?</h3>
     <p class="note">Read the text once without a dictionary, then answer the questions under it.</p>
@@ -101,9 +96,7 @@ four · your · door
     <ul class="ex"><li><span class="n">1</span><span class="sen">Menna: No, it is not <input class="fill" data-a="mine">.</span></li><li><span class="n">2</span><span class="sen">Omar: Then it is <input class="fill" data-a="hers">.</span></li><li><span class="n">3</span><span class="sen">Menna: <input class="fill" data-a="Their"> books are always mixed up.</span></li></ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">Check</button><span class="fb" id="ex5-fb"></span></div>
   </div>
-</section>
 
-<section class="screen skills" id="s-skills">
   <div class="card">
     <h3><span class="badge">Listening</span> Listen to this week lesson</h3>
     <p>The ELLLO lesson this week has people talking about their things and their families.</p>
@@ -127,9 +120,7 @@ four · your · door
     <ul class="checklist"><li>Two sentences with <span class='latin'>my / her</span></li><li>Two sentences with <span class='latin'>mine / hers</span></li><li>One sentence with <span class='latin'>'s</span> for a person</li><li>One sentence with <span class='latin'>of</span> for a thing</li></ul>
     <p class="note">Check: <span class="latin">my</span> needs a noun after it, and <span class="latin">mine</span> stands alone.</p>
   </div>
-</section>
 
-<section class="screen" id="s-phonics">
   <div class="card hero">
     <h3>Phonics this week · 3 sounds</h3>
     <p>Every week: 3 sounds from the unit words. Listen to the word in YouGlish and repeat it 3 times out loud.</p>
@@ -140,9 +131,7 @@ four · your · door
     <p style="margin-top:12px"><b><b>1 · Which word has /eə/?</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p1" value="a"><span class="latin">share</span></label><label data-v="b"><input type="radio" name="p1" value="b"><span class="latin">mine</span></label><label data-v="c"><input type="radio" name="p1" value="c"><span class="latin">four</span></label></div><p style="margin-top:12px"><b><b>2 · Which word has /aɪ/?</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p2" value="a"><span class="latin">door</span></label><label data-v="b"><input type="radio" name="p2" value="b"><span class="latin">find</span></label><label data-v="c"><input type="radio" name="p2" value="c"><span class="latin">parents</span></label></div><p style="margin-top:12px"><b><b>3 · Which word has /ɔː/?</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p3" value="a"><span class="latin">your</span></label><label data-v="b"><input type="radio" name="p3" value="b"><span class="latin">mine</span></label><label data-v="c"><input type="radio" name="p3" value="c"><span class="latin">share</span></label></div>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">Check</button><span class="fb" id="ex6-fb"></span></div>
   </div>
-</section>
-
-<section class="screen" id="s-exam">
+</section><section class="screen" id="s-exam">
   <div class="card hero">
     <h3>Unit test 8</h3>
     <p>12 questions on grammar, words, the text and phonics. Answer, then press Check to see your score.</p>

@@ -1,12 +1,16 @@
 const tabs=document.querySelectorAll('nav button');
 const screens=document.querySelectorAll('.screen');
+function sectionFor(id){return ({grammar:'explanation',lesson:'exercise',skills:'exercise',phonics:'exercise'})[id]||id;}
 function show(id){
-  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
-  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  const target=sectionFor(id);
+  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+target));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===target));
   window.scrollTo({top:0,behavior:'instant'});
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
-show(new URLSearchParams(location.search).get('p')||'grammar');
+const requested=new URLSearchParams(location.search).get('p')||'words';
+const target=sectionFor(requested);
+show(['words','explanation','exercise','exam'].includes(target)?target:'words');
 document.addEventListener('click', function(e){
   var f = e.target.closest ? e.target.closest('.vfacade') : null;
   if(!f) return;
@@ -60,7 +64,7 @@ document.querySelectorAll('[data-check]').forEach(btn=>{
 /* ---------- unit exam ---------- */
 (function(){
   const EXAM = window.EXAM || [];
-  const PART_TAB={Grammar:'grammar',Words:'words',Lesson:'lesson',Phonics:'phonics'};
+  const PART_TAB={Grammar:'explanation',Words:'words',Lesson:'exercise',Phonics:'exercise'};
   const box=document.getElementById('exam-box');
   if(!box || !EXAM.length)return;
   box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+

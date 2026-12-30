@@ -292,3 +292,29 @@ footer{padding:20px 0 4px}
 .pl-bar{flex:1;height:3px;background:#F0EDE7;border-radius:2px;overflow:hidden}
 .pl-bar i{display:block;height:100%;background:#141310;border-radius:2px}
 .pl-n{flex:0 0 auto;color:#141310}
+
+/* unit cards and CEFR levels */
+.unit-card-grid,.level-card-grid{display:grid;gap:10px;margin-top:12px}
+.unit-card{display:block;position:relative;background:#FFFDF7;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--ink);transition:border-color .15s,transform .15s}
+.unit-card:hover,.unit-card:focus-visible{border-color:#C9A249;outline:none}
+.unit-card:active{transform:translateY(1px)}
+.unit-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.unit-card-number{font-size:11px;font-weight:700;color:var(--gold-deep);letter-spacing:.04em}
+.unit-card-stage{font-size:10px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px}
+.unit-card-title{display:block;font-size:15px;font-weight:650;line-height:1.4;margin-top:8px}
+.unit-card-detail{display:grid;grid-template-columns:54px 1fr;gap:8px;margin-top:7px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.unit-card-detail b{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.unit-card-open{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--gold-deep)}
+.level-card{background:#FFFDF7;border:1px solid var(--line);border-radius:13px;padding:14px;scroll-margin-top:100px}
+.level-card-head{display:flex;align-items:center;gap:10px}
+.level-card-code{font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--gold-deep)}
+.level-card-group{font-size:10px;color:var(--muted);background:var(--gold-wash);border-radius:999px;padding:3px 8px}
+.level-card-copy{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:8px 0 0}
+.level-card-link{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
+.level-card-status{display:inline-block;margin-top:10px;font-size:11px;color:var(--muted);background:#F7F1E4;border:1px solid var(--line-soft);border-radius:8px;padding:5px 9px}
+.level-card-bridge{border-style:dashed}
+.level-source .btn{margin-top:6px}
+.year-group-block{padding:12px 0;border-top:1px solid var(--line-soft);scroll-margin-top:100px}
+.year-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.year-group-head .level-card-status{margin-top:0}
+#phase1-block{scroll-margin-top:100px}

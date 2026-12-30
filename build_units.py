@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Builds weekly unit pages (weeks 2..16) in the same shape as week 1:
-Grammar (+Rebecca video) / Words / Lesson+Dialogue / Skills / Phonics / Exam.
+"""Builds weekly unit pages in the same four-part shape: Words / Explanation / Exercise / Unit test.
 Content lives in UNITS below; run `python3 build_units.py 2 3 4` to build a batch.
 """
-import json, os, sys, html
+import json, os, sys, html, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
@@ -63,28 +62,24 @@ PAGE = '''<!doctype html>
       <h1 class="brand">__UNIT__<small class="latin">__EN__</small></h1>
     </div>
     <nav>
-      <button type="button" data-s="grammar" class="on">Grammar</button>
-      <button type="button" data-s="words">Words</button>
-      <button type="button" data-s="lesson">Lesson</button>
-      <button type="button" data-s="skills">Skills</button>
-      <button type="button" data-s="phonics">Phonics</button>
+      <button type="button" data-s="words" class="on">Words</button>
+      <button type="button" data-s="explanation">Explanation</button>
+      <button type="button" data-s="exercise">Exercise</button>
       <button type="button" data-s="exam">Unit test</button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-__GRAMMAR__
-<section class="screen" id="s-words">
+<section class="screen on" id="s-words">
   <div class="card hero">
     <h3>Words this week · 100 words</h3>
     <p>20 words a day for five days. Every word comes with a ready sentence, and new words are marked.</p>
   </div>
 __WORDS__
 </section>
-__LESSON__
-__SKILLS__
-__PHONICS__
+<section class="screen" id="s-explanation">__EXPLANATION__</section>
+<section class="screen" id="s-exercise">__EXERCISE__</section>
 __EXAM__
 </main>
 <footer>English · Unit __UNIT_N__ · <a href="../../?s=plan">Back to the plan</a></footer>
@@ -294,6 +289,19 @@ def render(u, n):
   </div>
 </section>''' % ar(n)
 
+    def screen_body(markup):
+        return markup[markup.index('>') + 1:markup.rfind('</section>')]
+
+    grammar_body = screen_body(grammar)
+    g_cut = grammar_body.index('<div class="card" id="ex1">')
+    grammar_explanation = grammar_body[:g_cut]
+    grammar_exercises = grammar_body[g_cut:]
+
+    lesson_body = screen_body(lesson)
+
+    explanation = grammar_explanation
+    exercise = grammar_exercises + lesson_body + screen_body(skills) + screen_body(phonics)
+
     exam_js = ''  # per-unit exam data now lives in unit-data.js
 
     page = (PAGE.replace('__TITLE__', 'Unit ' + ar(n))
@@ -301,11 +309,9 @@ def render(u, n):
                 .replace('__UNIT_N__', ar(n))
                 .replace('__EN__', esc(u['title_en']))
                 .replace('__CSS__', CSS)
-                .replace('__GRAMMAR__', grammar)
+                .replace('__EXPLANATION__', explanation)
                 .replace('__WORDS__', words)
-                .replace('__LESSON__', lesson)
-                .replace('__SKILLS__', skills)
-                .replace('__PHONICS__', phonics)
+                .replace('__EXERCISE__', exercise)
                 .replace('__EXAM__', exam_html)
                 .replace('__JS__', JS + exam_js))
     out = os.path.join(ROOT, 'weeks', 'w%d' % n)

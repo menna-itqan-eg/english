@@ -31,11 +31,9 @@
       <h1 class="brand">Unit 2<small class="latin">The present simple: I work, she works</small></h1>
     </div>
     <nav>
-      <button type="button" data-s="grammar" class="on">Grammar</button>
-      <button type="button" data-s="words">Words</button>
-      <button type="button" data-s="lesson">Lesson</button>
-      <button type="button" data-s="skills">Skills</button>
-      <button type="button" data-s="phonics">Phonics</button>
+      <button type="button" data-s="words" class="on">Words</button>
+      <button type="button" data-s="explanation">Explanation</button>
+      <button type="button" data-s="exercise">Exercise</button>
       <button type="button" data-s="exam">Unit test</button>
     </nav>
   </div>
@@ -43,7 +41,13 @@
 
 <main class="wrap">
 
-<section class="screen on" id="s-grammar">
+<section class="screen on" id="s-words">
+  <div class="card hero">
+    <h3>Words this week · 100 words</h3>
+    <p>20 words a day for five days. Every word comes with a ready sentence, and new words are marked.</p>
+  </div>
+tidy · iron · time
+</section><section class="screen" id="s-explanation">
   <div class="card hero">
     <span class="unit-tag">Unit 2 · week 2</span>
     <h2 class="big">The present simple<span class="latin">The present simple: I work, she works</span></h2>
@@ -56,7 +60,7 @@
     <div class="rule">With <b class='latin'>he / she / it</b> we add <b class='latin'>s</b> to the verb: <span class='latin'>work → works</span>.</div><div class="rule">Spelling: <span class='latin'>watch → watches</span> · <span class='latin'>study → studies</span> · <span class='latin'>go → goes</span> · <span class='latin'>have → has</span>.</div><div class="rule">Negative and question with <span class='latin'>do / does</span>, then the verb goes back to its base form: <span class='latin'>I don't work. Does she work?</span></div><div class="rule">Frequency adverbs (<span class='latin'>always, usually, often, sometimes, never</span>) come before the main verb and after <span class='latin'>be</span>.</div>
     <p class="note">We do not say <span class='latin'>She work</span>. It must be <span class='latin'>She works</span>.</p><p class="note">And <span class='latin'>Does she works?</span> is wrong. The right form is <span class='latin'>Does she work?</span></p>
   </div>
-  <div class="card" id="ex1">
+  </section><section class="screen" id="s-exercise"><div class="card" id="ex1">
     <h3>Exercise 1 · 15 sentences, put the right verb</h3>
     <ul class="ex"><li><span class="n">1</span><span class="sen">I <input class="fill" data-a="work"> in a small office.</span></li><li><span class="n">2</span><span class="sen">She <input class="fill" data-a="studies"> medicine.</span></li><li><span class="n">3</span><span class="sen">They <input class="fill" data-a="live"> in Giza.</span></li><li><span class="n">4</span><span class="sen">He <input class="fill" data-a="watches"> TV every evening.</span></li><li><span class="n">5</span><span class="sen">My brother <input class="fill" data-a="goes"> to college by bus.</span></li><li><span class="n">6</span><span class="sen">We <input class="fill" data-a="have"> lunch at two.</span></li><li><span class="n">7</span><span class="sen">My mother <input class="fill" data-a="cooks"> on Fridays.</span></li><li><span class="n">8</span><span class="sen">The neighbours <input class="fill" data-a="play"> loud music.</span></li><li><span class="n">9</span><span class="sen">She <input class="fill" data-a="teaches"> English at school.</span></li><li><span class="n">10</span><span class="sen">I <input class="fill" data-a="get up"> at seven every day.</span></li><li><span class="n">11</span><span class="sen">He <input class="fill" data-a="does"> his homework at night.</span></li><li><span class="n">12</span><span class="sen">My cousins <input class="fill" data-a="visit"> us every week.</span></li><li><span class="n">13</span><span class="sen">The shop <input class="fill" data-a="opens"> at nine.</span></li><li><span class="n">14</span><span class="sen">You <input class="fill" data-a="look"> tired today.</span></li><li><span class="n">15</span><span class="sen">My father <input class="fill" data-a="drives"> a taxi.</span></li></ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">Check</button><span class="fb" id="ex1-fb"></span></div>
@@ -71,16 +75,7 @@
     <p style="margin-top:12px"><b><b>1</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g1" value="a"><span class="latin">She work in a bank.</span></label><label data-v="b"><input type="radio" name="g1" value="b"><span class="latin">She works in a bank.</span></label><label data-v="c"><input type="radio" name="g1" value="c"><span class="latin">She working in a bank.</span></label></div><p style="margin-top:12px"><b><b>2</b></b></p><div class="mcq" data-a="2"><label data-v="a"><input type="radio" name="g2" value="a"><span class="latin">He don&#x27;t like coffee.</span></label><label data-v="b"><input type="radio" name="g2" value="b"><span class="latin">He doesn&#x27;t likes coffee.</span></label><label data-v="c"><input type="radio" name="g2" value="c"><span class="latin">He doesn&#x27;t like coffee.</span></label></div><p style="margin-top:12px"><b><b>3</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g3" value="a"><span class="latin">Do she study English?</span></label><label data-v="b"><input type="radio" name="g3" value="b"><span class="latin">Does she study English?</span></label><label data-v="c"><input type="radio" name="g3" value="c"><span class="latin">Does she studies English?</span></label></div><p style="margin-top:12px"><b><b>4</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g4" value="a"><span class="latin">I goes to college by bus.</span></label><label data-v="b"><input type="radio" name="g4" value="b"><span class="latin">I go to college by bus.</span></label><label data-v="c"><input type="radio" name="g4" value="c"><span class="latin">I am go to college by bus.</span></label></div><p style="margin-top:12px"><b><b>5</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g5" value="a"><span class="latin">My parents watches TV.</span></label><label data-v="b"><input type="radio" name="g5" value="b"><span class="latin">My parents watch TV.</span></label><label data-v="c"><input type="radio" name="g5" value="c"><span class="latin">My parents is watch TV.</span></label></div><p style="margin-top:12px"><b><b>6</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g6" value="a"><span class="latin">She have a big family.</span></label><label data-v="b"><input type="radio" name="g6" value="b"><span class="latin">She has a big family.</span></label><label data-v="c"><input type="radio" name="g6" value="c"><span class="latin">She haves a big family.</span></label></div><p style="margin-top:12px"><b><b>7</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="g7" value="a"><span class="latin">We don&#x27;t have a car.</span></label><label data-v="b"><input type="radio" name="g7" value="b"><span class="latin">We doesn&#x27;t have a car.</span></label><label data-v="c"><input type="radio" name="g7" value="c"><span class="latin">We not have a car.</span></label></div><p style="margin-top:12px"><b><b>8</b></b></p><div class="mcq" data-a="2"><label data-v="a"><input type="radio" name="g8" value="a"><span class="latin">Does he works here?</span></label><label data-v="b"><input type="radio" name="g8" value="b"><span class="latin">He works here?</span></label><label data-v="c"><input type="radio" name="g8" value="c"><span class="latin">Does he work here?</span></label></div>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">Check</button><span class="fb" id="ex3-fb"></span></div>
   </div>
-</section>
-<section class="screen" id="s-words">
-  <div class="card hero">
-    <h3>Words this week · 100 words</h3>
-    <p>20 words a day for five days. Every word comes with a ready sentence, and new words are marked.</p>
-  </div>
-tidy · iron · time
-</section>
 
-<section class="screen" id="s-lesson">
   <div class="card">
     <h3>Text · A day in my life</h3>
     <p class="note">Read the text once without a dictionary, then answer the questions under it.</p>
@@ -101,9 +96,7 @@ tidy · iron · time
     <ul class="ex"><li><span class="n">1</span><span class="sen">Omar: I <input class="fill" data-a="do"> my homework every day.</span></li><li><span class="n">2</span><span class="sen">Mum: What time <input class="fill" data-a="do"> you come home?</span></li><li><span class="n">3</span><span class="sen">Omar: OK, I <input class="fill" data-a="understand">.</span></li></ul>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">Check</button><span class="fb" id="ex5-fb"></span></div>
   </div>
-</section>
 
-<section class="screen skills" id="s-skills">
   <div class="card">
     <h3><span class="badge">Listening</span> Listen to this week lesson</h3>
     <p>The ELLLO lesson this week is about the present simple, with people talking about their routines.</p>
@@ -127,9 +120,7 @@ tidy · iron · time
     <ul class="checklist"><li>Two sentences with <span class='latin'>I …</span></li><li>Two sentences with <span class='latin'>He / She …</span> (with the s)</li><li>One negative sentence with <span class='latin'>don't</span></li><li>One question with <span class='latin'>Do you …?</span></li></ul>
     <p class="note">Check: does every verb with he/she/it take the s?</p>
   </div>
-</section>
 
-<section class="screen" id="s-phonics">
   <div class="card hero">
     <h3>Phonics this week · 3 sounds</h3>
     <p>Every week: 3 sounds from the unit words. Listen to the word in YouGlish and repeat it 3 times out loud.</p>
@@ -140,9 +131,7 @@ tidy · iron · time
     <p style="margin-top:12px"><b><b>1 · Which word has /eə/?</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p1" value="a"><span class="latin">share</span></label><label data-v="b"><input type="radio" name="p1" value="b"><span class="latin">lunch</span></label><label data-v="c"><input type="radio" name="p1" value="c"><span class="latin">tidy</span></label></div><p style="margin-top:12px"><b><b>2 · Which word has /ʌ/?</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p2" value="a"><span class="latin">iron</span></label><label data-v="b"><input type="radio" name="p2" value="b"><span class="latin">rubbish</span></label><label data-v="c"><input type="radio" name="p2" value="c"><span class="latin">prepare</span></label></div><p style="margin-top:12px"><b><b>3 · Which word has /aɪ/?</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p3" value="a"><span class="latin">hug</span></label><label data-v="b"><input type="radio" name="p3" value="b"><span class="latin">tidy</span></label><label data-v="c"><input type="radio" name="p3" value="c"><span class="latin">parents</span></label></div>
     <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">Check</button><span class="fb" id="ex6-fb"></span></div>
   </div>
-</section>
-
-<section class="screen" id="s-exam">
+</section><section class="screen" id="s-exam">
   <div class="card hero">
     <h3>Unit test 2</h3>
     <p>12 questions on grammar, words, the text and phonics. Answer, then press Check to see your score.</p>

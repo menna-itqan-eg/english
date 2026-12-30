@@ -14,6 +14,7 @@ MAP = {
 'قواعد المودالز العامة الأول، وبعدها فيديو':'General modal rules first, then a video',
 'قواعد المودالز العامة الأول، وبعدها فيديو CAN/COULD':'General modal rules first, then a CAN / COULD video',
 'يبدأ بـ لأنه الأكثر استخدامًا، وبعده شرح كامل':'Starts with the most used one, then the full explanation',
+'يبدأ بـ SHOULD لأنه الأكثر استخدامًا، وبعده must/have to':'Starts with SHOULD because it is used most, then must / have to',
 'للمقارنة والتفضيل في فيديو واحد':'Comparison and superlative in one video',
 'أصعب زمن في المرحلة، وبيجي بعد ما الأزمنة البسيطة ثبتت':'The hardest tense in this phase, after the simple tenses are solid',
 'مقارنة بين شكلين للمستقبل':'Two future forms compared',

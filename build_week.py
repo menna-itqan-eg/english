@@ -316,9 +316,9 @@ def build_week1():
 
   <div class="card">
     <h3>فيديو القاعدة</h3>
-    <p class="note">المستوى: أساسيات ١ · ليه هنا: أول قاعدة في الوحدة، ونفس ترتيبها: إثبات ثم نفي ثم سؤال.</p>
-    <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/pQwWrlLplog?rel=0&playsinline=1" title="شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>
-    <p class="note" style="margin-top:8px">شرح قاعدة Verb To Be (الإثبات، النفي، السؤال)</p>
+    <p class="note">__GLEVEL__</p>
+    <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/__GID__?rel=0&playsinline=1" title="__GTITLE__" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>
+    <p class="note" style="margin-top:8px">__GTITLE__</p>
   </div>
 
   <div class="card">
@@ -583,6 +583,9 @@ def build_week1():
   </div>
 </section>'''
 
+    g = [x for x in VPLAN['grammar'] if x['w'] == 1][0]
+    grammar = (grammar.replace('__GLEVEL__', 'المستوى: ' + g['level'] + ' · ' + g['why'])
+                      .replace('__GID__', g['id']).replace('__GTITLE__', g['title'].replace('"', '&quot;')))
     page = '''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>

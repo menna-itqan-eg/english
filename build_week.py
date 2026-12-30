@@ -8,38 +8,42 @@ import json, os, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
 VPLAN = json.load(open(os.path.join(ROOT, 'video_plan.json'), encoding='utf-8'))
+from tr import fix as _fix
+try:
+    VPLAN = _fix(VPLAN)
+except Exception:
+    pass
 DAYS = DATA['days']
 
-AR = '٠١٢٣٤٥٦٧٨٩'
+AR = '0123456789'
 def ar(n):
     return ''.join(AR[int(c)] for c in str(n))
 
 # ---------- Arabic glosses for the week-1 word list ----------
-GLOSS = {
- 'name':'الاسم','first name':'الاسم الأول','surname':'اسم العيلة','nickname':'اسم الدلع',
- 'old':'كبير في السن / عمره كام','birthday':'عيد الميلاد','address':'العنوان',
- 'nationality':'الجنسية','born':'اتولد','hometown':'المدينة اللي اتولدت فيها',
- 'college':'الكلية','course':'كورس','student':'طالب','classmate':'زميل في الكلاس',
- 'neighbour':'جار','form':'استمارة','single':'أعزب','married':'متجوز',
- 'introduce':'يعرّف حد بحد',
- 'photo':'صورة','dress':'فستان','hair':'شعر','curly':'كيرلي / مموج','straight':'مفرود',
- 'grey':'رمادي','eyes':'عيون','smile':'ابتسامة','face':'وش','beautiful':'جميل',
- 'pretty':'حلو / جميلة','handsome':'وسيم','slim':'نحيف','thin':'رقيق','short':'قصير',
- 'tall':'طويل','beard':'دقن','moustache':'شنب','glasses':'نظارة','look like':'بيشبه',
- 'friendly':'ودود','polite':'مؤدب','rude':'وقح','quiet':'هادي','serious':'جدي',
- 'funny':'مضحك / لذيذ','shy':'خجول','kind':'طيب','honest':'صادق','lazy':'كسول',
- 'hard-working':'مجتهد','patient':'صبور','nervous':'متوتر','generous':'كريم',
- 'stubborn':'عنيد','reliable':'يعتمد عليه','selfish':'أناني','confident':'واثق في نفسه',
- 'sensible':'عاقل','moody':'متقلب المزاج',
- 'greet':'يسلّم على / يرحّب','shake hands':'يسلم على حد','stranger':'غريب',
- 'guest':'ضيف','welcome':'يرحّب / أهلاً','comfortable':'مرتاح','invitation':'دعوة',
- 'conversation':'محادثة',
- 'goodbye':'مع السلامة','take care':'خلي بالك من نفسك','keep in touch':'خليك على تواصل',
- 'see you soon':'أشوفك قريب','later':'بعدين','lovely':'لطيف / جميل','hurry':'يستعجل',
- 'sorry':'آسف','meet':'يقابل','talk':'يتكلم','friend':'صاحب',
+GLOSS = {'name':'what people call you','first name':'your name, not the family name','surname':'your family name','nickname':'a short friendly name',
+ 'old':'how many years you have','birthday':'the day you were born','address':'where you live',
+ 'nationality':'the country you belong to','born':'came into life','hometown':'the town you were born in',
+ 'college':'school after high school','course':'one subject you study','student':'a person who studies','classmate':'a person in your class',
+ 'neighbour':'a person living near you','form':'a paper with questions','single':'not married','married':'has a husband or wife',
+ 'introduce':'tell someone your name',
+ 'photo':'a picture','dress':'clothes for a woman','hair':'the top of your head','curly':'not straight, with circles','straight':'not curly',
+ 'grey':'the colour between black and white','eyes':'the two things you see with','smile':'a happy face','face':'the front of your head','beautiful':'very nice to look at',
+ 'pretty':'nice to look at','handsome':'good-looking, about a man','slim':'thin in a good way','thin':'not fat','short':'not tall',
+ 'tall':'high, not short','beard':'hair on the chin','moustache':'hair above the mouth','glasses':'you wear them to see','look like':'have the same face as',
+ 'friendly':'kind to people','polite':'says please and thank you','rude':'not polite','quiet':'does not talk much','serious':'not funny',
+ 'funny':'makes you laugh','shy':'afraid to talk to people','kind':'good to other people','honest':'says the truth','lazy':'does not want to work',
+ 'hard-working':'works a lot','patient':'can wait and stay calm','nervous':'worried, not calm','generous':'gives a lot to people',
+ 'stubborn':'will not change his mind','reliable':'you can trust him','selfish':'thinks only about himself','confident':'sure about himself',
+ 'sensible':'thinks before he acts','moody':'his feelings change a lot',
+ 'greet':'say hello','shake hands':'hold hands to say hello','stranger':'a person you do not know',
+ 'guest':'a person you invite home','welcome':'say hello and be nice','comfortable':'feeling good and easy','invitation':'a paper that asks you to come',
+ 'conversation':'two people talking',
+ 'goodbye':'the words you say when you leave','take care':'look after yourself','keep in touch':'talk to each other later',
+ 'see you soon':'we will meet again soon','later':'after some time','lovely':'very nice','hurry':'move fast',
+ 'sorry':'the word you say after a mistake','meet':'see someone for the first time','talk':'speak','friend':'a person you like',
 }
 
-DAY_TITLES = {1:'الاسم والبيانات',2:'الشكل',3:'الطبع',4:'مقابلة ناس جديدة',5:'السلام والوداع'}
+DAY_TITLES = {1:'Name and details',2:'Looks',3:'Character',4:'Meeting new people',5:'Hello and goodbye'}
 
 def yg_embed(w):
     from urllib.parse import quote
@@ -60,17 +64,17 @@ def words_section():
         rows = []
         for w in day['words']:
             g = GLOSS.get(w['w'], '')
-            tag = 'new' if w['t'] == 'جديدة' else ''
+            tag = 'new' if w['t'] in ('جديدة','new') else ''
             rows.append(
                 '<li class="wrow"><span class="wmain"><b class="latin">%s</b>'
                 '<span class="wsent latin">%s</span>%s</span>%s</li>'
                 % (html.escape(w['w']), html.escape(w['s']),
                    ('<span class="wgloss">%s</span>' % html.escape(g)) if g else '',
-                   ybtn(w['w'], 'نطق')))
+                   ybtn(w['w'], 'Say it')))
         out.append(
             '<details class="card daybox"%s><summary><span class="dnum">%s</span>'
             '<span class="dname">%s<small class="latin">%s</small></span>'
-            '<span class="dcount">%s كلمة</span></summary><ul class="wlist">%s</ul></details>'
+            '<span class="dcount">%s words</span></summary><ul class="wlist">%s</ul></details>'
             % (' open' if d == 0 else '', ar(d + 1), DAY_TITLES[d + 1], day['topic'],
                ar(len(day['words'])), ''.join(rows)))
     return ''.join(out)
@@ -241,20 +245,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
 
 /* ---------- unit exam ---------- */
 const EXAM=[
- {p:'قواعد',q:'I ___ from Cairo.',o:['am','is','are'],a:0},
- {p:'قواعد',q:'She ___ my classmate.',o:['am','is','are'],a:1},
- {p:'قواعد',q:'They ___ at college now.',o:['am','is','are'],a:2},
- {p:'قواعد',q:'He ___ a teacher. (نفي)',o:["isn't",'is','not is'],a:0},
- {p:'قواعد',q:'___ you a student?',o:['Is','Are','Am'],a:1},
- {p:'كلمات',q:'معنى hometown',o:['المدينة اللي اتولدت فيها','العنوان','الجنسية'],a:0},
- {p:'كلمات',q:'معنى patient',o:['عنيد','صبور','كسول'],a:1},
- {p:'كلمات',q:'كمّلي: Take ___ , Nour.',o:['care','sorry','later'],a:0},
- {p:'الدرس',q:'في النص: مين سلمى؟',o:['المدرّسة','زميلة نور في الكلاس','أخت نور'],a:1},
- {p:'الدرس',q:'في المحادثة: Is your teacher strict؟',o:["No, he isn't. He is patient.",'Yes, he is.','He is very strict.'],a:0},
- {p:'فونتكس',q:'أنهي كلمة فيها الصوت /eɪ/؟',o:['name','dress','photo'],a:0},
- {p:'فونتكس',q:'أنهي كلمة فيها الصوت /əʊ/؟',o:['friend','photo','grey'],a:1}
+ {p:'Grammar',q:'I ___ from Cairo.',o:['am','is','are'],a:0},
+ {p:'Grammar',q:'She ___ my classmate.',o:['am','is','are'],a:1},
+ {p:'Grammar',q:'They ___ at college now.',o:['am','is','are'],a:2},
+ {p:'Grammar',q:'He ___ a teacher. (negative)',o:["isn't",'is','not is'],a:0},
+ {p:'Grammar',q:'___ you a student?',o:['Is','Are','Am'],a:1},
+ {p:'Words',q:'hometown means',o:['the town you were born in','where you live','the country you belong to'],a:0},
+ {p:'Words',q:'patient means',o:['stubborn','can wait and stay calm','lazy'],a:1},
+ {p:'Words',q:'Complete: Take ___ , Nour.',o:['care','sorry','later'],a:0},
+ {p:'Lesson',q:'In the text: who is Salma?',o:['The teacher','A classmate of Nour','Nour sister'],a:1},
+ {p:'Lesson',q:'In the conversation: is your teacher strict?',o:["No, he isn't. He is patient.",'Yes, he is.','He is very strict.'],a:0},
+ {p:'Phonics',q:'Which word has the /eɪ/ sound?',o:['name','dress','photo'],a:0},
+ {p:'Phonics',q:'Which word has the /əʊ/ sound?',o:['friend','photo','grey'],a:1}
 ];
-const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فونتكس:'phonics'};
+const PART_TAB={Grammar:'grammar',Words:'words',Lesson:'lesson',Phonics:'phonics'};
 (function(){
   const box=document.getElementById('exam-box');
   if(!box)return;
@@ -263,7 +267,7 @@ const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فو
     '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
     '<span class="'+(/[A-Za-z]/.test(o)?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
   const bestKey='w1_exam_best';
-  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='أعلى نتيجة ليك لحد دلوقتي: '+b+' من '+EXAM.length;};
+  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='Your best score so far: '+b+' of '+EXAM.length;};
   showBest();
   document.getElementById('exam-go').addEventListener('click',()=>{
     let ok=0;const wrong=[];
@@ -275,16 +279,16 @@ const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فو
       if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
     });
     const fb=document.getElementById('exam-fb');
-    fb.textContent=ok+' من '+EXAM.length;
+    fb.textContent=ok+' of '+EXAM.length;
     fb.className='fb '+(ok===EXAM.length?'good':'bad');
     const best=parseInt(localStorage.getItem(bestKey)||'0',10);
     if(ok>best){localStorage.setItem(bestKey,String(ok));}
     showBest();
     const rev=document.getElementById('exam-review');
-    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">كل حاجة صح. اقفلي الوحدة وروحي لليوم اللي بعده.</p>';}
+    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">All correct. Close the unit and go to the next day.</p>';}
     else{
       const parts=[...new Set(wrong.map(w=>w.p))];
-      rev.innerHTML='<p class="note" style="margin-top:12px">محتاجة مراجعة في: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
+      rev.innerHTML='<p class="note" style="margin-top:12px">Needs review: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
       rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
     }
   });
@@ -313,7 +317,7 @@ document.querySelectorAll('[data-check]').forEach(btn=>{
       else q.querySelector('label[data-v="'+right+'"]').classList.add('ok');
     });
     const out=document.getElementById(btn.dataset.check+'-fb');
-    if(out){out.textContent=ok+' من '+total+' صح';out.className='fb '+(ok===total?'good':'bad');}
+    if(out){out.textContent=ok+' of '+total+' correct';out.className='fb '+(ok===total?'good':'bad');}
   });
 });
 '''
@@ -322,100 +326,100 @@ def build_week1():
     grammar = r'''
 <section class="screen on" id="s-grammar">
   <div class="card hero">
-    <span class="unit-tag">الوحدة ١ · أسبوع ١</span>
-    <h2 class="big">فعل الكينونة<span class="latin">The verb be: am / is / are</span></h2>
-    <p>كل جملة إنجليزي بتبدأ بإنك تقول <b class="latin">am / is / are</b>. معناها في العربي: (أنا، هو، هي…) + وصف. مفيش فعل تاني في الجملة.</p>
+    <span class="unit-tag">Unit 1 · week 1</span>
+    <h2 class="big">The verb be<span class="latin">am / is / are</span></h2>
+    <p>Every English sentence needs <b class="latin">am / is / are</b>: the person or thing first, then a description. There is no other verb in the sentence.</p>
   </div>
 
   <div class="card">
-    <h3>فيديو القاعدة</h3>
+    <h3>Grammar video</h3>
     <p class="note">__GLEVEL__</p>
-    <div class="vfacade" data-vid="__GID__" data-title="__GTITLE__" role="button" tabindex="0" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/__GID__/hqdefault.jpg" alt="__GTITLE__" loading="lazy"><span class="vplay">▶</span></div>
+    <div class="vfacade" data-vid="__GID__" data-title="__GTITLE__" role="button" tabindex="0" aria-label="Play video"><img src="https://i.ytimg.com/vi/__GID__/hqdefault.jpg" alt="__GTITLE__" loading="lazy"><span class="vplay">▶</span></div>
     <p class="note" style="margin-top:8px">__GTITLE__</p>
   </div>
 
   <div class="card">
-    <h3>التصريف</h3>
+    <h3>Forms</h3>
     <table>
-      <tr><th>الضمير</th><th class="latin">be</th><th>مثال</th></tr>
+      <tr><th>Pronoun</th><th class="latin">be</th><th>Example</th></tr>
       <tr><td class="latin">I</td><td class="latin">am</td><td class="latin">I am a student.</td></tr>
       <tr><td class="latin">you / we / they</td><td class="latin">are</td><td class="latin">They are here.</td></tr>
       <tr><td class="latin">he / she / it</td><td class="latin">is</td><td class="latin">She is kind.</td></tr>
     </table>
-    <div class="rule"><b>الاختصار:</b> <span class="latin">I'm · you're · he's · she's · it's · we're · they're</span><br>
-    <b>النفي:</b> <span class="latin">I'm not · he isn't · they aren't</span><br>
-    <b>السؤال:</b> <span class="latin">Are you a student? · Is she Egyptian?</span></div>
-    <p class="note">في العربي مبنقولش «أنا طالب» بفعل، في الإنجليزي لازم <b class="latin">am</b>: <span class="latin">I am a student.</span> ومتقوليش <span class="latin">I student.</span></p>
+    <div class="rule"><b>Short form:</b> <span class="latin">I'm · you're · he's · she's · it's · we're · they're</span><br>
+    <b>Negative:</b> <span class="latin">I'm not · he isn't · they aren't</span><br>
+    <b>Question:</b> <span class="latin">Are you a student? · Is she Egyptian?</span></div>
+    <p class="note">You cannot drop <b class="latin">am</b>: <span class="latin">I am a student.</span> Not <span class="latin">I student.</span></p>
   </div>
 
   <div class="card" id="ex1">
-    <h3>تمرين ١ · ١٥ جملة، حطّي الفعل الصح</h3>
+    <h3>Exercise 1 · 15 sentences, put the right verb</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span class="sen">I <input class="fill" data-a="am"> from Cairo.</span></li>
-      <li><span class="n">٢</span><span class="sen">She <input class="fill" data-a="is"> my classmate.</span></li>
-      <li><span class="n">٣</span><span class="sen">They <input class="fill" data-a="are"> at college now.</span></li>
-      <li><span class="n">٤</span><span class="sen">My name <input class="fill" data-a="is"> Menna.</span></li>
-      <li><span class="n">٥</span><span class="sen">We <input class="fill" data-a="are"> in the same class.</span></li>
-      <li><span class="n">٦</span><span class="sen">You <input class="fill" data-a="are"> very kind.</span></li>
-      <li><span class="n">٧</span><span class="sen">It <input class="fill" data-a="is"> a big college.</span></li>
-      <li><span class="n">٨</span><span class="sen">My parents <input class="fill" data-a="are"> from Giza.</span></li>
-      <li><span class="n">٩</span><span class="sen">My brother <input class="fill" data-a="is"> nineteen years old.</span></li>
-      <li><span class="n">١٠</span><span class="sen">His friends <input class="fill" data-a="are"> friendly.</span></li>
-      <li><span class="n">١١</span><span class="sen">The teacher <input class="fill" data-a="is"> patient.</span></li>
-      <li><span class="n">١٢</span><span class="sen">My sister and I <input class="fill" data-a="are"> students.</span></li>
-      <li><span class="n">١٣</span><span class="sen">This <input class="fill" data-a="is"> my first week.</span></li>
-      <li><span class="n">١٤</span><span class="sen">Those students <input class="fill" data-a="are"> from Alexandria.</span></li>
-      <li><span class="n">١٥</span><span class="sen">My hometown <input class="fill" data-a="is"> near Cairo.</span></li>
+      <li><span class="n">1</span><span class="sen">I <input class="fill" data-a="am"> from Cairo.</span></li>
+      <li><span class="n">2</span><span class="sen">She <input class="fill" data-a="is"> my classmate.</span></li>
+      <li><span class="n">3</span><span class="sen">They <input class="fill" data-a="are"> at college now.</span></li>
+      <li><span class="n">4</span><span class="sen">My name <input class="fill" data-a="is"> Menna.</span></li>
+      <li><span class="n">5</span><span class="sen">We <input class="fill" data-a="are"> in the same class.</span></li>
+      <li><span class="n">6</span><span class="sen">You <input class="fill" data-a="are"> very kind.</span></li>
+      <li><span class="n">7</span><span class="sen">It <input class="fill" data-a="is"> a big college.</span></li>
+      <li><span class="n">8</span><span class="sen">My parents <input class="fill" data-a="are"> from Giza.</span></li>
+      <li><span class="n">9</span><span class="sen">My brother <input class="fill" data-a="is"> nineteen years old.</span></li>
+      <li><span class="n">10</span><span class="sen">His friends <input class="fill" data-a="are"> friendly.</span></li>
+      <li><span class="n">11</span><span class="sen">The teacher <input class="fill" data-a="is"> patient.</span></li>
+      <li><span class="n">12</span><span class="sen">My sister and I <input class="fill" data-a="are"> students.</span></li>
+      <li><span class="n">13</span><span class="sen">This <input class="fill" data-a="is"> my first week.</span></li>
+      <li><span class="n">14</span><span class="sen">Those students <input class="fill" data-a="are"> from Alexandria.</span></li>
+      <li><span class="n">15</span><span class="sen">My hometown <input class="fill" data-a="is"> near Cairo.</span></li>
     </ul>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">Check</button><span class="fb" id="ex1-fb"></span></div>
   </div>
 
   <div class="card" id="ex2">
-    <h3>تمرين ٢ · النفي والسؤال (١٠)</h3>
+    <h3>Exercise 2 · negatives and questions (10)</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span class="sen">I <input class="fill" data-a="am not|i'm not"> shy. (نفي)</span></li>
-      <li><span class="n">٢</span><span class="sen">He <input class="fill" data-a="is not|isn't"> a teacher. (نفي)</span></li>
-      <li><span class="n">٣</span><span class="sen">They <input class="fill" data-a="are not|aren't"> at home. (نفي)</span></li>
-      <li><span class="n">٤</span><span class="sen">My classmate <input class="fill" data-a="is not|isn't"> rude. (نفي)</span></li>
-      <li><span class="n">٥</span><span class="sen">We <input class="fill" data-a="are not|aren't"> late. (نفي)</span></li>
-      <li><span class="n">٦</span><span class="sen"><input class="fill" data-a="are"> you a student? (سؤال)</span></li>
-      <li><span class="n">٧</span><span class="sen"><input class="fill" data-a="is"> she from Cairo? (سؤال)</span></li>
-      <li><span class="n">٨</span><span class="sen"><input class="fill" data-a="is"> your teacher strict? (سؤال)</span></li>
-      <li><span class="n">٩</span><span class="sen"><input class="fill" data-a="are"> they at college? (سؤال)</span></li>
-      <li><span class="n">١٠</span><span class="sen"><input class="fill" data-a="is"> it a big college? (سؤال)</span></li>
+      <li><span class="n">1</span><span class="sen">I <input class="fill" data-a="am not|i'm not"> shy. (negative)</span></li>
+      <li><span class="n">2</span><span class="sen">He <input class="fill" data-a="is not|isn't"> a teacher. (negative)</span></li>
+      <li><span class="n">3</span><span class="sen">They <input class="fill" data-a="are not|aren't"> at home. (negative)</span></li>
+      <li><span class="n">4</span><span class="sen">My classmate <input class="fill" data-a="is not|isn't"> rude. (negative)</span></li>
+      <li><span class="n">5</span><span class="sen">We <input class="fill" data-a="are not|aren't"> late. (negative)</span></li>
+      <li><span class="n">6</span><span class="sen"><input class="fill" data-a="are"> you a student? (question)</span></li>
+      <li><span class="n">7</span><span class="sen"><input class="fill" data-a="is"> she from Cairo? (question)</span></li>
+      <li><span class="n">8</span><span class="sen"><input class="fill" data-a="is"> your teacher strict? (question)</span></li>
+      <li><span class="n">9</span><span class="sen"><input class="fill" data-a="are"> they at college? (question)</span></li>
+      <li><span class="n">10</span><span class="sen"><input class="fill" data-a="is"> it a big college? (question)</span></li>
     </ul>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
-    <p class="note">اكتبي <span class="latin">am not</span> أو <span class="latin">I'm not</span>، والاتنين بيتقبلوا.</p>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">Check</button><span class="fb" id="ex2-fb"></span></div>
+    <p class="note">Write <span class="latin">am not</span> or <span class="latin">I am not</span>; both are accepted.</p>
   </div>
 
   <div class="card" id="ex6">
-    <h3>تمرين ٣ · اختاري الجملة الصح (٨)</h3>
-    <p class="note">كل مجموعة فيها جملة واحدة صحيحة.</p>
-    <p><b>١</b></p>
+    <h3>Exercise 3 · choose the correct sentence (8)</h3>
+    <p class="note">Each group has one correct sentence.</p>
+    <p><b>1</b></p>
     <div class="mcq" data-a="b"><label data-v="a"><input type="radio" name="c1" value="a">I student.</label><label data-v="b"><input type="radio" name="c1" value="b">I am a student.</label><label data-v="c"><input type="radio" name="c1" value="c">I am student.</label></div>
-    <p style="margin-top:12px"><b>٢</b></p>
+    <p style="margin-top:12px"><b>2</b></p>
     <div class="mcq" data-a="a"><label data-v="a"><input type="radio" name="c2" value="a">She is from Cairo.</label><label data-v="b"><input type="radio" name="c2" value="b">She from Cairo.</label><label data-v="c"><input type="radio" name="c2" value="c">She are from Cairo.</label></div>
-    <p style="margin-top:12px"><b>٣</b></p>
+    <p style="margin-top:12px"><b>3</b></p>
     <div class="mcq" data-a="c"><label data-v="a"><input type="radio" name="c3" value="a">They is here.</label><label data-v="b"><input type="radio" name="c3" value="b">They here.</label><label data-v="c"><input type="radio" name="c3" value="c">They are here.</label></div>
-    <p style="margin-top:12px"><b>٤</b></p>
+    <p style="margin-top:12px"><b>4</b></p>
     <div class="mcq" data-a="b"><label data-v="a"><input type="radio" name="c4" value="a">He not a teacher.</label><label data-v="b"><input type="radio" name="c4" value="b">He isn't a teacher.</label><label data-v="c"><input type="radio" name="c4" value="c">He don't a teacher.</label></div>
-    <p style="margin-top:12px"><b>٥</b></p>
+    <p style="margin-top:12px"><b>5</b></p>
     <div class="mcq" data-a="a"><label data-v="a"><input type="radio" name="c5" value="a">Are you a student?</label><label data-v="b"><input type="radio" name="c5" value="b">You are a student?</label><label data-v="c"><input type="radio" name="c5" value="c">Do you a student?</label></div>
-    <p style="margin-top:12px"><b>٦</b></p>
+    <p style="margin-top:12px"><b>6</b></p>
     <div class="mcq" data-a="c"><label data-v="a"><input type="radio" name="c6" value="a">My parents is from Giza.</label><label data-v="b"><input type="radio" name="c6" value="b">My parents from Giza.</label><label data-v="c"><input type="radio" name="c6" value="c">My parents are from Giza.</label></div>
-    <p style="margin-top:12px"><b>٧</b></p>
+    <p style="margin-top:12px"><b>7</b></p>
     <div class="mcq" data-a="b"><label data-v="a"><input type="radio" name="c7" value="a">I am nineteen years.</label><label data-v="b"><input type="radio" name="c7" value="b">I am nineteen years old.</label><label data-v="c"><input type="radio" name="c7" value="c">I have nineteen years.</label></div>
-    <p style="margin-top:12px"><b>٨</b></p>
+    <p style="margin-top:12px"><b>8</b></p>
     <div class="mcq" data-a="a"><label data-v="a"><input type="radio" name="c8" value="a">Is she your classmate?</label><label data-v="b"><input type="radio" name="c8" value="b">She is your classmate?</label><label data-v="c"><input type="radio" name="c8" value="c">Does she your classmate?</label></div>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">صحّحي</button><span class="fb" id="ex6-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">Check</button><span class="fb" id="ex6-fb"></span></div>
   </div>
 </section>'''
 
     lesson = r'''
 <section class="screen" id="s-lesson">
   <div class="card">
-    <h3>نص · أول أسبوع في الكلية</h3>
-    <p class="note">اقري النص مرة واحدة من غير قاموس. بعدين اقري الأسئلة اللي تحته.</p>
+    <h3>Text · My first week at college</h3>
+    <p class="note">Read the text once without a dictionary, then answer the questions under it.</p>
     <div class="text-en">
       <p>My name is Nour. I am nineteen years old. I am a student at a college in Giza. My hometown is a small town near Cairo, but my family and I live in Giza now.</p>
       <p>This is my first week. The college is big, and the classrooms are new. My classmate is Salma. She is friendly and she is very funny. Our teacher is Mr Adel. He is patient, and he is never rude. He says, "Please be on time."</p>
@@ -425,37 +429,37 @@ def build_week1():
   </div>
 
   <div class="card" id="ex3">
-    <h3>أسئلة على النص</h3>
-    <p class="note">اختاري الإجابة الصح.</p>
-    <p><b>١ · كم عمر نور؟</b></p>
+    <h3>Questions on the text</h3>
+    <p class="note">Choose the right answer.</p>
+    <p><b>1 · How old is Nour?</b></p>
     <div class="mcq" data-a="b">
-      <label data-v="a"><input type="radio" name="q1" value="a">ستة عشر</label>
-      <label data-v="b"><input type="radio" name="q1" value="b">تسعة عشر</label>
-      <label data-v="c"><input type="radio" name="q1" value="c">عشرين</label>
+      <label data-v="a"><input type="radio" name="q1" value="a">Sixteen</label>
+      <label data-v="b"><input type="radio" name="q1" value="b">Nineteen</label>
+      <label data-v="c"><input type="radio" name="q1" value="c">Twenty</label>
     </div>
-    <p style="margin-top:14px"><b>٢ · مين سلمى؟</b></p>
+    <p style="margin-top:14px"><b>2 · Who is Salma?</b></p>
     <div class="mcq" data-a="a">
-      <label data-v="a"><input type="radio" name="q2" value="a">زميلتها في الكلاس</label>
-      <label data-v="b"><input type="radio" name="q2" value="b">المدرّسة</label>
-      <label data-v="c"><input type="radio" name="q2" value="c">أختها</label>
+      <label data-v="a"><input type="radio" name="q2" value="a">Her classmate</label>
+      <label data-v="b"><input type="radio" name="q2" value="b">The teacher</label>
+      <label data-v="c"><input type="radio" name="q2" value="c">Her sister</label>
     </div>
-    <p style="margin-top:14px"><b>٣ · المدرّس شكله إيه؟</b></p>
+    <p style="margin-top:14px"><b>3 · What is the teacher like?</b></p>
     <div class="mcq" data-a="c">
-      <label data-v="a"><input type="radio" name="q3" value="a">وقح</label>
-      <label data-v="b"><input type="radio" name="q3" value="b">كسول</label>
-      <label data-v="c"><input type="radio" name="q3" value="c">صبور</label>
+      <label data-v="a"><input type="radio" name="q3" value="a">Rude</label>
+      <label data-v="b"><input type="radio" name="q3" value="b">Lazy</label>
+      <label data-v="c"><input type="radio" name="q3" value="c">Patient</label>
     </div>
-    <p style="margin-top:14px"><b>٤ · إيه اسم الدلع بتاعها؟</b></p>
+    <p style="margin-top:14px"><b>4 · What is her nickname?</b></p>
     <div class="mcq" data-a="b">
-      <label data-v="a"><input type="radio" name="q4" value="a">سلمى</label>
-      <label data-v="b"><input type="radio" name="q4" value="b">نورا</label>
-      <label data-v="c"><input type="radio" name="q4" value="c">نور حسن</label>
+      <label data-v="a"><input type="radio" name="q4" value="a">Salma</label>
+      <label data-v="b"><input type="radio" name="q4" value="b">Noura</label>
+      <label data-v="c"><input type="radio" name="q4" value="c">Nour Hassan</label>
     </div>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">صحّحي</button><span class="fb" id="ex3-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">Check</button><span class="fb" id="ex3-fb"></span></div>
   </div>
 
   <div class="card">
-    <h3>محادثة · أول مرة تقابلي حد</h3>
+    <h3>Conversation · Meeting someone for the first time</h3>
     <div class="dlg">
       <div class="line"><span class="who">Nour:</span><span>Hi, I'm Nour. What's your name?</span></div>
       <div class="line"><span class="who">Omar:</span><span>Hello Nour. My name is Omar. Nice to meet you.</span></div>
@@ -468,76 +472,76 @@ def build_week1():
       <div class="line"><span class="who">Nour:</span><span>That's fair. Well, see you later, Omar.</span></div>
       <div class="line"><span class="who">Omar:</span><span>Take care, Nour. See you soon!</span></div>
     </div>
-    <p class="note">دي كلها كلمات الأسبوع: <span class="latin">student · classmate · college · friendly · polite · patient · shy · nickname · take care · see you soon</span>.</p>
+    <p class="note">These are all words from this week: <span class="latin">student · classmate · college · friendly · polite · patient · shy · nickname · take care · see you soon</span>.</p>
   </div>
 
   <div class="card" id="ex4">
-    <h3>كمّلي المحادثة</h3>
+    <h3>Complete the conversation</h3>
     <ul class="ex">
-      <li><span class="n">١</span><span class="sen">Omar: Yes, I <input class="fill" data-a="am">. This is my first week.</span></li>
-      <li><span class="n">٢</span><span class="sen">Nour: <input class="fill" data-a="is"> the college big?</span></li>
-      <li><span class="n">٣</span><span class="sen">Omar: No, he <input class="fill" data-a="isn't|is not">. He is patient.</span></li>
+      <li><span class="n">1</span><span class="sen">Omar: Yes, I <input class="fill" data-a="am">. This is my first week.</span></li>
+      <li><span class="n">2</span><span class="sen">Nour: <input class="fill" data-a="is"> the college big?</span></li>
+      <li><span class="n">3</span><span class="sen">Omar: No, he <input class="fill" data-a="isn't|is not">. He is patient.</span></li>
     </ul>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">Check</button><span class="fb" id="ex4-fb"></span></div>
   </div>
 </section>'''
 
     skills = r'''
 <section class="screen skills" id="s-skills">
   <div class="card">
-    <h3><span class="badge">استماع</span> اسمعي درس الأسبوع</h3>
-    <p>درس ELLLO للأسبوع ده عن <span class="latin">the verb be</span>. اسمعيه مرتين: مرة من غير ما تبصي على الكلام، ومرة وانتي بتقراي.</p>
+    <h3><span class="badge">Listening</span> Listen to the lesson for this week</h3>
+    <p>The ELLLO lesson this week is about <span class="latin">the verb be</span>. Listen twice: once without looking at the words, once while you read.</p>
     <div class="btnrow">
-      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-ext="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-title="ELLLO · Lesson 1">افتحي الدرس</button>
+      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-ext="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-title="ELLLO · Lesson 1">Open the lesson</button>
     </div>
-    <p class="note">بعدها قولي بصوت عالي: <span class="latin">I am … · She is … · They are …</span> من اللي سمعتيه.</p>
+    <p class="note">Then say out loud, from what you heard: <span class="latin">I am … · She is … · They are …</span></p>
   </div>
 
   <div class="card">
-    <h3><span class="badge">كلام</span> دقيقة عن نفسك</h3>
-    <p>سجّلي على الموبايل دقيقة كاملة، وغطّي الست حاجات دول بالترتيب:</p>
+    <h3><span class="badge">Speaking</span> One minute about yourself</h3>
+    <p>Record one full minute on your phone and cover these six things in order:</p>
     <ul class="checklist">
-      <li>اسمك: <span class="latin">My name is …</span></li>
-      <li>سنّك: <span class="latin">I am … years old.</span></li>
-      <li>مكانك: <span class="latin">I am from … / My hometown is …</span></li>
-      <li>دراستك: <span class="latin">I am a student at …</span></li>
-      <li>طبعك: <span class="latin">I am friendly, but I am a little shy.</span></li>
-      <li>صاحب/ة ليك: <span class="latin">My friend is …</span></li>
+      <li>Your name: <span class="latin">My name is …</span></li>
+      <li>Your age: <span class="latin">I am … years old.</span></li>
+      <li>Where you are from: <span class="latin">I am from … / My hometown is …</span></li>
+      <li>Your study: <span class="latin">I am a student at …</span></li>
+      <li>Your character: <span class="latin">I am friendly, but I am a little shy.</span></li>
+      <li>A friend of yours: <span class="latin">My friend is …</span></li>
     </ul>
-    <p class="note">سجّلي تاني بعدها وسمعي نفسك: لو نسيتي <span class="latin">am / is / are</span> في جملة، أعيديها.</p>
+    <p class="note">Record again and listen to yourself: if you forgot <span class="latin">am / is / are</span> in a sentence, say it again.</p>
   </div>
 
   <div class="card">
-    <h3><span class="badge">قراية</span> النص بصوت عالي</h3>
-    <p>ارجعي لنص «أول أسبوع في الكلية» واقريه بصوت عالي مرتين. المرة التانية في دقيقة ونص.</p>
-    <p class="note">علّمي بالقلم أي كلمة وقفتي عندها، ودوّري عليها في YouGlish من تبويب «كلمات».</p>
-    <div class="btnrow"><button type="button" class="btn" data-go="lesson">افتحي النص</button></div>
+    <h3><span class="badge">Reading</span> The text out loud</h3>
+    <p>Go back to "My first week at college" and read it out loud twice. The second time in a minute and a half.</p>
+    <p class="note">Mark every word you stopped at, then look it up in YouGlish from the Words tab.</p>
+    <div class="btnrow"><button type="button" class="btn" data-go="lesson">Open the text</button></div>
   </div>
 
   <div class="card">
-    <h3><span class="badge">كتابة</span> خمس جمل عنك</h3>
-    <p>اكتبي في الكشكول خمس جمل، كل واحدة فيها <span class="latin">am / is / are</span>:</p>
+    <h3><span class="badge">Writing</span> Five sentences about you</h3>
+    <p>Write five sentences in your notebook, each one with <span class="latin">am / is / are</span>:</p>
     <ul class="checklist">
       <li><span class="latin">I am …</span></li>
       <li><span class="latin">My … is …</span></li>
       <li><span class="latin">I am not …</span></li>
       <li><span class="latin">My friend is …</span></li>
-      <li>سؤال: <span class="latin">Are you …?</span></li>
+      <li>Question: <span class="latin">Are you …?</span></li>
     </ul>
-    <p class="note">قبل ما تقفلي الكشكول: كل جملة بتبدأ بحرف كبير وتنتهي بنقطة.</p>
+    <p class="note">Before you close the notebook: every sentence starts with a capital letter and ends with a full stop.</p>
   </div>
 </section>'''
 
     phonics = r'''
 <section class="screen" id="s-phonics">
   <div class="card hero">
-    <h3>فونتكس الأسبوع · ٣ أصوات</h3>
-    <p>كل أسبوع ٣ أصوات من كلمات الوحدة. اسمعي الكلمة في YouGlish وكرّريها ٣ مرات بصوت عالي.</p>
+    <h3>Phonics this week · 3 sounds</h3>
+    <p>Every week: 3 sounds from the unit words. Listen to the word in YouGlish and repeat it 3 times out loud.</p>
   </div>
 
   <div class="card">
-    <h3>١ · الصوت <span class="latin">/eɪ/</span></h3>
-    <p>زي «إيه» ممدودة في آخرها. شفايفك بتتفتح لبرّه شوية.</p>
+    <h3>1 · the sound <span class="latin">/eɪ/</span></h3>
+    <p>Like "ay" said long. Your lips open a little.</p>
     <div class="snd"><span class="ip">/eɪ/</span><span class="ex">name · later · grey · birthday</span></div>
     <div class="btnrow">
       <button type="button" class="mini" data-src="https://youglish.com/pronounce/name/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/name/english/us?" data-title="name">name</button>
@@ -548,8 +552,8 @@ def build_week1():
   </div>
 
   <div class="card">
-    <h3>٢ · الصوت <span class="latin">/e/</span></h3>
-    <p>زي «إيه» قصيرة وسريعة، من غير ما تتشدي.</p>
+    <h3>2 · the sound <span class="latin">/e/</span></h3>
+    <p>Like a short, quick "e", without stretching it.</p>
     <div class="snd"><span class="ip">/e/</span><span class="ex">dress · friend · welcome · address</span></div>
     <div class="btnrow">
       <button type="button" class="mini" data-src="https://youglish.com/pronounce/dress/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/dress/english/us?" data-title="dress">dress</button>
@@ -557,13 +561,13 @@ def build_week1():
       <button type="button" class="mini" data-src="https://youglish.com/pronounce/welcome/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/welcome/english/us?" data-title="welcome">welcome</button>
       <button type="button" class="mini" data-src="https://youglish.com/pronounce/address/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/address/english/us?" data-title="address">address</button>
     </div>
-    <div class="rule"><b>الفرق:</b> <span class="latin">name /eɪ/</span> ممدودة، و <span class="latin">men /e/</span> قصيرة. دربي ودنك على الاتنين ورا بعض.</div>
+    <div class="rule"><b>The difference:</b> <span class="latin">name /eɪ/</span> is long, and <span class="latin">men /e/</span> is short. Train your ear on both, one after the other.</div>
     <div class="pair"><span>pen</span><span>pain</span><span>wet</span><span>wait</span><span>men</span><span>main</span></div>
   </div>
 
   <div class="card">
-    <h3>٣ · الصوت <span class="latin">/əʊ/</span></h3>
-    <p>زي «أو» بس من غير ما تقفلي شفايفك للآخر.</p>
+    <h3>3 · the sound <span class="latin">/əʊ/</span></h3>
+    <p>Like "oh", but do not close your lips at the end.</p>
     <div class="snd"><span class="ip">/əʊ/</span><span class="ex">photo · old · hometown</span></div>
     <div class="btnrow">
       <button type="button" class="mini" data-src="https://youglish.com/pronounce/photo/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/photo/english/us?" data-title="photo">photo</button>
@@ -573,31 +577,31 @@ def build_week1():
   </div>
 
   <div class="card" id="ex5">
-    <h3>دربي ودنك</h3>
-    <p><b>١ · أنهي كلمة فيها <span class="latin">/eɪ/</span>؟</b></p>
+    <h3>Train your ear</h3>
+    <p><b>1 · Which word has <span class="latin">/eɪ/</span>?</b></p>
     <div class="mcq" data-a="b">
       <label data-v="a"><input type="radio" name="p1" value="a">dress</label>
       <label data-v="b"><input type="radio" name="p1" value="b">name</label>
       <label data-v="c"><input type="radio" name="p1" value="c">photo</label>
     </div>
-    <p style="margin-top:14px"><b>٢ · أنهي كلمة فيها <span class="latin">/əʊ/</span>؟</b></p>
+    <p style="margin-top:14px"><b>2 · Which word has <span class="latin">/əʊ/</span>?</b></p>
     <div class="mcq" data-a="c">
       <label data-v="a"><input type="radio" name="p2" value="a">friend</label>
       <label data-v="b"><input type="radio" name="p2" value="b">grey</label>
       <label data-v="c"><input type="radio" name="p2" value="c">old</label>
     </div>
-    <p style="margin-top:14px"><b>٣ · أنهي كلمة فيها <span class="latin">/e/</span>؟</b></p>
+    <p style="margin-top:14px"><b>3 · Which word has <span class="latin">/e/</span>?</b></p>
     <div class="mcq" data-a="a">
       <label data-v="a"><input type="radio" name="p3" value="a">welcome</label>
       <label data-v="b"><input type="radio" name="p3" value="b">later</label>
       <label data-v="c"><input type="radio" name="p3" value="c">hometown</label>
     </div>
-    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">Check</button><span class="fb" id="ex5-fb"></span></div>
   </div>
 </section>'''
 
     g = [x for x in VPLAN['grammar'] if x['w'] == 1][0]
-    grammar = (grammar.replace('__GLEVEL__', 'المستوى: ' + g['level'] + ' · ' + g['why'])
+    grammar = (grammar.replace('__GLEVEL__', 'Level: ' + g['level'] + ' · ' + g['why'])
                       .replace('__GID__', g['id']).replace('__GTITLE__', g['title'].replace('"', '&quot;')))
     page = '''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -605,7 +609,7 @@ def build_week1():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF4E4">
-<title>الوحدة ١ · إنجليزي</title>
+<title>Unit 1 · English</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -615,29 +619,29 @@ def build_week1():
 <body>
 <div id="view" aria-hidden="true">
   <div class="v-bar">
-    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <button type="button" class="v-close" id="vclose" aria-label="Close">✕</button>
     <div class="v-title"></div>
-    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">Open in tab</a>
   </div>
   <div class="v-body">
-    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
-    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+    <iframe title="Content" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">This site does not open inside another page. Tap below to open it in its own tab.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">Open in a tab</a></div>
   </div>
 </div>
 
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="/english/">‹ الموقع</a>
-      <h1 class="brand">الوحدة ١<small class="latin">The verb be</small></h1>
+      <a class="back" href="/english/">‹ Home</a>
+      <h1 class="brand">Unit 1<small class="latin">The verb be</small></h1>
     </div>
     <nav>
-      <button type="button" data-s="grammar" class="on">القواعد</button>
-      <button type="button" data-s="words">كلمات</button>
-      <button type="button" data-s="lesson">درس ومحادثة</button>
-      <button type="button" data-s="skills">مهارات</button>
-      <button type="button" data-s="phonics">فونتكس</button>
-      <button type="button" data-s="exam">امتحان الوحدة</button>
+      <button type="button" data-s="grammar" class="on">Grammar</button>
+      <button type="button" data-s="words">Words</button>
+      <button type="button" data-s="lesson">Lesson</button>
+      <button type="button" data-s="skills">Skills</button>
+      <button type="button" data-s="phonics">Phonics</button>
+      <button type="button" data-s="exam">Unit test</button>
     </nav>
   </div>
 </header>
@@ -646,8 +650,8 @@ def build_week1():
 {{GRAMMAR}}
 <section class="screen" id="s-words">
   <div class="card hero">
-    <h3>كلمات الأسبوع · ١٠٠ كلمة</h3>
-    <p>٢٠ كلمة في اليوم، خمس أيام. كل كلمة معاها جملة جاهزة، ودوسي «نطق» تسمعيها في فيديوهات حقيقية.</p>
+    <h3>Words this week · 100 words</h3>
+    <p>20 words a day for five days. Every word has a ready sentence; press Say it to hear the word in real videos.</p>
   </div>
   {{WORDS}}
 </section>
@@ -657,13 +661,13 @@ def build_week1():
 
 <section class="screen" id="s-exam">
   <div class="card hero">
-    <h3>امتحان الوحدة ١</h3>
-    <p>١٢ سؤال على القواعد والكلمات والنص والفونتكس. جاوبي وبعدين دوسي «صحّحي» عشان تشوفي نتيجتك.</p>
+    <h3>Unit test 1</h3>
+    <p>12 questions on grammar, words, the text and phonics. Answer, then press Check to see your score.</p>
     <p class="note" id="exam-best"></p>
   </div>
   <div id="exam-box"></div>
   <div class="card">
-    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">صحّحي الامتحان</button><span class="fb" id="exam-fb"></span></div>
+    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">Check the test</button><span class="fb" id="exam-fb"></span></div>
     <div id="exam-review"></div>
   </div>
 </section>

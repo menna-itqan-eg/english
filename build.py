@@ -47,8 +47,8 @@ for _i in range(52):
         _phase = 2
         _j = _i - 16
         _g = _j // 9
-        _group = ['Group 1 · up to B1+', 'Group 2 · up to B2',
-                  'Group 3 · up to B2+', 'Group 4 · up to C1'][_g]
+        _group = ['Group 1', 'Group 2',
+                  'Group 3', 'Group 4'][_g]
     _weeks.append({'n': _i + 1, 'start': _iso(_s), 'end': _iso(_s + _td(days=6)),
                    'days': _days, 'unit': _unit, 'phase': _phase, 'group': _group})
 YEARWEEKS = json.dumps(_weeks, ensure_ascii=False, separators=(',', ':'))

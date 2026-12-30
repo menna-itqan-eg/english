@@ -75,7 +75,8 @@ def words_section():
                ar(len(day['words'])), ''.join(rows)))
     return ''.join(out)
 
-CSS = r'''
+CSS = open(os.path.join(ROOT, 'unit_css.txt'), encoding='utf-8').read()
+_OLD_CSS = r'''
 :root{
   --cream:#FBF4E4; --paper:#FFFDF8; --line:#EBDFC2; --line-soft:#F2E9D4;
   --gold:#B58B34; --gold-deep:#8C6820; --gold-wash:#F5E9CC;
@@ -668,7 +669,7 @@ def build_week1():
 </section>
 </main>
 <script>{{JS}}</script>
-</body>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(function(){});</script></body>
 </html>'''
     for k, v in (('{{CSS}}', CSS), ('{{GRAMMAR}}', grammar), ('{{WORDS}}', words_section()),
                  ('{{LESSON}}', lesson), ('{{SKILLS}}', skills), ('{{PHONICS}}', phonics), ('{{JS}}', JS)):

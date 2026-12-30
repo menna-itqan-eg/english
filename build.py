@@ -47,7 +47,7 @@ HTML = r'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF4E4">
-<title>إنجليزي · خطة ١٦ أسبوع</title>
+<title>إنجليزي · خطة السنة</title>
 <meta name="description" content="خطة إنجليزي ١٦ أسبوع: مطلوب منك كل يوم، كلمات النهاردة، الفيديوهات والمواقع.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -289,6 +289,65 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .h2bars i{width:4px;height:14px;background:#F0EDE7;border-radius:1px;display:block}
 .h2bars i.on{background:#141310}
 @media (max-width:520px){.h2{padding:20px 16px 34px}.h2hero b{font-size:68px}.h2wgrid{grid-template-columns:1fr 1fr;gap:0 12px}}
+/* ── direction ١ «اللي بيفضى» ── */
+:root{--line:#EDE3CC;--line-soft:#F1E9D7;--shadow:none;--r:14px}
+.card{background:#FFFDF7;border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:16px 16px 14px;margin-bottom:10px}
+.card.hero{border-color:var(--line);box-shadow:none}
+h2{font-size:17.5px;font-weight:600;line-height:1.4}
+h3{font-size:15px;font-weight:600}
+.pill{background:transparent;border:0;border-radius:0;padding:0;font-size:11.5px;color:var(--gold-deep);letter-spacing:.03em}
+.num{background:transparent;border-radius:0;width:22px;flex-basis:22px;color:var(--gold);font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600}
+.rows .num{flex-basis:22px}
+.btn{border-radius:9px;background:#fff;border-color:var(--line);font-size:12.5px;padding:6px 11px;color:var(--gold-deep)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+h4.group{font-size:11.5px;letter-spacing:.07em;color:var(--gold-deep);border-top:1px solid var(--line);padding-top:14px;margin:24px 0 0}
+h4.group:first-child{border-top:0;padding-top:0;margin-top:0}
+.yearline,.yr-row,.wk{box-shadow:none;background:#FFFDF7;border-color:var(--line);border-radius:12px}
+.wn{background:transparent;color:var(--gold);font-family:"Inter",system-ui,sans-serif;border-radius:0;width:22px;font-size:12px}
+.wbadge.p1{background:var(--ink);color:#fff}
+.wbadge.p2{background:transparent;color:var(--gold-deep);border:1px solid var(--line)}
+.chip{background:transparent;border-color:var(--line-soft);color:var(--muted)}
+.words a{padding:10px 0}
+.search input{background:#fff;border-color:var(--line);border-radius:9px}
+.prog{height:5px}
+.screen{padding-top:14px}
+footer{padding:20px 0 4px}
+/* quiet link rows */
+.rows li{padding:15px 0}
+.rows .links{gap:14px;margin-top:7px}
+.rows .links .btn{border:0;background:transparent;padding:0;font-size:12px;font-weight:500;color:var(--muted);
+  border-radius:0;text-decoration:underline;text-decoration-color:#E3D4AF;text-underline-offset:3px;text-decoration-thickness:1px}
+.rows .links .btn:hover{color:var(--gold-deep)}
+.rows .num{color:#BCA97B;font-size:12px}
+.rows .body b{font-size:14px}
+
+
+/* year rows */
+.wk{background:#FFFDF7;border-color:var(--line)}
+.wk>summary{padding:13px 14px;gap:11px}
+.wn{width:20px;font-size:12.5px;color:#BCA97B}
+.wmain b{font-size:13.5px;font-weight:600}
+.wsub{font-size:11px;color:var(--muted);margin-top:1px}
+.wbadge{font-size:10px;font-weight:500;color:var(--muted);background:transparent;border:0;padding:0}
+.wbadge.p1{background:transparent;color:var(--gold-deep)}
+.yr-row{border-color:var(--line)}
+
+/* linkrow (sites, books) */
+.linkrow{padding:13px 0;align-items:baseline}
+.linkrow .body b{display:block;font-size:14px;font-weight:600;line-height:1.45}
+.linkrow .body .note{display:block;margin-top:1px;font-size:12px}
+.linkrow .chev{font-size:15px;color:#CFC0A0}
+
+.h2reset{text-align:center;margin-top:12px}
+.h2reset button{font:inherit;font-size:10.5px;color:#C6C1B8;background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.h2reset button:hover{color:#8C6820}
+
+.pline{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);
+  font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:var(--muted)}
+.pl-l{flex:0 0 auto}
+.pl-bar{flex:1;height:3px;background:#F0EDE7;border-radius:2px;overflow:hidden}
+.pl-bar i{display:block;height:100%;background:#141310;border-radius:2px}
+.pl-n{flex:0 0 auto;color:#141310}
 </style>
 </head>
 <body>
@@ -306,7 +365,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 </div>
 <div class="wrap">
     <div class="brandrow">
-      <h1 class="brand">إنجليزي<small>خطة ١٦ أسبوع · من A1 لـ B1</small></h1>
+      <h1 class="brand">إنجليزي<small>خطة السنة · من A1 لـ C1</small></h1>
       <div class="today-date" id="dateline"></div>
     </div>
     <nav id="tabs" aria-label="أقسام الموقع"></nav>
@@ -428,6 +487,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-src]');
   if (!b) return;
   e.preventDefault();
+  try { if (b.dataset && b.dataset.src && b.dataset.src.indexOf('youtube') >= 0) localStorage.setItem('seen:yt:' + (b.dataset.title || b.dataset.src), '1'); } catch (err) {}
   openView(b.dataset);
 });
 document.getElementById('vclose').addEventListener('click', closeView);
@@ -444,9 +504,40 @@ document.addEventListener('click', function (e) {
   try { localStorage.setItem('done:' + day, JSON.stringify(arr)); } catch (err) {}
   document.getElementById('s-today').innerHTML = todayHTML();
 });
+document.addEventListener('click', function (e) {
+  const r = e.target.closest ? e.target.closest('#h2reset') : null;
+  if (!r) return;
+  if (!confirm('هيتشال كل التقدم المحفوظ على الجهاز. متأكدة؟')) return;
+  try { Object.keys(localStorage).filter(k => k.indexOf('done:') === 0).forEach(k => localStorage.removeItem(k)); } catch (err) {}
+  const host = document.getElementById('s-today');
+  if (host) host.innerHTML = todayHTML();
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---------- today ---------- */
+const TOTAL_TASKS = STUDY.length * 5;
+function doneTotal(){
+  let n = 0;
+  try {
+    for (const k in localStorage) {
+      if (k.indexOf('done:') !== 0) continue;
+      try { const a = JSON.parse(localStorage.getItem(k) || '[]'); if (Array.isArray(a)) n += a.length; } catch (e) {}
+    }
+  } catch (e) {}
+  return Math.min(n, TOTAL_TASKS);
+}
+function yearPct(){ return TOTAL_TASKS ? Math.round(doneTotal() / TOTAL_TASKS * 100) : 0; }
+function seenCount(prefix){
+  let n = 0;
+  try { for (const k in localStorage) if (k.indexOf(prefix) === 0) n++; } catch (e) {}
+  return n;
+}
+function pLine(label, pct, note){
+  return '<div class="pline"><span class="pl-l">' + label + '</span>' +
+    '<span class="pl-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>' +
+    '<span class="pl-n">' + (note || (ar(pct) + '٪')) + '</span></div>';
+}
 function todayHTML() {
   const q = new URLSearchParams(location.search).get('d');
   let midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -457,9 +548,13 @@ function todayHTML() {
   const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
   const linksHTML = ls => ls.map(l => '<a class="h2l" href="' + l.href + '" data-src="' + (l.src || l.href) + '" data-ext="' + (l.ext || l.href) + '" data-title="' + (l.title || l.label) + '">' + l.label + '</a>').join('');
   const more = '<nav class="h2more" aria-label="أقسام الموقع"><a href="?s=plan">الخطة</a><a href="?s=year">السنة</a><a href="?s=video">فيديو</a><a href="?s=pod">بودكاست</a><a href="?s=site">مواقع</a><a href="?s=book">كتب</a><a href="?s=exam">امتحانات</a></nav>';
-  const foot = (dayN, total, words) => '<div class="h2foot"><span>' + ar(dayN) + ' من ' + ar(total) + ' يوم</span>' +
-    '<span class="h2bars">' + Array.from({length: 20}, (_, i) => '<i class="' + (i < Math.round(dayN / total * 20) ? 'on' : '') + '"></i>').join('') + '</span>' +
-    '<span>' + ar(words) + ' كلمة</span></div>';
+  const foot = (dayN, total, words) => {
+    const pct = TOTAL_TASKS ? Math.round(doneTotal() / TOTAL_TASKS * 100) : 0;
+    return '<div class="h2foot"><span>' + ar(pct) + '٪ من السنة</span>' +
+      '<span class="h2bars">' + Array.from({length: 20}, (_, i) => '<i class="' + (i < Math.round(pct / 5) ? 'on' : '') + '"></i>').join('') + '</span>' +
+      '<span>' + ar(dayN) + ' من ' + ar(total) + ' يوم</span></div>' +
+      '<div class="h2reset"><button type="button" id="h2reset">امسحي التقدم</button></div>';
+  };
 
   if (!info && midnight < START) {
     const left = Math.ceil((START - midnight) / 86400000);
@@ -522,11 +617,13 @@ function todayHTML() {
 }
 
 function planHTML() {
+  const wkDone = Math.max(0, Math.min(16, Math.floor((now - START) / (7 * 86400000)) + 1));
   return '<section class="card"><h4 class="group">الخطة · ١٦ أسبوع</h4><ul class="rows">' + WEEKS.map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
     '<span class="note">' + w.unit.ar + '</span>' +
     '<span class="links">' + unit(w.w, 'الوحدة') + vid('دليلك', w.dalilk, 'دليلك · أسبوع ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · أسبوع ' + ar(w.w)) +
-    site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul></section>';
+    site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul>' +
+    pLine('الوحدات · ' + ar(wkDone) + ' من ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>';
 }
 
 const GV = __GV__;
@@ -628,7 +725,7 @@ function examHTML() {
 
 document.getElementById('s-today').innerHTML = todayHTML();
 document.getElementById('s-plan').innerHTML = planHTML();
-document.getElementById('s-video').innerHTML = videoHTML();
+document.getElementById('s-video').innerHTML = videoHTML() + '<section class="card">' + pLine('الفيديوهات · ' + ar(Math.min(16, seenCount('seen:yt:'))) + ' من ' + ar(16), Math.round(Math.min(16, seenCount('seen:yt:')) / 16 * 100)) + '</section>';
 
 const YW = __YW__;
 const DN = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','السبت'];
@@ -651,7 +748,7 @@ function yearHTML(){
       return '<li class="day"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'مراجعة الأسبوع' : 'مهام اليوم') + '</span></div><div class="dtasks">' + chips + '</div></li>';
     }).join('');
     return '<details class="wk"><summary><span class="wn">' + ar(w.n) + '</span>' +
-      '<span class="wmain"><b>أسبوع ' + ar(w.n) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + sub + '</span></span>' +
+      '<span class="wmain"><b class="latin">' + (w.phase === 1 ? (w.unit || 'Review') : (w.group || 'Review')) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + (w.phase === 1 ? 'مرحلة ١' : 'مرحلة ٢') + '</span></span>' +
       '<span class="wbadge p' + w.phase + '">' + badge + '</span></summary>' +
       '<ul class="days">' + days + '<li class="day exam"><span class="dn">امتحان</span><span class="dd">آخر الأسبوع</span><span class="dt">امتحان قصير على الأسبوع</span></li></ul></details>';
   }).join('');
@@ -668,13 +765,13 @@ function yearHTML(){
     '<p class="note">في آخر مجموعة، ومعاكم كلام كفاية، أحسن خطوة تبقى محادثة أسبوعية مع مدرّس أونلاين أو شريك كلام من برّه — دي أسرع طريقة توصلي C1 بجد.</p></section>' +
     '<section class="card"><h4 class="group">الأسابيع</h4>' + rows + '</section>';
 }
-document.getElementById('s-year').innerHTML = yearHTML();
+document.getElementById('s-year').innerHTML = yearHTML() + '<section class="card">' + pLine('الأسابيع · ' + ar(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1))) + ' من ' + ar(52), Math.round(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1)) / 52 * 100)) + '</section>';
 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-document.getElementById('s-site').innerHTML = siteHTML();
-document.getElementById('s-pod').innerHTML = podcastHTML();
-document.getElementById('s-book').innerHTML = bookHTML();
-document.getElementById('s-exam').innerHTML = examHTML();
+document.getElementById('s-site').innerHTML = siteHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
+document.getElementById('s-pod').innerHTML = podcastHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
+document.getElementById('s-book').innerHTML = bookHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
+document.getElementById('s-exam').innerHTML = examHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
 show(new URLSearchParams(location.search).get('s') || 'today');
 
 const q = document.getElementById('ygq'), go = document.getElementById('yggo');

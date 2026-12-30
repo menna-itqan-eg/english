@@ -1,0 +1,31 @@
+/* ── direction ١ «اللي بيفضى» ── */
+:root{--line:#EDE3CC;--line-soft:#F1E9D7;--shadow:none;--r:14px}
+.card{background:#FFFDF7;border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:16px 16px 14px;margin-bottom:10px}
+.card.hero{border-color:var(--line);box-shadow:none}
+h2{font-size:17.5px;font-weight:600;line-height:1.4}
+h3{font-size:15px;font-weight:600}
+.pill{background:transparent;border:0;border-radius:0;padding:0;font-size:11.5px;color:var(--gold-deep);letter-spacing:.03em}
+.num{background:transparent;border-radius:0;width:22px;flex-basis:22px;color:var(--gold);font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600}
+.rows .num{flex-basis:22px}
+.btn{border-radius:9px;background:#fff;border-color:var(--line);font-size:12.5px;padding:6px 11px;color:var(--gold-deep)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+h4.group{font-size:11.5px;letter-spacing:.07em;color:var(--gold-deep);border-top:1px solid var(--line);padding-top:14px;margin:24px 0 0}
+h4.group:first-child{border-top:0;padding-top:0;margin-top:0}
+.yearline,.yr-row,.wk{box-shadow:none;background:#FFFDF7;border-color:var(--line);border-radius:12px}
+.wn{background:transparent;color:var(--gold);font-family:"Inter",system-ui,sans-serif;border-radius:0;width:22px;font-size:12px}
+.wbadge.p1{background:var(--ink);color:#fff}
+.wbadge.p2{background:transparent;color:var(--gold-deep);border:1px solid var(--line)}
+.chip{background:transparent;border-color:var(--line-soft);color:var(--muted)}
+.words a{padding:10px 0}
+.search input{background:#fff;border-color:var(--line);border-radius:9px}
+.prog{height:5px}
+.screen{padding-top:14px}
+footer{padding:20px 0 4px}
+/* quiet link rows */
+.rows li{padding:15px 0}
+.rows .links{gap:14px;margin-top:7px}
+.rows .links .btn{border:0;background:transparent;padding:0;font-size:12px;font-weight:500;color:var(--muted);
+  border-radius:0;text-decoration:underline;text-decoration-color:#E3D4AF;text-underline-offset:3px;text-decoration-thickness:1px}
+.rows .links .btn:hover{color:var(--gold-deep)}
+.rows .num{color:#BCA97B;font-size:12px}
+.rows .body b{font-size:14px}

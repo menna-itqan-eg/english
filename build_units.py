@@ -143,7 +143,7 @@ __PHONICS__
 __EXAM__
 </main>
 <script>__JS__</script>
-</body>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(function(){});</script></body>
 </html>'''
 
 

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E4">
+<title>الوحدة ١ · إنجليزي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4E4; --paper:#FFFDF8; --line:#EBDFC2; --line-soft:#F2E9D4;
+  --gold:#B58B34; --gold-deep:#8C6820; --gold-wash:#F5E9CC;
+  --ink:#2E2618; --ink-2:#5C5140; --muted:#867654;
+  --ok:#3E7A4E; --ok-wash:#E8F1E6; --no:#9C3A2E; --no-wash:#F8E7E3;
+  --r:16px; --shadow:0 1px 2px rgba(70,52,12,.05), 0 6px 20px -14px rgba(70,52,12,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.latin{font-family:"Inter","El Messiri",system-ui,sans-serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,228,.95);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:12px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{font-size:12.5px;color:var(--muted)}
+.brand{font-size:19px;font-weight:700;margin:0}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+nav{display:flex;gap:5px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 11px;
+  border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.screen{display:none;padding-top:16px}
+.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16.5px;font-weight:700}
+.card h4{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--gold-deep)}
+.card p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.hero{background:linear-gradient(180deg,#FFFDF8,#FCF6E8)}
+.unit-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold-deep);
+  background:var(--gold-wash);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+h2.big{margin:0 0 4px;font-size:21px;font-weight:700;line-height:1.4}
+h2.big .latin{display:block;font-size:16px;font-weight:600;color:var(--gold-deep);margin-top:2px}
+ul{margin:0;padding:0;list-style:none}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.latin,th.latin{text-align:left;direction:ltr}
+.rule{background:var(--gold-wash);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.rule b{color:var(--gold-deep)}
+.note{font-size:13px;color:var(--muted)}
+.ex li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.ex li:last-child{border-bottom:0}
+.ex .n{color:var(--muted);font-size:12px;min-width:16px}
+input.fill{font:inherit;font-family:"Inter",system-ui,sans-serif;font-size:14px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px;min-width:74px;
+  text-align:center;color:var(--ink)}
+input.fill:focus{outline:2px solid var(--gold-wash);border-color:var(--gold)}
+input.fill.ok{border-color:var(--ok);background:var(--ok-wash)}
+input.fill.no{border-color:var(--no);background:var(--no-wash)}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:10px;padding:8px 16px;cursor:pointer;
+  border:1px solid var(--gold);background:#fff;color:var(--gold-deep)}
+.btn.solid{background:var(--gold);color:#fff}
+.btnrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fb{font-size:13px;color:var(--muted)}
+.fb.good{color:var(--ok);font-weight:600}
+.fb.bad{color:var(--no);font-weight:600}
+details.daybox{padding:0;overflow:hidden}
+details.daybox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px}
+details.daybox>summary::-webkit-details-marker{display:none}
+.dnum{width:26px;height:26px;border-radius:8px;background:var(--gold-wash);color:var(--gold-deep);
+  font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.dname{flex:1;font-weight:600;font-size:14.5px}
+.dname small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.dcount{font-size:11.5px;color:var(--muted)}
+.wlist{padding:0 16px 12px}
+.wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0}
+.wmain{flex:1;min-width:0}
+.wmain b{display:block;font-size:14.5px;font-weight:600}
+.wsent{display:block;font-size:13px;color:var(--ink-2);direction:ltr;text-align:left}
+.wgloss{display:block;font-size:12.5px;color:var(--muted)}
+.mini{font:inherit;font-size:11.5px;font-weight:600;color:var(--gold-deep);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.mini.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.text-en{direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14.5px;
+  line-height:1.85;color:var(--ink);background:#fff;border:1px solid var(--line-soft);
+  border-radius:12px;padding:14px;margin:8px 0}
+.text-en p{margin:0 0 10px;color:var(--ink);font-size:14.5px}
+.text-en p:last-child{margin:0}
+.dlg{display:grid;gap:6px;margin:8px 0}
+.dlg .line{display:flex;gap:8px;direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14px}
+.dlg .who{flex:0 0 auto;font-weight:600;color:var(--gold-deep);min-width:22px}
+.mcq{display:grid;gap:7px;margin:6px 0 0}
+.mcq label{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.mcq label.ok{border-color:var(--ok);background:var(--ok-wash)}
+.mcq label.no{border-color:var(--no);background:var(--no-wash)}
+.skills .card h3{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px}
+.checklist li{font-size:14px;color:var(--ink-2);padding:5px 0 5px 0;border-bottom:1px solid var(--line-soft)}
+.checklist li:last-child{border-bottom:0}
+.snd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.snd:last-child{border-bottom:0}
+.snd .ip{font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--gold-deep);min-width:44px}
+.snd .ex{flex:1;font-size:13.5px;color:var(--ink-2);direction:ltr;text-align:left}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pair span{font-family:"Inter",system-ui,sans-serif;font-size:13px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px}
+/* viewer */
+#view{position:fixed;inset:0;z-index:60;background:var(--cream);display:none}
+#view.on{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.v-close{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:34px;height:34px;cursor:pointer;color:var(--ink-2)}
+.v-title{flex:1;font-size:13.5px;font-weight:600;text-align:center;direction:ltr}
+.v-ext{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.v-body{flex:1;position:relative;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-fallback{display:none;padding:40px 24px;text-align:center}
+.v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
+.v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+</style>
+</head>
+<body>
+<div id="view" aria-hidden="true">
+  <div class="v-bar">
+    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <div class="v-title"></div>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+  </div>
+  <div class="v-body">
+    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/english/">‹ الموقع</a>
+      <h1 class="brand">الوحدة ١<small class="latin">The verb be</small></h1>
+    </div>
+    <nav>
+      <button type="button" data-s="grammar" class="on">القواعد</button>
+      <button type="button" data-s="words">كلمات</button>
+      <button type="button" data-s="lesson">درس ومحادثة</button>
+      <button type="button" data-s="skills">مهارات</button>
+      <button type="button" data-s="phonics">فونتكس</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="screen on" id="s-grammar">
+  <div class="card hero">
+    <span class="unit-tag">الوحدة ١ · أسبوع ١</span>
+    <h2 class="big">فعل الكينونة<span class="latin">The verb be: am / is / are</span></h2>
+    <p>كل جملة إنجليزي بتبدأ بإنك تقول <b class="latin">am / is / are</b>. معناها في العربي: (أنا، هو، هي…) + وصف. مفيش فعل تاني في الجملة.</p>
+  </div>
+
+  <div class="card">
+    <h3>التصريف</h3>
+    <table>
+      <tr><th>الضمير</th><th class="latin">be</th><th>مثال</th></tr>
+      <tr><td class="latin">I</td><td class="latin">am</td><td class="latin">I am a student.</td></tr>
+      <tr><td class="latin">you / we / they</td><td class="latin">are</td><td class="latin">They are here.</td></tr>
+      <tr><td class="latin">he / she / it</td><td class="latin">is</td><td class="latin">She is kind.</td></tr>
+    </table>
+    <div class="rule"><b>الاختصار:</b> <span class="latin">I'm · you're · he's · she's · it's · we're · they're</span><br>
+    <b>النفي:</b> <span class="latin">I'm not · he isn't · they aren't</span><br>
+    <b>السؤال:</b> <span class="latin">Are you a student? · Is she Egyptian?</span></div>
+    <p class="note">في العربي مبنقولش «أنا طالب» بفعل، في الإنجليزي لازم <b class="latin">am</b>: <span class="latin">I am a student.</span> ومتقوليش <span class="latin">I student.</span></p>
+  </div>
+
+  <div class="card" id="ex1">
+    <h3>تمرين ١ · اكتبي الفعل الصح</h3>
+    <ul class="ex">
+      <li><span class="n">١</span><span>I <input class="fill" data-a="am"> from Cairo.</span></li>
+      <li><span class="n">٢</span><span>She <input class="fill" data-a="is"> my classmate.</span></li>
+      <li><span class="n">٣</span><span>They <input class="fill" data-a="are"> at college now.</span></li>
+      <li><span class="n">٤</span><span>My name <input class="fill" data-a="is"> Menna.</span></li>
+      <li><span class="n">٥</span><span>We <input class="fill" data-a="are"> in the same class.</span></li>
+      <li><span class="n">٦</span><span>You <input class="fill" data-a="are"> very kind.</span></li>
+      <li><span class="n">٧</span><span>It <input class="fill" data-a="is"> a big college.</span></li>
+      <li><span class="n">٨</span><span>My parents <input class="fill" data-a="are"> from Giza.</span></li>
+    </ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
+  </div>
+
+  <div class="card" id="ex2">
+    <h3>تمرين ٢ · نفي وسؤال</h3>
+    <ul class="ex">
+      <li><span class="n">١</span><span>I <input class="fill" data-a="am not|i'm not"> shy. (نفي)</span></li>
+      <li><span class="n">٢</span><span>He <input class="fill" data-a="is not|isn't"> a teacher. (نفي)</span></li>
+      <li><span class="n">٣</span><span>They <input class="fill" data-a="are not|aren't"> at home. (نفي)</span></li>
+      <li><span class="n">٤</span><span><input class="fill" data-a="are"> you a student? (سؤال)</span></li>
+      <li><span class="n">٥</span><span><input class="fill" data-a="is"> she from Cairo? (سؤال)</span></li>
+    </ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
+    <p class="note">اكتبي <span class="latin">am not</span> أو <span class="latin">I'm not</span>، والاتنين بيتقبلوا.</p>
+  </div>
+</section>
+<section class="screen" id="s-words">
+  <div class="card hero">
+    <h3>كلمات الأسبوع · ١٠٠ كلمة</h3>
+    <p>٢٠ كلمة في اليوم، خمس أيام. كل كلمة معاها جملة جاهزة، ودوسي «نطق» تسمعيها في فيديوهات حقيقية.</p>
+  </div>
+  <details class="card daybox" open><summary><span class="dnum">١</span><span class="dname">الاسم والبيانات<small class="latin">Who you are</small></span><span class="dcount">١٩ كلمة</span></summary><ul class="wlist"><li class="wrow"><span class="wmain"><b class="latin">name</b><span class="wsent latin">My name is Menna.</span><span class="wgloss">الاسم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/name/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/name/english/us?" data-title="name">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">first name</b><span class="wsent latin">Her first name is Salma.</span><span class="wgloss">الاسم الأول</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/first%20name/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/first%20name/english/us?" data-title="first name">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">surname</b><span class="wsent latin">My surname is Hassan.</span><span class="wgloss">اسم العيلة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/surname/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/surname/english/us?" data-title="surname">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">nickname</b><span class="wsent latin">Everyone calls me Sal; it is my nickname.</span><span class="wgloss">اسم الدلع</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/nickname/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/nickname/english/us?" data-title="nickname">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">old</b><span class="wsent latin">How old are you?</span><span class="wgloss">كبير في السن / عمره كام</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/old/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/old/english/us?" data-title="old">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">birthday</b><span class="wsent latin">My birthday is in January.</span><span class="wgloss">عيد الميلاد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/birthday/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/birthday/english/us?" data-title="birthday">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">address</b><span class="wsent latin">This is my address.</span><span class="wgloss">العنوان</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/address/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/address/english/us?" data-title="address">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">nationality</b><span class="wsent latin">My nationality is Egyptian.</span><span class="wgloss">الجنسية</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/nationality/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/nationality/english/us?" data-title="nationality">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">born</b><span class="wsent latin">I was born in Kuwait.</span><span class="wgloss">اتولد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/born/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/born/english/us?" data-title="born">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">hometown</b><span class="wsent latin">My hometown is Giza.</span><span class="wgloss">المدينة اللي اتولدت فيها</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/hometown/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/hometown/english/us?" data-title="hometown">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">college</b><span class="wsent latin">I go to college by bus.</span><span class="wgloss">الكلية</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/college/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/college/english/us?" data-title="college">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">course</b><span class="wsent latin">I am doing an English course.</span><span class="wgloss">كورس</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/course/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/course/english/us?" data-title="course">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">student</b><span class="wsent latin">I am a student.</span><span class="wgloss">طالب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/student/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/student/english/us?" data-title="student">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">classmate</b><span class="wsent latin">My classmate sits next to me.</span><span class="wgloss">زميل في الكلاس</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/classmate/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/classmate/english/us?" data-title="classmate">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">neighbour</b><span class="wsent latin">Our neighbour is friendly.</span><span class="wgloss">جار</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/neighbour/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/neighbour/english/us?" data-title="neighbour">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">form</b><span class="wsent latin">Please fill in this form.</span><span class="wgloss">استمارة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/form/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/form/english/us?" data-title="form">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">single</b><span class="wsent latin">My brother is still single.</span><span class="wgloss">أعزب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/single/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/single/english/us?" data-title="single">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">married</b><span class="wsent latin">My sister is married.</span><span class="wgloss">متجوز</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/married/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/married/english/us?" data-title="married">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">introduce</b><span class="wsent latin">Let me introduce my friend.</span><span class="wgloss">يعرّف حد بحد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/introduce/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/introduce/english/us?" data-title="introduce">نطق</button></li></ul></details><details class="card daybox"><summary><span class="dnum">٢</span><span class="dname">الشكل<small class="latin">How you look</small></span><span class="dcount">٢٠ كلمة</span></summary><ul class="wlist"><li class="wrow"><span class="wmain"><b class="latin">photo</b><span class="wsent latin">This is a photo of my family.</span><span class="wgloss">صورة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/photo/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/photo/english/us?" data-title="photo">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">dress</b><span class="wsent latin">She wears a long dress.</span><span class="wgloss">فستان</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/dress/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/dress/english/us?" data-title="dress">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">hair</b><span class="wsent latin">Her hair is long.</span><span class="wgloss">شعر</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/hair/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/hair/english/us?" data-title="hair">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">curly</b><span class="wsent latin">He has curly hair.</span><span class="wgloss">كيرلي / مموج</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/curly/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/curly/english/us?" data-title="curly">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">straight</b><span class="wsent latin">My sister has straight hair.</span><span class="wgloss">مفرود</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/straight/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/straight/english/us?" data-title="straight">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">grey</b><span class="wsent latin">My father&#x27;s hair is grey now.</span><span class="wgloss">رمادي</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/grey/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/grey/english/us?" data-title="grey">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">eyes</b><span class="wsent latin">My eyes are brown.</span><span class="wgloss">عيون</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/eyes/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/eyes/english/us?" data-title="eyes">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">smile</b><span class="wsent latin">She has a lovely smile.</span><span class="wgloss">ابتسامة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/smile/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/smile/english/us?" data-title="smile">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">face</b><span class="wsent latin">He has a kind face.</span><span class="wgloss">وش</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/face/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/face/english/us?" data-title="face">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">beautiful</b><span class="wsent latin">She has beautiful eyes.</span><span class="wgloss">جميل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/beautiful/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/beautiful/english/us?" data-title="beautiful">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">pretty</b><span class="wsent latin">Your daughter is very pretty.</span><span class="wgloss">حلو / جميلة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/pretty/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/pretty/english/us?" data-title="pretty">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">handsome</b><span class="wsent latin">Her husband is handsome.</span><span class="wgloss">وسيم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/handsome/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/handsome/english/us?" data-title="handsome">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">slim</b><span class="wsent latin">She is slim.</span><span class="wgloss">نحيف</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/slim/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/slim/english/us?" data-title="slim">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">thin</b><span class="wsent latin">He is tall and thin.</span><span class="wgloss">رقيق</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/thin/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/thin/english/us?" data-title="thin">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">short</b><span class="wsent latin">I am short, but my sister is tall.</span><span class="wgloss">قصير</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/short/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/short/english/us?" data-title="short">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">tall</b><span class="wsent latin">The man in the photo is tall.</span><span class="wgloss">طويل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/tall/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/tall/english/us?" data-title="tall">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">beard</b><span class="wsent latin">My uncle has a beard.</span><span class="wgloss">دقن</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/beard/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/beard/english/us?" data-title="beard">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">moustache</b><span class="wsent latin">He has a small moustache.</span><span class="wgloss">شنب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/moustache/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/moustache/english/us?" data-title="moustache">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">glasses</b><span class="wsent latin">He wears glasses for reading.</span><span class="wgloss">نظارة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/glasses/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/glasses/english/us?" data-title="glasses">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">look like</b><span class="wsent latin">She looks like her mother.</span><span class="wgloss">بيشبه</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/look%20like/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/look%20like/english/us?" data-title="look like">نطق</button></li></ul></details><details class="card daybox"><summary><span class="dnum">٣</span><span class="dname">الطبع<small class="latin">What you are like</small></span><span class="dcount">٢٠ كلمة</span></summary><ul class="wlist"><li class="wrow"><span class="wmain"><b class="latin">friendly</b><span class="wsent latin">Our neighbour is friendly.</span><span class="wgloss">ودود</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/friendly/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/friendly/english/us?" data-title="friendly">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">polite</b><span class="wsent latin">She is polite to everyone.</span><span class="wgloss">مؤدب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/polite/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/polite/english/us?" data-title="polite">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">rude</b><span class="wsent latin">He was rude to the waiter.</span><span class="wgloss">وقح</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/rude/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/rude/english/us?" data-title="rude">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">quiet</b><span class="wsent latin">He is a quiet person.</span><span class="wgloss">هادي</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/quiet/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/quiet/english/us?" data-title="quiet">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">serious</b><span class="wsent latin">My father is serious.</span><span class="wgloss">جدي</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/serious/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/serious/english/us?" data-title="serious">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">funny</b><span class="wsent latin">My friend is funny.</span><span class="wgloss">مضحك / لذيذ</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/funny/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/funny/english/us?" data-title="funny">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">shy</b><span class="wsent latin">I am a little shy.</span><span class="wgloss">خجول</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/shy/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/shy/english/us?" data-title="shy">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">kind</b><span class="wsent latin">She is kind to animals.</span><span class="wgloss">طيب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/kind/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/kind/english/us?" data-title="kind">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">honest</b><span class="wsent latin">I trust her because she is honest.</span><span class="wgloss">صادق</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/honest/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/honest/english/us?" data-title="honest">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">lazy</b><span class="wsent latin">He is too lazy to study.</span><span class="wgloss">كسول</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/lazy/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/lazy/english/us?" data-title="lazy">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">hard-working</b><span class="wsent latin">He is a hard-working student.</span><span class="wgloss">مجتهد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/hard-working/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/hard-working/english/us?" data-title="hard-working">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">patient</b><span class="wsent latin">A teacher must be patient.</span><span class="wgloss">صبور</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/patient/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/patient/english/us?" data-title="patient">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">nervous</b><span class="wsent latin">I am nervous before exams.</span><span class="wgloss">متوتر</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/nervous/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/nervous/english/us?" data-title="nervous">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">generous</b><span class="wsent latin">She is generous with her time.</span><span class="wgloss">كريم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/generous/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/generous/english/us?" data-title="generous">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">stubborn</b><span class="wsent latin">He is too stubborn to say sorry.</span><span class="wgloss">عنيد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/stubborn/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/stubborn/english/us?" data-title="stubborn">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">reliable</b><span class="wsent latin">A good friend is reliable.</span><span class="wgloss">يعتمد عليه</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/reliable/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/reliable/english/us?" data-title="reliable">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">selfish</b><span class="wsent latin">He never shares; he is selfish.</span><span class="wgloss">أناني</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/selfish/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/selfish/english/us?" data-title="selfish">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">confident</b><span class="wsent latin">She is confident in front of people.</span><span class="wgloss">واثق في نفسه</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/confident/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/confident/english/us?" data-title="confident">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">sensible</b><span class="wsent latin">She is sensible with money.</span><span class="wgloss">عاقل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/sensible/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/sensible/english/us?" data-title="sensible">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">moody</b><span class="wsent latin">He is moody in the morning.</span><span class="wgloss">متقلب المزاج</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/moody/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/moody/english/us?" data-title="moody">نطق</button></li></ul></details><details class="card daybox"><summary><span class="dnum">٤</span><span class="dname">مقابلة ناس جديدة<small class="latin">Meeting someone new</small></span><span class="dcount">٢٠ كلمة</span></summary><ul class="wlist"><li class="wrow"><span class="wmain"><b class="latin">greet</b><span class="wsent latin">She greeted every new student at the door.</span><span class="wgloss">يسلّم على / يرحّب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/greet/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/greet/english/us?" data-title="greet">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">shake hands</b><span class="wsent latin">In Egypt men often shake hands when they meet.</span><span class="wgloss">يسلم على حد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/shake%20hands/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/shake%20hands/english/us?" data-title="shake hands">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">stranger</b><span class="wsent latin">Do not give your address to a stranger.</span><span class="wgloss">غريب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/stranger/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/stranger/english/us?" data-title="stranger">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">guest</b><span class="wsent latin">Every guest gets a name card.</span><span class="wgloss">ضيف</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/guest/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/guest/english/us?" data-title="guest">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">welcome</b><span class="wsent latin">The teacher welcomed us to the college.</span><span class="wgloss">يرحّب / أهلاً</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/welcome/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/welcome/english/us?" data-title="welcome">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">comfortable</b><span class="wsent latin">I did not feel comfortable in that big room.</span><span class="wgloss">مرتاح</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/comfortable/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/comfortable/english/us?" data-title="comfortable">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">invitation</b><span class="wsent latin">I got an invitation to the club meeting.</span><span class="wgloss">دعوة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/invitation/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/invitation/english/us?" data-title="invitation">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">conversation</b><span class="wsent latin">We had a long conversation about football.</span><span class="wgloss">محادثة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/conversation/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/conversation/english/us?" data-title="conversation">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">name</b><span class="wsent latin">My name is Menna.</span><span class="wgloss">الاسم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/name/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/name/english/us?" data-title="name">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">introduce</b><span class="wsent latin">Let me introduce my friend Salma.</span><span class="wgloss">يعرّف حد بحد</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/introduce/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/introduce/english/us?" data-title="introduce">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">friendly</b><span class="wsent latin">The students here are very friendly.</span><span class="wgloss">ودود</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/friendly/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/friendly/english/us?" data-title="friendly">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">smile</b><span class="wsent latin">He smiled and said hello.</span><span class="wgloss">ابتسامة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/smile/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/smile/english/us?" data-title="smile">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">shy</b><span class="wsent latin">I am a little shy with new people.</span><span class="wgloss">خجول</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/shy/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/shy/english/us?" data-title="shy">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">polite</b><span class="wsent latin">It is polite to say thank you.</span><span class="wgloss">مؤدب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/polite/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/polite/english/us?" data-title="polite">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">quiet</b><span class="wsent latin">She is quiet but very kind.</span><span class="wgloss">هادي</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/quiet/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/quiet/english/us?" data-title="quiet">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">classmate</b><span class="wsent latin">My classmate lives near me.</span><span class="wgloss">زميل في الكلاس</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/classmate/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/classmate/english/us?" data-title="classmate">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">neighbour</b><span class="wsent latin">Our neighbour works at the college.</span><span class="wgloss">جار</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/neighbour/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/neighbour/english/us?" data-title="neighbour">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">student</b><span class="wsent latin">I am a student in my first year.</span><span class="wgloss">طالب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/student/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/student/english/us?" data-title="student">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">college</b><span class="wsent latin">The college is near the metro station.</span><span class="wgloss">الكلية</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/college/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/college/english/us?" data-title="college">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">kind</b><span class="wsent latin">That was a kind thing to say.</span><span class="wgloss">طيب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/kind/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/kind/english/us?" data-title="kind">نطق</button></li></ul></details><details class="card daybox"><summary><span class="dnum">٥</span><span class="dname">السلام والوداع<small class="latin">Saying goodbye</small></span><span class="dcount">٢٠ كلمة</span></summary><ul class="wlist"><li class="wrow"><span class="wmain"><b class="latin">goodbye</b><span class="wsent latin">She said goodbye and left the room.</span><span class="wgloss">مع السلامة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/goodbye/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/goodbye/english/us?" data-title="goodbye">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">take care</b><span class="wsent latin">Take care, and call me when you arrive.</span><span class="wgloss">خلي بالك من نفسك</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/take%20care/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/take%20care/english/us?" data-title="take care">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">keep in touch</b><span class="wsent latin">We promised to keep in touch after the course.</span><span class="wgloss">خليك على تواصل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/keep%20in%20touch/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/keep%20in%20touch/english/us?" data-title="keep in touch">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">see you soon</b><span class="wsent latin">See you soon, I hope.</span><span class="wgloss">أشوفك قريب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/see%20you%20soon/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/see%20you%20soon/english/us?" data-title="see you soon">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">later</b><span class="wsent latin">I will finish the work later.</span><span class="wgloss">بعدين</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/later/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/later/english/us?" data-title="later">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">lovely</b><span class="wsent latin">It was lovely to meet you.</span><span class="wgloss">لطيف / جميل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/lovely/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/lovely/english/us?" data-title="lovely">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">hurry</b><span class="wsent latin">I am sorry, I have to hurry now.</span><span class="wgloss">يستعجل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/hurry/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/hurry/english/us?" data-title="hurry">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">sorry</b><span class="wsent latin">Sorry, I must go.</span><span class="wgloss">آسف</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/sorry/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/sorry/english/us?" data-title="sorry">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">meet</b><span class="wsent latin">Nice to meet you.</span><span class="wgloss">يقابل</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/meet/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/meet/english/us?" data-title="meet">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">talk</b><span class="wsent latin">We talked for half an hour.</span><span class="wgloss">يتكلم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/talk/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/talk/english/us?" data-title="talk">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">conversation</b><span class="wsent latin">It was a short conversation.</span><span class="wgloss">محادثة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/conversation/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/conversation/english/us?" data-title="conversation">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">friend</b><span class="wsent latin">She is my best friend.</span><span class="wgloss">صاحب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/friend/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/friend/english/us?" data-title="friend">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">smile</b><span class="wsent latin">He smiled and waved.</span><span class="wgloss">ابتسامة</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/smile/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/smile/english/us?" data-title="smile">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">polite</b><span class="wsent latin">It is polite to say thank you.</span><span class="wgloss">مؤدب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/polite/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/polite/english/us?" data-title="polite">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">greet</b><span class="wsent latin">She greeted us at the door.</span><span class="wgloss">يسلّم على / يرحّب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/greet/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/greet/english/us?" data-title="greet">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">welcome</b><span class="wsent latin">They welcomed me to the group.</span><span class="wgloss">يرحّب / أهلاً</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/welcome/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/welcome/english/us?" data-title="welcome">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">comfortable</b><span class="wsent latin">I felt comfortable with them.</span><span class="wgloss">مرتاح</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/comfortable/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/comfortable/english/us?" data-title="comfortable">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">kind</b><span class="wsent latin">That was very kind of you.</span><span class="wgloss">طيب</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/kind/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/kind/english/us?" data-title="kind">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">friendly</b><span class="wsent latin">The staff are friendly.</span><span class="wgloss">ودود</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/friendly/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/friendly/english/us?" data-title="friendly">نطق</button></li><li class="wrow"><span class="wmain"><b class="latin">name</b><span class="wsent latin">I wrote my name on the list.</span><span class="wgloss">الاسم</span></span><button type="button" class="mini" data-src="https://youglish.com/pronounce/name/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/name/english/us?" data-title="name">نطق</button></li></ul></details>
+</section>
+
+<section class="screen" id="s-lesson">
+  <div class="card">
+    <h3>نص · أول أسبوع في الكلية</h3>
+    <p class="note">اقري النص مرة واحدة من غير قاموس. بعدين اقري الأسئلة اللي تحته.</p>
+    <div class="text-en">
+      <p>My name is Nour. I am nineteen years old. I am a student at a college in Giza. My hometown is a small town near Cairo, but my family and I live in Giza now.</p>
+      <p>This is my first week. The college is big, and the classrooms are new. My classmate is Salma. She is friendly and she is very funny. Our teacher is Mr Adel. He is patient, and he is never rude. He says, "Please be on time."</p>
+      <p>In the morning I am usually nervous, but I am not shy with people now. My first name is Nour, but my friends call me Noura. It is my nickname. In the photo on the wall you can see my class: twenty students, one big smile on every face.</p>
+      <p>I am happy here. The work is hard, but the people are kind.</p>
+    </div>
+  </div>
+
+  <div class="card" id="ex3">
+    <h3>أسئلة على النص</h3>
+    <p class="note">اختاري الإجابة الصح.</p>
+    <p><b>١ · كم عمر نور؟</b></p>
+    <div class="mcq" data-a="b">
+      <label data-v="a"><input type="radio" name="q1" value="a">ستة عشر</label>
+      <label data-v="b"><input type="radio" name="q1" value="b">تسعة عشر</label>
+      <label data-v="c"><input type="radio" name="q1" value="c">عشرين</label>
+    </div>
+    <p style="margin-top:14px"><b>٢ · مين سلمى؟</b></p>
+    <div class="mcq" data-a="a">
+      <label data-v="a"><input type="radio" name="q2" value="a">زميلتها في الكلاس</label>
+      <label data-v="b"><input type="radio" name="q2" value="b">المدرّسة</label>
+      <label data-v="c"><input type="radio" name="q2" value="c">أختها</label>
+    </div>
+    <p style="margin-top:14px"><b>٣ · المدرّس شكله إيه؟</b></p>
+    <div class="mcq" data-a="c">
+      <label data-v="a"><input type="radio" name="q3" value="a">وقح</label>
+      <label data-v="b"><input type="radio" name="q3" value="b">كسول</label>
+      <label data-v="c"><input type="radio" name="q3" value="c">صبور</label>
+    </div>
+    <p style="margin-top:14px"><b>٤ · إيه اسم الدلع بتاعها؟</b></p>
+    <div class="mcq" data-a="b">
+      <label data-v="a"><input type="radio" name="q4" value="a">سلمى</label>
+      <label data-v="b"><input type="radio" name="q4" value="b">نورا</label>
+      <label data-v="c"><input type="radio" name="q4" value="c">نور حسن</label>
+    </div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">صحّحي</button><span class="fb" id="ex3-fb"></span></div>
+  </div>
+
+  <div class="card">
+    <h3>محادثة · أول مرة تقابلي حد</h3>
+    <div class="dlg">
+      <div class="line"><span class="who">Nour:</span><span>Hi, I'm Nour. What's your name?</span></div>
+      <div class="line"><span class="who">Omar:</span><span>Hello Nour. My name is Omar. Nice to meet you.</span></div>
+      <div class="line"><span class="who">Nour:</span><span>Nice to meet you too. Are you a student here?</span></div>
+      <div class="line"><span class="who">Omar:</span><span>Yes, I am. This is my first week.</span></div>
+      <div class="line"><span class="who">Nour:</span><span>Me too. Is the college big?</span></div>
+      <div class="line"><span class="who">Omar:</span><span>It is very big. My class is on the second floor.</span></div>
+      <div class="line"><span class="who">Nour:</span><span>Is your teacher strict?</span></div>
+      <div class="line"><span class="who">Omar:</span><span>No, he isn't. He is patient. But he isn't happy when we are late.</span></div>
+      <div class="line"><span class="who">Nour:</span><span>That's fair. Well, see you later, Omar.</span></div>
+      <div class="line"><span class="who">Omar:</span><span>Take care, Nour. See you soon!</span></div>
+    </div>
+    <p class="note">دي كلها كلمات الأسبوع: <span class="latin">student · classmate · college · friendly · polite · patient · shy · nickname · take care · see you soon</span>.</p>
+  </div>
+
+  <div class="card" id="ex4">
+    <h3>كمّلي المحادثة</h3>
+    <ul class="ex">
+      <li><span class="n">١</span><span>Omar: Yes, I <input class="fill" data-a="am">. This is my first week.</span></li>
+      <li><span class="n">٢</span><span>Nour: <input class="fill" data-a="is"> the college big?</span></li>
+      <li><span class="n">٣</span><span>Omar: No, he <input class="fill" data-a="isn't|is not">. He is patient.</span></li>
+    </ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen skills" id="s-skills">
+  <div class="card">
+    <h3><span class="badge">استماع</span> اسمعي درس الأسبوع</h3>
+    <p>درس ELLLO للأسبوع ده عن <span class="latin">the verb be</span>. اسمعيه مرتين: مرة من غير ما تبصي على الكلام، ومرة وانتي بتقراي.</p>
+    <div class="btnrow">
+      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-ext="https://www.elllo.org/english/grammar/L1-01-AimeeTodd-Intros-BeVerb.htm" data-title="ELLLO · Lesson 1">افتحي الدرس</button>
+    </div>
+    <p class="note">بعدها قولي بصوت عالي: <span class="latin">I am … · She is … · They are …</span> من اللي سمعتيه.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge">كلام</span> دقيقة عن نفسك</h3>
+    <p>سجّلي على الموبايل دقيقة كاملة، وغطّي الست حاجات دول بالترتيب:</p>
+    <ul class="checklist">
+      <li>اسمك: <span class="latin">My name is …</span></li>
+      <li>سنّك: <span class="latin">I am … years old.</span></li>
+      <li>مكانك: <span class="latin">I am from … / My hometown is …</span></li>
+      <li>دراستك: <span class="latin">I am a student at …</span></li>
+      <li>طبعك: <span class="latin">I am friendly, but I am a little shy.</span></li>
+      <li>صاحب/ة ليك: <span class="latin">My friend is …</span></li>
+    </ul>
+    <p class="note">سجّلي تاني بعدها وسمعي نفسك: لو نسيتي <span class="latin">am / is / are</span> في جملة، أعيديها.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge">قراية</span> النص بصوت عالي</h3>
+    <p>ارجعي لنص «أول أسبوع في الكلية» واقريه بصوت عالي مرتين. المرة التانية في دقيقة ونص.</p>
+    <p class="note">علّمي بالقلم أي كلمة وقفتي عندها، ودوّري عليها في YouGlish من تبويب «كلمات».</p>
+    <div class="btnrow"><button type="button" class="btn" data-go="lesson">افتحي النص</button></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="badge">كتابة</span> خمس جمل عنك</h3>
+    <p>اكتبي في الكشكول خمس جمل، كل واحدة فيها <span class="latin">am / is / are</span>:</p>
+    <ul class="checklist">
+      <li><span class="latin">I am …</span></li>
+      <li><span class="latin">My … is …</span></li>
+      <li><span class="latin">I am not …</span></li>
+      <li><span class="latin">My friend is …</span></li>
+      <li>سؤال: <span class="latin">Are you …?</span></li>
+    </ul>
+    <p class="note">قبل ما تقفلي الكشكول: كل جملة بتبدأ بحرف كبير وتنتهي بنقطة.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-phonics">
+  <div class="card hero">
+    <h3>فونتكس الأسبوع · ٣ أصوات</h3>
+    <p>كل أسبوع ٣ أصوات من كلمات الوحدة. اسمعي الكلمة في YouGlish وكرّريها ٣ مرات بصوت عالي.</p>
+  </div>
+
+  <div class="card">
+    <h3>١ · الصوت <span class="latin">/eɪ/</span></h3>
+    <p>زي «إيه» ممدودة في آخرها. شفايفك بتتفتح لبرّه شوية.</p>
+    <div class="snd"><span class="ip">/eɪ/</span><span class="ex">name · later · grey · birthday</span></div>
+    <div class="btnrow">
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/name/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/name/english/us?" data-title="name">name</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/later/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/later/english/us?" data-title="later">later</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/grey/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/grey/english/us?" data-title="grey">grey</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/birthday/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/birthday/english/us?" data-title="birthday">birthday</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>٢ · الصوت <span class="latin">/e/</span></h3>
+    <p>زي «إيه» قصيرة وسريعة، من غير ما تتشدي.</p>
+    <div class="snd"><span class="ip">/e/</span><span class="ex">dress · friend · welcome · address</span></div>
+    <div class="btnrow">
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/dress/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/dress/english/us?" data-title="dress">dress</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/friend/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/friend/english/us?" data-title="friend">friend</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/welcome/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/welcome/english/us?" data-title="welcome">welcome</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/address/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/address/english/us?" data-title="address">address</button>
+    </div>
+    <div class="rule"><b>الفرق:</b> <span class="latin">name /eɪ/</span> ممدودة، و <span class="latin">men /e/</span> قصيرة. دربي ودنك على الاتنين ورا بعض.</div>
+    <div class="pair"><span>pen</span><span>pain</span><span>wet</span><span>wait</span><span>men</span><span>main</span></div>
+  </div>
+
+  <div class="card">
+    <h3>٣ · الصوت <span class="latin">/əʊ/</span></h3>
+    <p>زي «أو» بس من غير ما تقفلي شفايفك للآخر.</p>
+    <div class="snd"><span class="ip">/əʊ/</span><span class="ex">photo · old · hometown</span></div>
+    <div class="btnrow">
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/photo/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/photo/english/us?" data-title="photo">photo</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/old/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/old/english/us?" data-title="old">old</button>
+      <button type="button" class="mini" data-src="https://youglish.com/pronounce/hometown/english/all/emb=1&e_id=yg1&e_comp=9&e_h=-1&e_notif_h=1&e_cur_w=340" data-ext="https://youglish.com/pronounce/hometown/english/us?" data-title="hometown">hometown</button>
+    </div>
+  </div>
+
+  <div class="card" id="ex5">
+    <h3>دربي ودنك</h3>
+    <p><b>١ · أنهي كلمة فيها <span class="latin">/eɪ/</span>؟</b></p>
+    <div class="mcq" data-a="b">
+      <label data-v="a"><input type="radio" name="p1" value="a">dress</label>
+      <label data-v="b"><input type="radio" name="p1" value="b">name</label>
+      <label data-v="c"><input type="radio" name="p1" value="c">photo</label>
+    </div>
+    <p style="margin-top:14px"><b>٢ · أنهي كلمة فيها <span class="latin">/əʊ/</span>؟</b></p>
+    <div class="mcq" data-a="c">
+      <label data-v="a"><input type="radio" name="p2" value="a">friend</label>
+      <label data-v="b"><input type="radio" name="p2" value="b">grey</label>
+      <label data-v="c"><input type="radio" name="p2" value="c">old</label>
+    </div>
+    <p style="margin-top:14px"><b>٣ · أنهي كلمة فيها <span class="latin">/e/</span>؟</b></p>
+    <div class="mcq" data-a="a">
+      <label data-v="a"><input type="radio" name="p3" value="a">welcome</label>
+      <label data-v="b"><input type="radio" name="p3" value="b">later</label>
+      <label data-v="c"><input type="radio" name="p3" value="c">hometown</label>
+    </div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
+  </div>
+</section>
+</main>
+<script>
+const tabs=document.querySelectorAll('nav button');
+const screens=document.querySelectorAll('.screen');
+function show(id){
+  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+show(new URLSearchParams(location.search).get('p')||'grammar');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+
+/* viewer */
+const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
+function openView(d){
+  viewEl.querySelector('.v-title').textContent=d.title||'';
+  viewEl.querySelector('.v-ext').href=d.ext||d.src||'#';
+  if(d.blocked==='1'){frame.style.display='none';frame.removeAttribute('src');fb.style.display='block';fb.querySelector('.v-fb-btn').href=d.ext||d.src;}
+  else{fb.style.display='none';frame.style.display='block';frame.src=d.src;}
+  viewEl.classList.add('on');document.body.style.overflow='hidden';
+}
+function closeView(){viewEl.classList.remove('on');frame.removeAttribute('src');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;e.preventDefault();openView(b.dataset);});
+document.getElementById('vclose').addEventListener('click',closeView);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
+
+/* self-checking exercises */
+document.querySelectorAll('[data-check]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.check);
+    let ok=0,total=0;
+    box.querySelectorAll('input.fill').forEach(inp=>{
+      total++;
+      const ans=(inp.dataset.a||'').split('|').map(s=>s.trim().toLowerCase());
+      const val=inp.value.trim().toLowerCase();
+      const good=ans.includes(val);
+      inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
+      if(good)ok++;
+    });
+    box.querySelectorAll('.mcq').forEach(q=>{
+      const pick=q.querySelector('input:checked');
+      if(!pick)return;
+      total++;
+      const right=q.dataset.a;
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      pick.closest('label').classList.add(pick.value===right?'ok':'no');
+      if(pick.value===right)ok++;
+      else q.querySelector('label[data-v="'+right+'"]').classList.add('ok');
+    });
+    const out=document.getElementById(btn.dataset.check+'-fb');
+    if(out){out.textContent=ok+' من '+total+' صح';out.className='fb '+(ok===total?'good':'bad');}
+  });
+});
+</script>
+</body>
+</html>

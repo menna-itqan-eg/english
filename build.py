@@ -195,8 +195,13 @@ h4.group:first-child{margin-top:0}
 .wbadge.p1{background:var(--gold);color:#fff}
 .wbadge.p2{background:var(--gold-wash);color:var(--gold-deep)}
 .days{padding:0 12px 10px}
-.day{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--line-soft);font-size:13px}
-.day a{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+
+.day{display:block;padding:9px 6px;border-top:1px solid var(--line-soft);font-size:13px}
+.dhead{display:flex;align-items:center;gap:8px}
+.day a{display:block}
+.dtasks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;padding-right:60px}
+.chip{font-size:10.5px;color:var(--ink-2);background:var(--cream);border:1px solid var(--line-soft);border-radius:999px;padding:2px 7px}
+
 .day .dn{font-weight:600;min-width:52px;font-size:12.5px}
 .day .dd{color:var(--muted);font-size:11.5px;min-width:64px}
 .day .dt{flex:1;color:var(--ink-2);font-size:12.5px}
@@ -537,13 +542,17 @@ function yearHTML(){
   const rows = YW.map(w => {
     const badge = w.phase === 1 ? 'مرحلة ١' : 'مرحلة ٢';
     const sub = w.phase === 1 ? (w.unit || 'مراجعة') : (w.group + ' · B1→C1');
+    const T_WORD = ['دليلك للانجليزي · ٣٠ د','شادوينج · ٤٥ د','الكلمة بقصة · ٣٠ د','سكريبت وتصحيح · ٣٠ د','أسئلة بصوت عالي · ١٥ د'];
+    const T_REV  = ['مراجعة كلمات الأسبوع · ٢٠ د','القاعدة · ٢٠ د','شادوينج · ٣٠ د','كلام بصوت عالي · ١٥ د','تسجيلك · ١٠ د'];
+    const T_P2   = ['قواعد','كلمات','درس ومحادثة','مهارات','فونتكس'];
     const days = w.days.map(dd => {
-      if (dd.rest) return '<li class="day rest"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">راحة · مفيش مهام</span></li>';
+      if (dd.rest) return '<li class="day rest"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">راحة · مفيش مهام</span></div></li>';
+      const tasks = w.phase === 1 ? (dd.review ? T_REV : T_WORD) : T_P2;
+      const chips = tasks.map(t => '<span class="chip">' + t + '</span>').join('');
       if (w.phase === 1) {
-        const kind = dd.review ? 'مراجعة الأسبوع' : '٥ مهام';
-        return '<li class="day"><a href="?d=' + dd.date + '"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + kind + '</span><span class="chev">‹</span></a></li>';
+        return '<li class="day"><a href="?d=' + dd.date + '"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'مراجعة الأسبوع' : 'مهام اليوم') + '</span><span class="chev">‹</span></div><div class="dtasks">' + chips + '</div></a></li>';
       }
-      return '<li class="day"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">قواعد · كلمات · درس · مهارات · فونتكس</span></li>';
+      return '<li class="day"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'مراجعة الأسبوع' : 'مهام اليوم') + '</span></div><div class="dtasks">' + chips + '</div></li>';
     }).join('');
     return '<details class="wk"><summary><span class="wn">' + ar(w.n) + '</span>' +
       '<span class="wmain"><b>أسبوع ' + ar(w.n) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + sub + '</span></span>' +

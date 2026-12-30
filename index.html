@@ -405,9 +405,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView();
 
 /* ---------- today ---------- */
 function todayHTML() {
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const info = dayInfo(midnight);
   const q = new URLSearchParams(location.search).get('d');
+  let midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) { const p = q.split('-'); midnight = new Date(+p[0], +p[1] - 1, +p[2]); }
+  const info = dayInfo(midnight);
   const KEY = d => 'done:' + d.toISOString().slice(0, 10);
   const getDone = d => { try { return JSON.parse(localStorage.getItem(KEY(d)) || '[]'); } catch (e) { return []; } };
   const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
@@ -421,7 +422,7 @@ function todayHTML() {
     const left = Math.ceil((START - midnight) / 86400000);
     return '<div class="h2"><div class="h2date">' + DOW[START.getDay()] + ' · ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + '</div>' +
       '<div class="h2unit">الخطة لسه ما بدأتش · فاضل ' + ar(left) + ' يوم</div>' +
-      '<div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام النهاردة</span><em>البداية ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
+      '<div class="h2hero"><b>0</b><div><span>مهام النهاردة</span><em>البداية ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
       '<div class="h2card"><div class="h2ct">أول حاجة هتعمليها</div><div class="h2task"><div class="h2tt">الوحدة ١ · ' + WEEKS[0].unit.ar + '</div>' +
       '<div class="h2lrow">' + linksHTML([{label:'افتحي الوحدة', href:'weeks/w1/index.html', title:'الوحدة ١'}]) + '</div></div></div>' +
       more + foot(0, 96, 0) + '</div>';
@@ -431,7 +432,7 @@ function todayHTML() {
     const nWeek = Math.floor(nextIdx / 6) + 1, nUnit = WEEKS[nWeek - 1].unit;
     return '<div class="h2"><div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + '</div>' +
       '<div class="h2unit">راحة · مفيش مهام النهاردة</div>' +
-      '<div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام النهاردة</span><em>الجمعة راحة</em></div></div>' +
+      '<div class="h2hero"><b>0</b><div><span>مهام النهاردة</span><em>الجمعة راحة</em></div></div>' +
       '<div class="h2card"><div class="h2ct">بكرة السبت</div><div class="h2task"><div class="h2tt">مراجعة الأسبوع · الوحدة ' + ar(nUnit.n) + '</div>' +
       '<div class="h2tn latin">' + nUnit.en + '</div></div></div>' + more + foot(nextIdx, 96, 0) + '</div>';
   }
@@ -472,7 +473,7 @@ function todayHTML() {
   return '<div class="h2" id="h2home" data-day="' + midnight.toISOString().slice(0, 10) + '">' +
     '<div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · يوم ' + ar(info.idx) + ' من ٩٦</div>' +
     '<div class="h2unit">' + u.ar + ' · الوحدة ' + ar(u.n) + ' <span class="latin">' + u.en + '</span></div>' +
-    '<div class="h2hero"><b>' + ar(left.length) + '</b><div><span>مهام فاضلة</span><em>' + (left.length ? 'وخلاص النهاردة' : 'خلصتي كل حاجة النهاردة') + '</em></div></div>' +
+    '<div class="h2hero"><b>' + left.length + '</b><div><span>مهام فاضلة</span><em>' + (left.length ? 'وخلاص النهاردة' : 'خلصتي كل حاجة النهاردة') + '</em></div></div>' +
     '<div class="h2list">' + (leftRows || '<div class="h2empty">مفيش حاجة فاضلة. الشاشة فضيت.</div>') + '</div>' +
     goneLine + wordsBlock + more + foot(info.idx, 96, info.review ? 0 : (info.wordDay * 20)) + '</div>';
 }

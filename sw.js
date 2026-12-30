@@ -1,4 +1,4 @@
-const C = 'en-site-v2';
+const C = 'en-site-v3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

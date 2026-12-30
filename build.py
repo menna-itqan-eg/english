@@ -263,12 +263,12 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .h2task{padding:16px 0;border-bottom:1px solid #F1EFEA;position:relative}
 .h2task:first-child{padding-top:6px}
 .h2tt{font-size:15.5px;color:#141310;display:flex;align-items:baseline;gap:10px}
-.h2tt em{font-style:normal;font-family:Inter,system-ui,sans-serif;font-size:11px;color:#BDB8AD;margin-inline-start:auto}
+.h2tt em{font-style:normal;font-family:Inter,system-ui,sans-serif;font-size:11px;color:#BDB8AD;margin-inline-start:8px}
 .h2tn{font-size:12px;color:#A8A29A;margin-top:4px;line-height:1.8}
 .h2lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .h2l{font-size:12px;color:#5C5140;text-decoration:none;border-bottom:1px solid #E2DED6;padding-bottom:1px}
 .h2l:hover{border-color:#8C6820;color:#141310}
-.h2done{font-family:"El Messiri",sans-serif;font-size:11px;color:#A8A29A;background:transparent;border:1px solid #E8E4DC;border-radius:999px;padding:3px 11px;cursor:pointer;margin-inline-start:12px}
+.h2done{font-family:"El Messiri",sans-serif;font-size:11px;color:#A8A29A;background:transparent;border:1px solid #E8E4DC;border-radius:999px;padding:3px 11px;cursor:pointer;margin-inline-start:auto}
 .h2done:hover{border-color:#141310;color:#141310}
 .h2gone{margin-top:14px;padding-top:12px;border-top:1px dashed #EDEAE3;font-size:12px;color:#C6C1B8;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .h2gone span{font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#D2CDC4}

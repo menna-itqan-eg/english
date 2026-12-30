@@ -1,6 +1,17 @@
 import json, io
 
 d = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
+_MAP=json.loads(r'''{"أول قاعدة، وشرحها بالإنجليزي المبسط مع أمثلة عن حياتك": "The first rule, explained in simple English with examples from your own life", "نفس قاعدة الأسبوع، ومن سلسلة الأزمنة اللي بتبني على بعضها": "The same rule, from the tense series that builds on itself", "بعد المضارع البسيط مباشرة في نفس السلسلة": "Right after the present simple, in the same series", "أول زمن ماضي، ونفس ترتيب السلسلة": "The first past tense, in the same order as the series", "يكمّل الماضي، وبيقارن بينه وبين الماضي البسيط": "Finishes the past and compares it with the past simple", "قاعدة الكميات بنفس ترتيب الوحدة، ومعاها فيديو لو حبت تزوّد شرح": "The quantity rule in the same order as the unit, plus a video for more", "آدم لأدوات التعريف، وبطء ووضوح في الكلام مع أمثلة كتير": "Adam on articles: slow, clear speech with many examples", "الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة": "The difference between the possessive adjective and pronoun, the same confusion as the unit", "قواعد المودالز العامة الأول، وبعدها فيديو": "General modal rules first, then a video", "يبدأ بـ لأنه الأكثر استخدامًا، وبعده شرح كامل": "Starts with the most used one, then the full explanation", "للمقارنة والتفضيل في فيديو واحد": "Comparison and superlative in one video", "أصعب زمن في المرحلة، وبيجي بعد ما الأزمنة البسيطة ثبتت": "The hardest tense in this phase, after the simple tenses are solid", "مقارنة بين شكلين للمستقبل": "Two future forms compared", "مستوى أعلى من اللي قبله": "One level above the last", "شرح آدم لجمل الشرط، وبطء ووضوح مع أمثلة من الحياة اليومية": "Adam on conditionals: slow, clear, with everyday examples", "إيما بتشرح المبني للمجهول بأمثلة بسيطة من الأخبار": "Emma explains the passive with simple news examples", "مراجعة سريعة لكل الأزمنة اللي درستيها في السنة، وأحسن ختام للخطة": "A quick review of every tense you studied this year, and the best close to the plan"}''')
+def _fix(o):
+    if isinstance(o,str):
+        return _MAP.get(o,'New' if o=='جديدة' else ('Review' if o=='مراجعة' else o))
+    if isinstance(o,list): return [_fix(x) for x in o]
+    if isinstance(o,dict): return {k:_fix(v) for k,v in o.items()}
+    return o
+d=_fix(d)
+for _w in d['weeks']:
+    _u=_w.get('unit') or {}
+    if _u.get('en'): _u['ar']=_u['en']
 _weeks_clean = []
 for _w in d['weeks']:
     _w2 = dict(_w)
@@ -11,13 +22,14 @@ for _w in d['weeks']:
 DATA = json.dumps({'weeks': _weeks_clean, 'days': d['days']}, ensure_ascii=False, separators=(',', ':'))
 import os as _os
 VPLAN = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'video_plan.json'), encoding='utf-8'))
+VPLAN = _fix(VPLAN)
 _READY = [n for n in range(1, 17) if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'weeks', 'w%d' % n, 'index.html'))]
 READY = json.dumps(_READY)
 
 
 from datetime import date as _date, timedelta as _td
 _START = _date(2027,1,10)
-_DAYNAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']
+_DAYNAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
 def _iso(d): return d.isoformat()
 _weeks = []
 for _i in range(52):
@@ -35,20 +47,20 @@ for _i in range(52):
         _phase = 2
         _j = _i - 16
         _g = _j // 9
-        _group = ['مجموعة ١ · لحد B1+', 'مجموعة ٢ · لحد B2',
-                  'مجموعة ٣ · لحد B2+', 'مجموعة ٤ · لحد C1'][_g]
+        _group = ['Group 1 · up to B1+', 'Group 2 · up to B2',
+                  'Group 3 · up to B2+', 'Group 4 · up to C1'][_g]
     _weeks.append({'n': _i + 1, 'start': _iso(_s), 'end': _iso(_s + _td(days=6)),
                    'days': _days, 'unit': _unit, 'phase': _phase, 'group': _group})
 YEARWEEKS = json.dumps(_weeks, ensure_ascii=False, separators=(',', ':'))
 
 HTML = r'''<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF4E4">
-<title>إنجليزي · خطة السنة</title>
-<meta name="description" content="خطة إنجليزي ١٦ أسبوع: مطلوب منك كل يوم، كلمات النهاردة، الفيديوهات والمواقع.">
+<title>English · Year plan</title>
+<meta name="description" content="A 16-week English plan: what to do each day, today's words, videos and sites.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,11 +76,11 @@ HTML = r'''<!doctype html>
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
-  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
   font-size:15.5px; line-height:1.7; letter-spacing:0;
   padding-bottom:calc(24px + env(safe-area-inset-bottom));
 }
-.latin{font-family:"Inter","El Messiri",system-ui,sans-serif; letter-spacing:0}
+.latin{font-family:"Inter",system-ui,sans-serif; letter-spacing:0}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px}
 
@@ -268,7 +280,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .h2lrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .h2l{font-size:12px;color:#5C5140;text-decoration:none;border-bottom:1px solid #E2DED6;padding-bottom:1px}
 .h2l:hover{border-color:#8C6820;color:#141310}
-.h2done{font-family:"El Messiri",sans-serif;font-size:11px;color:#A8A29A;background:transparent;border:1px solid #E8E4DC;border-radius:999px;padding:3px 11px;cursor:pointer;margin-inline-start:auto}
+.h2done{font-family:"Inter",sans-serif;font-size:11px;color:#A8A29A;background:transparent;border:1px solid #E8E4DC;border-radius:999px;padding:3px 11px;cursor:pointer;margin-inline-start:auto}
 .h2done:hover{border-color:#141310;color:#141310}
 .h2gone{margin-top:14px;padding-top:12px;border-top:1px dashed #EDEAE3;font-size:12px;color:#C6C1B8;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .h2gone span{font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#D2CDC4}
@@ -289,7 +301,7 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:22px 0 6px;
 .h2bars i{width:4px;height:14px;background:#F0EDE7;border-radius:1px;display:block}
 .h2bars i.on{background:#141310}
 @media (max-width:520px){.h2{padding:20px 16px 34px}.h2hero b{font-size:68px}.h2wgrid{grid-template-columns:1fr 1fr;gap:0 12px}}
-/* ── direction ١ «اللي بيفضى» ── */
+/* ── direction 1: what is left ── */
 :root{--line:#EDE3CC;--line-soft:#F1E9D7;--shadow:none;--r:14px}
 .card{background:#FFFDF7;border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:16px 16px 14px;margin-bottom:10px}
 .card.hero{border-color:var(--line);box-shadow:none}
@@ -354,21 +366,21 @@ footer{padding:20px 0 4px}
 <header>
   <div id="view" aria-hidden="true">
   <div class="v-bar">
-    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <button type="button" class="v-close" id="vclose" aria-label="Close">✕</button>
     <div class="v-title"></div>
-    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">Open in tab</a>
   </div>
   <div class="v-body">
-    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
-    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text"></p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+    <iframe title="Content" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text"></p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">Open in a tab</a></div>
   </div>
 </div>
 <div class="wrap">
     <div class="brandrow">
-      <h1 class="brand">إنجليزي<small>خطة السنة · من A1 لـ C1</small></h1>
+      <h1 class="brand">English<small>Year plan · A1 to C1</small></h1>
       <div class="today-date" id="dateline"></div>
     </div>
-    <nav id="tabs" aria-label="أقسام الموقع"></nav>
+    <nav id="tabs" aria-label="Site sections"></nav>
   </div>
 </header>
 
@@ -381,7 +393,7 @@ footer{padding:20px 0 4px}
   <section class="screen" id="s-site"></section>
   <section class="screen" id="s-book"></section>
   <section class="screen" id="s-exam"></section>
-  <footer>إنجليزي · من ١٠ يناير لـ ١ مايو ٢٠٢٧ · كل الجمعة راحة</footer>
+  <footer>English · 10 Jan to 1 May 2027 · Fridays off</footer>
 </div>
 
 <script>
@@ -389,9 +401,9 @@ const DATA = __DATA__;
 const WEEKS = DATA.weeks, DAYS = DATA.days;
 const START = new Date(2027, 0, 10);
 const FRIDAY = 5;
-const DOW = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const AR = ['0','1','2','3','4','5','6','7','8','9'];
 const ar = n => String(n).replace(/[0-9]/g, c => AR[+c]);
 const STUDY = (() => {
   const out = [], d = new Date(START);
@@ -401,7 +413,7 @@ const STUDY = (() => {
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const yg = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
 
-const TABS = [['today','النهاردة'],['plan','الخطة'],['year','السنة'],['video','فيديو'],['pod','بودكاست'],['site','مواقع'],['book','كتب'],['exam','امتحانات']];
+const TABS = [['today','Today'],['plan','Plan'],['year','Year'],['video','Video'],['pod','Podcast'],['site','Sites'],['book','Books'],['exam','Exams']];
 const tabsEl = document.getElementById('tabs');
 tabsEl.innerHTML = TABS.map(([id,label]) => '<button type="button" data-s="'+id+'">'+label+'</button>').join('');
 function show(id){
@@ -447,11 +459,11 @@ const site = (label, url, title, solid) => {
 const READY = __READY__;
 const unitHref = n => READY.indexOf(n) > -1 ? 'weeks/w' + n + '/index.html' : '';
 const unit = (n, label, solid) => unitHref(n)
-  ? vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'الوحدة ' + ar(n), solid: solid })
-  : '<span class="btn soon">الوحدة لسه بتتجهز</span>';
+  ? vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'Unit ' + ar(n), solid: solid })
+  : '<span class="btn soon">Unit coming soon</span>';
 const unitRow = (n, inner) => unitHref(n)
-  ? '<a class="linkrow" href="' + unitHref(n) + '" data-src="' + unitHref(n) + '" data-ext="' + unitHref(n) + '" data-title="الوحدة ' + ar(n) + '">' + inner + '<span class="chev">‹</span></a>'
-  : '<div class="linkrow soon">' + inner + '<span class="soon-tag">لسه بتتجهز</span></div>';
+  ? '<a class="linkrow" href="' + unitHref(n) + '" data-src="' + unitHref(n) + '" data-ext="' + unitHref(n) + '" data-title="Unit ' + ar(n) + '">' + inner + '<span class="chev">‹</span></a>'
+  : '<div class="linkrow soon">' + inner + '<span class="soon-tag">coming soon</span></div>';
 
 /* ---------- viewer ---------- */
 const viewEl = document.getElementById('view');
@@ -465,7 +477,7 @@ function openView(d) {
     frame.style.display = 'none';
     frame.removeAttribute('src');
     fb.style.display = 'block';
-    fb.querySelector('.v-fb-text').textContent = 'الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.';
+    fb.querySelector('.v-fb-text').textContent = 'This site does not open inside another page. Tap below to open it in its own tab.';
     fb.querySelector('.v-fb-btn').href = d.ext || d.src;
   } else {
     fb.style.display = 'none';
@@ -507,7 +519,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('click', function (e) {
   const r = e.target.closest ? e.target.closest('#h2reset') : null;
   if (!r) return;
-  if (!confirm('هيتشال كل التقدم المحفوظ على الجهاز. متأكدة؟')) return;
+  if (!confirm('This deletes all saved progress on this device. Are you sure?')) return;
   try { Object.keys(localStorage).filter(k => k.indexOf('done:') === 0).forEach(k => localStorage.removeItem(k)); } catch (err) {}
   const host = document.getElementById('s-today');
   if (host) host.innerHTML = todayHTML();
@@ -536,7 +548,7 @@ function seenCount(prefix){
 function pLine(label, pct, note){
   return '<div class="pline"><span class="pl-l">' + label + '</span>' +
     '<span class="pl-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>' +
-    '<span class="pl-n">' + (note || (ar(pct) + '٪')) + '</span></div>';
+    '<span class="pl-n">' + (note || (ar(pct) + '%')) + '</span></div>';
 }
 function todayHTML() {
   const q = new URLSearchParams(location.search).get('d');
@@ -547,140 +559,140 @@ function todayHTML() {
   const getDone = d => { try { return JSON.parse(localStorage.getItem(KEY(d)) || '[]'); } catch (e) { return []; } };
   const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
   const linksHTML = ls => ls.map(l => '<a class="h2l" href="' + l.href + '" data-src="' + (l.src || l.href) + '" data-ext="' + (l.ext || l.href) + '" data-title="' + (l.title || l.label) + '">' + l.label + '</a>').join('');
-  const more = '<nav class="h2more" aria-label="أقسام الموقع"><a href="?s=plan">الخطة</a><a href="?s=year">السنة</a><a href="?s=video">فيديو</a><a href="?s=pod">بودكاست</a><a href="?s=site">مواقع</a><a href="?s=book">كتب</a><a href="?s=exam">امتحانات</a></nav>';
+  const more = '<nav class="h2more" aria-label="Site sections"><a href="?s=plan">Plan</a><a href="?s=year">Year</a><a href="?s=video">Video</a><a href="?s=pod">Podcast</a><a href="?s=site">Sites</a><a href="?s=book">Books</a><a href="?s=exam">Exams</a></nav>';
   const foot = (dayN, total, words) => {
     const pct = TOTAL_TASKS ? Math.round(doneTotal() / TOTAL_TASKS * 100) : 0;
-    return '<div class="h2foot"><span>' + ar(pct) + '٪ من السنة</span>' +
+    return '<div class="h2foot"><span>' + ar(pct) + '% of the year</span>' +
       '<span class="h2bars">' + Array.from({length: 20}, (_, i) => '<i class="' + (i < Math.round(pct / 5) ? 'on' : '') + '"></i>').join('') + '</span>' +
-      '<span>' + ar(dayN) + ' من ' + ar(total) + ' يوم</span></div>' +
-      '<div class="h2reset"><button type="button" id="h2reset">امسحي التقدم</button></div>';
+      '<span>Day ' + ar(dayN) + ' of ' + ar(total) + '</span></div>' +
+      '<div class="h2reset"><button type="button" id="h2reset">Reset progress</button></div>';
   };
 
   if (!info && midnight < START) {
     const left = Math.ceil((START - midnight) / 86400000);
     return '<div class="h2"><div class="h2date">' + DOW[START.getDay()] + ' · ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + ' ' + ar(2027) + '</div>' +
-      '<div class="h2unit">الخطة لسه ما بدأتش · فاضل ' + ar(left) + ' يوم</div>' +
-      '<div class="h2hero"><b>0</b><div><span>مهام النهاردة</span><em>البداية ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
-      '<div class="h2card"><div class="h2ct">أول حاجة هتعمليها</div><div class="h2task"><div class="h2tt">الوحدة ١ · ' + WEEKS[0].unit.ar + '</div>' +
-      '<div class="h2lrow">' + linksHTML([{label:'افتحي الوحدة', href:'weeks/w1/index.html', title:'الوحدة ١'}]) + '</div></div></div>' +
+      '<div class="h2unit">Plan not started · ' + ar(left) + ' days to go</div>' +
+      '<div class="h2hero"><b>0</b><div><span>Today's tasks</span><em>Starts ' + ar(START.getDate()) + ' ' + MON[START.getMonth()] + '</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">First thing to do</div><div class="h2task"><div class="h2tt">Unit 1 · ' + WEEKS[0].unit.en + '</div>' +
+      '<div class="h2lrow">' + linksHTML([{label:'Open the unit', href:'weeks/w1/index.html', title:'Unit 1'}]) + '</div></div></div>' +
       more + foot(0, 96, 0) + '</div>';
   }
   if (!info && midnight.getDay() === FRIDAY) {
     const nextIdx = STUDY.findIndex(d => d.getTime() > midnight.getTime());
     const nWeek = Math.floor(nextIdx / 6) + 1, nUnit = WEEKS[nWeek - 1].unit;
     return '<div class="h2"><div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + '</div>' +
-      '<div class="h2unit">راحة · مفيش مهام النهاردة</div>' +
-      '<div class="h2hero"><b>0</b><div><span>مهام النهاردة</span><em>الجمعة راحة</em></div></div>' +
-      '<div class="h2card"><div class="h2ct">بكرة السبت</div><div class="h2task"><div class="h2tt">مراجعة الأسبوع · الوحدة ' + ar(nUnit.n) + '</div>' +
+      '<div class="h2unit">Rest day · no tasks today</div>' +
+      '<div class="h2hero"><b>0</b><div><span>Today's tasks</span><em>Friday off</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">Tomorrow, Saturday</div><div class="h2task"><div class="h2tt">Week review · Unit ' + ar(nUnit.n) + '</div>' +
       '<div class="h2tn latin">' + nUnit.en + '</div></div></div>' + more + foot(nextIdx, 96, 0) + '</div>';
   }
   if (!info) {
     return '<div class="h2"><div class="h2date">' + ar(STUDY[95].getDate()) + ' ' + MON[STUDY[95].getMonth()] + ' ' + ar(2027) + '</div>' +
-      '<div class="h2unit">خلصت الـ١٦ أسبوع</div><div class="h2hero"><b>' + ar(0) + '</b><div><span>مهام فاضلة</span><em>وخلصت الخطة</em></div></div>' +
-      '<div class="h2card"><div class="h2ct">اللي جاي</div><div class="h2task"><div class="h2tt">المرحلة ٢ · من B1 لـ C1</div>' +
-      '<div class="h2lrow">' + linksHTML([{label:'السنة كلها', href:'?s=year', title:'السنة'}]) + '</div></div></div>' + more + foot(96, 96, 0) + '</div>';
+      '<div class="h2unit">16 weeks done</div><div class="h2hero"><b>' + ar(0) + '</b><div><span>tasks left</span><em>plan complete</em></div></div>' +
+      '<div class="h2card"><div class="h2ct">What is next</div><div class="h2task"><div class="h2tt">Phase 2 · B1 to C1</div>' +
+      '<div class="h2lrow">' + linksHTML([{label:'Whole year', href:'?s=year', title:'Year'}]) + '</div></div></div>' + more + foot(96, 96, 0) + '</div>';
   }
 
   const wk = info.wk, u = wk.unit, day = DAYS[info.wordDay - 1];
   const tasks = info.review ? [
-    {id:'rev-words', t:'مراجعة كلمات الأسبوع', d:'٢٠ دقيقة', n:'كلمات ' + ar((info.week - 1) * 5 + 1) + ' لـ ' + ar(info.week * 5) + '، بصوت عالي ومعاها الجملة.', l:[]},
-    {id:'rev-gram', t:'القاعدة', d:'٢٠ دقيقة', n:'', l:[{label:'الوحدة ' + ar(u.n), href:'weeks/w' + u.n + '/index.html', title:'الوحدة ' + ar(u.n)}]},
-    {id:'rev-shadow', t:'الشادوينج', d:'٣٠ دقيقة', n:'', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
-    {id:'rev-speak', t:'الكلام بصوت عالي', d:'١٥ دقيقة', n:'أسئلة · ' + cap(wk.eslTopic), l:[{label:'الأسئلة', href:wk.esl, title:'أسئلة ' + cap(wk.eslTopic)}]},
-    {id:'rev-rec', t:'تسجيلك', d:'١٠ دقايق', n:'اسمعي تسجيل أول أسبوع وتسجيل النهاردة ورا بعض.', l:[]}
+    {id:'rev-words', t:'Week word review', d:'20 min', n:'Words ' + ar((info.week - 1) * 5 + 1) + '–' + ar(info.week * 5) + ', out loud, with the sentence.', l:[]},
+    {id:'rev-gram', t:'Grammar', d:'20 min', n:'', l:[{label:'Unit ' + ar(u.n), href:'weeks/w' + u.n + '/index.html', title:'Unit ' + ar(u.n)}]},
+    {id:'rev-shadow', t:'Shadowing', d:'30 min', n:'', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'rev-speak', t:'Speaking out loud', d:'15 min', n:'Questions · ' + cap(wk.eslTopic), l:[{label:'Questions', href:wk.esl, title:'Questions · ' + cap(wk.eslTopic)}]},
+    {id:'rev-rec', t:'Your recording', d:'10 min', n:'Listen to your week-1 recording, then today's, back to back.', l:[]}
   ] : [
-    {id:'dalilk', t:'دليلك للانجليزي', d:'٣٠ دقيقة', n:'من الدقيقة اللي وقفتي عندها.', l:[{label:'الفيديو', href:wk.dalilk, src:ytSrc(wk.dalilk), ext:ytWatch(wk.dalilk), title:'دليلك للانجليزي'}]},
-    {id:'shadow', t:'الشادوينج', d:'٤٥ دقيقة', n:'٥ دقايق راجعي أصعب جزء.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
-    {id:'istory', t:'الكلمة بقصة', d:'٣٠ دقيقة', n:'٥ كلمات من القصة، وكل واحدة في YouGlish.', l:[{label:'iStoria', href:'https://istoria.app', title:'iStoria'}]},
-    {id:'write', t:'السكريبت والتصحيح', d:'٣٠ دقيقة', n:'٥ جمل في الكشكول، واقريهم بصوت عالي.', l:[{label:'QuillBot', href:'https://quillbot.com/grammar-check', title:'QuillBot'}]},
-    {id:'speak', t:'الأسئلة بصوت عالي', d:'١٥ دقيقة', n:'٥ أسئلة، سجلي إجاباتك.', l:[{label:'أسئلة · ' + cap(wk.eslTopic), href:wk.esl, title:'أسئلة ' + cap(wk.eslTopic)}]}
+    {id:'dalilk', t:'Dalilk English', d:'30 min', n:'From the minute you stopped at.', l:[{label:'Video', href:wk.dalilk, src:ytSrc(wk.dalilk), ext:ytWatch(wk.dalilk), title:'Dalilk English'}]},
+    {id:'shadow', t:'Shadowing', d:'45 min', n:'5 min: review the hardest part.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'istory', t:'Word in a story', d:'30 min', n:'5 words from the story, each one in YouGlish.', l:[{label:'iStoria', href:'https://istoria.app', title:'iStoria'}]},
+    {id:'write', t:'Script and check', d:'30 min', n:'5 sentences in your notebook, read them out loud.', l:[{label:'QuillBot', href:'https://quillbot.com/grammar-check', title:'QuillBot'}]},
+    {id:'speak', t:'Questions out loud', d:'15 min', n:'5 questions, record your answers.', l:[{label:'Questions · ' + cap(wk.eslTopic), href:wk.esl, title:'Questions · ' + cap(wk.eslTopic)}]}
   ];
   const doneIds = getDone(midnight);
   const left = tasks.filter(t => doneIds.indexOf(t.id) < 0);
   const gone = tasks.filter(t => doneIds.indexOf(t.id) >= 0);
   const leftRows = left.map(t => '<div class="h2task" data-task="' + t.id + '">' +
-      '<div class="h2tt"><span>' + t.t + '</span><em>' + t.d + '</em><button type="button" class="h2done" data-done="' + t.id + '">خلصت</button></div>' +
+      '<div class="h2tt"><span>' + t.t + '</span><em>' + t.d + '</em><button type="button" class="h2done" data-done="' + t.id + '">Done</button></div>' +
       (t.n ? '<div class="h2tn">' + t.n + '</div>' : '') +
       (t.l.length ? '<div class="h2lrow">' + linksHTML(t.l) + '</div>' : '') +
       '</div>').join('');
-  const goneLine = gone.length ? '<div class="h2gone"><span>اتشالوا من الشاشة</span>' + gone.map(t => '<s>' + t.t + '</s>').join('') + '</div>' : '';
+  const goneLine = gone.length ? '<div class="h2gone"><span>cleared from the screen</span>' + gone.map(t => '<s>' + t.t + '</s>').join('') + '</div>' : '';
   const wordsBlock = info.review ? '' :
-    '<div class="h2words"><div class="h2ct">كلمات النهاردة · ' + ar(day.words.length) + '</div>' +
+    '<div class="h2words"><div class="h2ct">Today's words · ' + ar(day.words.length) + '</div>' +
     '<div class="h2wgrid">' + day.words.slice(0, 8).map(w => '<a href="' + ygPage(w.w) + '" data-src="' + ygEmbed(w.w) + '" data-ext="' + ygPage(w.w) + '" data-title="' + w.w + '"><b class="latin">' + w.w + '</b><span>' + w.t + '</span></a>').join('') + '</div>' +
-    '<a class="h2l" href="?s=book">كل كلمات اليوم</a></div>';
+    '<a class="h2l" href="?s=book">All today's words</a></div>';
   return '<div class="h2" id="h2home" data-day="' + midnight.toISOString().slice(0, 10) + '">' +
-    '<div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · يوم ' + ar(info.idx) + ' من ٩٦</div>' +
-    '<div class="h2unit">' + u.ar + ' · الوحدة ' + ar(u.n) + ' <span class="latin">' + u.en + '</span></div>' +
-    '<div class="h2hero"><b>' + left.length + '</b><div><span>مهام فاضلة</span><em>' + (left.length ? 'وخلاص النهاردة' : 'خلصتي كل حاجة النهاردة') + '</em></div></div>' +
-    '<div class="h2list">' + (leftRows || '<div class="h2empty">مفيش حاجة فاضلة. الشاشة فضيت.</div>') + '</div>' +
+    '<div class="h2date">' + DOW[midnight.getDay()] + ' ' + ar(midnight.getDate()) + ' ' + MON[midnight.getMonth()] + ' · day ' + ar(info.idx) + ' of 96</div>' +
+    '<div class="h2unit">Unit ' + ar(u.n) + ' <span class="latin">' + u.en + '</span></div>' +
+    '<div class="h2hero"><b>' + left.length + '</b><div><span>tasks left</span><em>' + (left.length ? 'and that is today' : 'all done for today') + '</em></div></div>' +
+    '<div class="h2list">' + (leftRows || '<div class="h2empty">Nothing left. The screen is empty.</div>') + '</div>' +
     goneLine + wordsBlock + more + foot(info.idx, 96, info.review ? 0 : (info.wordDay * 20)) + '</div>';
 }
 
 function planHTML() {
   const wkDone = Math.max(0, Math.min(16, Math.floor((now - START) / (7 * 86400000)) + 1));
-  return '<section class="card"><h4 class="group">الخطة · ١٦ أسبوع</h4><ul class="rows">' + WEEKS.map(w =>
+  return '<section class="card"><h4 class="group">Plan · 16 weeks</h4><ul class="rows">' + WEEKS.map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
     '<span class="note">' + w.unit.ar + '</span>' +
-    '<span class="links">' + unit(w.w, 'الوحدة') + vid('دليلك', w.dalilk, 'دليلك · أسبوع ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · أسبوع ' + ar(w.w)) +
+    '<span class="links">' + unit(w.w, 'Unit') + vid('Dalilk', w.dalilk, 'Dalilk · week ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · week ' + ar(w.w)) +
     site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul>' +
-    pLine('الوحدات · ' + ar(wkDone) + ' من ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>';
+    pLine('Units · ' + ar(wkDone) + ' of ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>';
 }
 
 const GV = __GV__;
 const ytById = id => 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&modestbranding=1';
 function grammarVideosHTML(){
-  return '<section class="card"><h4 class="group">فيديو القاعدة · وحدة لكل أسبوع</h4>' +
+  return '<section class="card"><h4 class="group">Grammar video · one unit a week</h4>' +
     '<ul class="rows">' + GV.map(([w, unit, title, level, why, id]) =>
       '<li><span class="num">' + ar(w) + '</span><span class="body"><b>' + title + '</b>' +
       '<span class="note latin" style="display:block">' + unit + '</span>' +
-      '<span class="note" style="display:block">المستوى: ' + level + ' · ' + why + '</span>' +
-      '<span class="links">' + (id ? '<button type="button" class="btn" data-src="' + ytById(id) + '" data-ext="https://www.youtube.com/watch?v=' + id + '" data-title="' + title + '">شوفي الفيديو</button>' : '<span class="note">مفيش فيديو من Rebecca للقاعدة دي — مستنية قرارك</span>') + '</span>' +
+      '<span class="note" style="display:block">Level: ' + level + ' · ' + why + '</span>' +
+      '<span class="links">' + (id ? '<button type="button" class="btn" data-src="' + ytById(id) + '" data-ext="https://www.youtube.com/watch?v=' + id + '" data-title="' + title + '">Watch video</button>' : '<span class="note">No Rebecca video for this rule yet</span>') + '</span>' +
       '</span></li>').join('') + '</ul></section>';
 }
 
 function videoHTML() {
   const yasmin = [
-    ['دليلك الكامل عشان تتعلم انجليزي', 'المصادر والخطط والطرق المجانية', 'https://www.youtube.com/watch?v=GMJlKB1aoxo'],
-    ['اتكلم زي الأجانب في أقل من ٣٠ يوم', 'خطة شهر', 'https://www.youtube.com/watch?v=2KwLswwWgHk'],
-    ['٢٠ دقيقة كل يوم', 'كل الطرق والمواقع المجانية', 'https://www.youtube.com/watch?v=MWzc9GBPetc'],
-    ['ليه بنفهم إنجليزي ومش بنتكلم بيه؟', 'المشكلة والحل', 'https://www.youtube.com/watch?v=eY9Pz-HmMD4'],
-    ['٣ حاجات تحسّن الكلام من غير ما تتكلم مع حد', 'تدريب منفرد', 'https://www.youtube.com/watch?v=sV3Jnce2BTI']
+    ['A full guide to learning English', 'Sources, plans and free ways', 'https://www.youtube.com/watch?v=GMJlKB1aoxo'],
+    ['Speak like a native in under 30 days', 'One-month plan', 'https://www.youtube.com/watch?v=2KwLswwWgHk'],
+    ['20 minutes every day', 'All free methods and sites', 'https://www.youtube.com/watch?v=MWzc9GBPetc'],
+    ['Why we understand English but do not speak it', 'The problem and the fix', 'https://www.youtube.com/watch?v=eY9Pz-HmMD4'],
+    ['3 ways to improve speaking on your own', 'Solo practice', 'https://www.youtube.com/watch?v=sV3Jnce2BTI']
   ];
-  return grammarVideosHTML() + '<section class="card"><h4 class="group">دليلك للانجليزي</h4>' +
-    '<p class="sub">١٠٠ ساعة، ٣٠ دقيقة كل يوم من نفس الفيديو. كل أسبوع ليه توقيت بداية في تبويب الخطة.</p>' +
-    '<div class="links">' + vid('الفيديو', 'https://www.youtube.com/watch?v=nSrjNHK6slw', 'دليلك للانجليزي', true) +
-    site('القناة', 'https://www.youtube.com/@dalilk4english', 'قناة دليلك للانجليزي') + '</div></section>' +
-    '<section class="card"><h4 class="group">Easy English · فيديو كل أسبوع</h4>' + WEEKS.map(w =>
-      '<a class="linkrow" href="' + w.easy + '" data-src="' + ytSrc(w.easy) + '" data-ext="' + ytWatch(w.easy) + '" data-title="Easy English · أسبوع ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b>فيديو الأسبوع ' + ar(w.w) + '</b></span><span class="chev">‹</span></a>').join('') + '</section>' +
-    '<section class="card"><h4 class="group">ياسمين خالد</h4>' + yasmin.map(([t, d, u]) =>
+  return grammarVideosHTML() + '<section class="card"><h4 class="group">Dalilk English</h4>' +
+    '<p class="sub">100 hours, 30 minutes a day from the same video. Each week has its start time in the Plan tab.</p>' +
+    '<div class="links">' + vid('Video', 'https://www.youtube.com/watch?v=nSrjNHK6slw', 'Dalilk English', true) +
+    site('Channel', 'https://www.youtube.com/@dalilk4english', 'Dalilk English channel') + '</div></section>' +
+    '<section class="card"><h4 class="group">Easy English · one video a week</h4>' + WEEKS.map(w =>
+      '<a class="linkrow" href="' + w.easy + '" data-src="' + ytSrc(w.easy) + '" data-ext="' + ytWatch(w.easy) + '" data-title="Easy English · week ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b>Week ' + ar(w.w) + ' video</b></span><span class="chev">‹</span></a>').join('') + '</section>' +
+    '<section class="card"><h4 class="group">Yasmin Khalid</h4>' + yasmin.map(([t, d, u]) =>
       '<a class="linkrow" href="' + u + '" data-src="' + ytSrc(u) + '" data-ext="' + ytWatch(u) + '" data-title="' + t + '"><span class="body"><b>' + t + '</b><span class="note">' + d + '</span></span><span class="chev">‹</span></a>').join('') + '</section>';
 }
 function siteHTML() {
   const sites = [
-    ['ELLLO', 'استماع · درس الأسبوع + كويز', 'https://www.elllo.org/english/grammar/index-level1.htm'],
-    ['ESL Discussions', 'أسئلة كلام لكل موضوع', 'https://esldiscussions.com'],
-    ['iStoria', 'قصة قصيرة · الكلمة في سياق', 'https://istoria.app'],
-    ['QuillBot', 'تصحيح الجمل قبل ما تقوليها', 'https://quillbot.com/grammar-check'],
-    ['YouGlish', 'الكلمة في مئات الفيديوهات', 'https://youglish.com'],
-    ['Easy English', 'فيديو الشادوينج', 'https://www.youtube.com/@easyenglish551'],
-    ['ياسمين خالد', 'الطريقة والخطط', 'https://www.youtube.com/@yassminkhalid']
+    ['ELLLO', 'Listening · weekly lesson + quiz', 'https://www.elllo.org/english/grammar/index-level1.htm'],
+    ['ESL Discussions', 'Speaking questions by topic', 'https://esldiscussions.com'],
+    ['iStoria', 'Short story · word in context', 'https://istoria.app'],
+    ['QuillBot', 'Check sentences before you say them', 'https://quillbot.com/grammar-check'],
+    ['YouGlish', 'The word in hundreds of videos', 'https://youglish.com'],
+    ['Easy English', 'Shadowing video', 'https://www.youtube.com/@easyenglish551'],
+    ['Yasmin Khalid', 'Method and plans', 'https://www.youtube.com/@yassminkhalid']
   ];
-  return '<section class="card"><h4 class="group">مواقع التمرين</h4>' + sites.map(([n, w, u]) => {
+  return '<section class="card"><h4 class="group">Practice sites</h4>' + sites.map(([n, w, u]) => {
     const blocked = Object.keys(BLOCKED).some(d => u.indexOf(d) > -1);
     return '<a class="linkrow" href="' + u + '" data-src="' + u + '" data-ext="' + u + '" data-title="' + n + '"' + (blocked ? ' data-blocked="1"' : '') + '><span class="body"><b class="latin">' + n + '</b><span class="note">' + w + '</span></span><span class="chev">‹</span></a>';
   }).join('') + '</section>';
 }
 function podcastHTML() {
   const shows = [
-    ['BBC 6 Minute English', 'A2 – B1', '٦ دقايق', 'حلقة قصيرة كل أسبوع، اتنين بيتكلموا عن موضوع واحد بلغة واضحة وسريعة شوية. أحسن حاجة تبدأي بيها.',
+    ['BBC 6 Minute English', 'A2 – B1', '6 min', 'A short episode every week: two people talk about one topic in clear, fairly quick English. The best place to start.',
      'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],
-    ['VOA Learning English', 'A1 – B1', '٥ – ١٥ دقيقة', 'كلام بطيء وواضح جدًا، والنص مكتوب جنب الصوت. مناسبة لأول ٣ شهور.',
+    ['VOA Learning English', 'A1 – B1', '5 – 15 min', 'Slow, very clear speech, with the text next to the audio. Good for the first 3 months.',
      'https://learningenglish.voanews.com/podcasts'],
-    ['ESL Pod', 'A2 – B2', '١٥ – ٢٠ دقيقة', 'الدكتور جيف بيشرح الكلام العامي كلمة كلمة، وبعدها بيعيد المحادثة بسرعة طبيعية.',
+    ['ESL Pod', 'A2 – B2', '15 – 20 min', 'Dr Jeff explains everyday English word by word, then repeats the conversation at natural speed.',
      'https://eslpod.com/'],
-    ['Culips', 'B1 – B2', '١٥ – ٢٥ دقيقة', 'محادثات طبيعية بين متحدثين أصليين، ومعاها شرح للتعبيرات. للمرحلة الوسطانية.',
+    ['Culips', 'B1 – B2', '15 – 25 min', 'Natural talk between native speakers, with notes on the expressions. For the middle stage.',
      'https://www.culips.com/'],
-    ['All Ears English', 'B1 – C1', '١٥ – ٢٠ دقيقة', 'اتنين أمريكان بيتكلموا بسرعة طبيعية عن الحياة اليومية. للمرحلة الأخيرة قبل C1.',
+    ['All Ears English', 'B1 – C1', '15 – 20 min', 'Two Americans talk at natural speed about daily life. For the last stage before C1.',
      'https://www.allearsenglish.com/']
   ];
   const rows = shows.map(([n, lv, dur, why, u]) =>
@@ -688,90 +700,90 @@ function podcastHTML() {
     '<span class="body"><b class="latin">' + n + '</b><span class="note">' + lv + ' · ' + dur + '</span>' +
     '<span class="note">' + why + '</span></span><span class="chev">‹</span></a>').join('');
   const phases = [
-    ['أسابيع ١ – ١٦', 'VOA + 6 Minute English', 'حلقة واحدة في اليوم، ١٠ دقايق، مرة من غير نص ومرة بالنص.'],
-    ['أسابيع ١٧ – ٣٤', '6 Minute English + ESL Pod', 'حلقة 6 Minute English كل يوم، وحلقة ESL Pod مرة في الأسبوع بتركيز كامل.'],
-    ['أسابيع ٣٥ – ٥٢', 'Culips + All Ears English', 'حلقة كل يوم بالسرعة الطبيعية، ومعاها تسجيل صوتي ليكي بتلخيص اللي سمعتيه.']
+    ['Weeks 1 – 16', 'VOA + 6 Minute English', 'One episode a day, 10 minutes: once without the text, once with it.'],
+    ['Weeks 17 – 34', '6 Minute English + ESL Pod', 'One 6 Minute English episode every day, and one ESL Pod episode a week with full focus.'],
+    ['Weeks 35 – 52', 'Culips + All Ears English', 'One episode a day at natural speed, plus a short recording of you summarising what you heard.']
   ];
-  return '<section class="card hero"><h3>البودكاست · اسمعي كل يوم</h3>' +
-    '<p class="sub">السمع هو أسرع حاجة تفتح الودن. الهدف: ١٠ دقايق كل يوم، مش أكتر، بس كل يوم.</p>' +
-    '<p class="note">الطريقة: اسمعي الحلقة مرة كاملة من غير ما توقفي · اسمعيها تاني وانتي بتقرأي النص لو موجود · بعدها قولي ٣ جمل بصوت عالي عن اللي فهمتيه.</p></section>' +
-    '<section class="card"><h4 class="group">البرامج · بالترتيب من الأسهل</h4>' + rows + '</section>' +
-    '<section class="card"><h4 class="group">إمتى تسمعي إيه</h4>' +
+  return '<section class="card hero"><h3>Podcast · listen every day</h3>' +
+    '<p class="sub">Listening opens your ear faster than anything. The goal: 10 minutes a day, no more, but every day.</p>' +
+    '<p class="note">How: listen once all the way through without stopping · listen again while you read the text if there is one · then say 3 sentences out loud about what you understood.</p></section>' +
+    '<section class="card"><h4 class="group">Shows · easiest first</h4>' + rows + '</section>' +
+    '<section class="card"><h4 class="group">What to listen to when</h4>' +
     phases.map(([w, s2, d]) => '<div class="exam"><span>' + w + '</span><span class="d latin">' + s2 + '</span></div>' +
       '<p class="note">' + d + '</p>').join('') + '</section>' +
-    '<section class="card"><h4 class="group">لو مش لاقية وقت</h4>' +
-    '<p class="sub">١٠ دقايق في المواصلات أو وانتي بتعملي شغل البيت بتحسب. الأهم إنها كل يوم، مش ساعة مرة في الأسبوع.</p></section>';
+    '<section class="card"><h4 class="group">If you have no time</h4>' +
+    '<p class="sub">10 minutes on the bus or while doing housework counts. What matters is every day, not one hour a week.</p></section>';
 }
 function bookHTML() {
-  return '<section class="card"><h4 class="group">كتاب القواعد · ١٦ وحدة</h4>' +
-    '<p class="sub">كل وحدة صفحة كاملة: قواعد وفيديو، كلمات، درس ومحادثة، مهارات، فونتكس، وامتحان في الآخر.</p>' +
+  return '<section class="card"><h4 class="group">Grammar book · 16 units</h4>' +
+    '<p class="sub">Each unit is a full page: grammar and video, words, lesson and conversation, skills, phonics, and a short test at the end.</p>' +
     WEEKS.map(w => unitRow(w.w, '<span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b><span class="note">' + w.unit.ar + '</span></span>')).join('') + '</section>' +
-    '<section class="card"><h4 class="group">كتاب الكلمات · ٨٠ يوم</h4>' +
-    '<p class="sub">٢٠ كلمة كل يوم، منها ٧ لـ ٩ جديدة. كلمات النهاردة بتظهر في تبويب النهاردة.</p>' +
+    '<section class="card"><h4 class="group">Word book · 80 days</h4>' +
+    '<p class="sub">20 words a day, 7 to 9 of them new. Today\'s words show in the Today tab.</p>' +
     '<ul class="rows">' + DAYS.map(d => '<li><span class="num">' + ar(d.d) + '</span><span class="body"><b>' + d.topic + '</b>' +
-      '<span class="note">' + ar(d.words.length) + ' كلمة · أسبوع ' + ar(d.week) + '</span></span></li>').join('') + '</ul></section>';
+      '<span class="note">' + ar(d.words.length) + ' words · week ' + ar(d.week) + '</span></span></li>').join('') + '</ul></section>';
 }
 function examHTML() {
-  const exams = [['تاريخ مصري قديم', 'السبت ٢٦ ديسمبر'], ['آثار وحضارة فرعونية', 'الاثنين ٢٨ ديسمبر'], ['Computer Science', 'الأربعاء ٣٠ ديسمبر'],
-    ['مبادئ الترميم العضوي', 'السبت ٢ يناير'], ['اللغة العربية', 'الاثنين ٤ يناير'], ['الحضارة اليونانية والرومانية', 'السبت ٩ يناير']];
-  return '<section class="card"><h4 class="group">امتحاناتك</h4>' + exams.map(([n, d]) =>
+  const exams = [['Ancient Egyptian History', 'Sat 26 Dec'], ['Pharaonic Art and Civilisation', 'Mon 28 Dec'], ['Computer Science', 'Wed 30 Dec'],
+    ['Principles of Organic Conservation', 'Sat 2 Jan'], ['Arabic Language', 'Mon 4 Jan'], ['Greek and Roman Civilisation', 'Sat 9 Jan']];
+  return '<section class="card"><h4 class="group">Your exams</h4>' + exams.map(([n, d]) =>
     '<div class="exam"><span>' + n + '</span><span class="d">' + d + '</span></div>').join('') + '</section>' +
-    '<section class="card"><h4 class="group">امتحان المستوى</h4>' +
-    '<p class="sub">قبل ١٠ يناير: امتحان تحديد المستوى، ٤٠ سؤال في حوالي ٢٠ دقيقة، وسجلي النتيجة على ورقة لوحدها.</p>' +
-    '<p class="sub">آخر أسبوع، من ٢٥ أبريل لـ ١ مايو: أعيدي نفس الامتحان وقارني.</p></section>' +
-    '<section class="card"><h4 class="group">كل ٤ أسابيع</h4>' +
-    '<p class="sub">٢٠ كلمة من الأربع أسابيع، اكتبي معنى كل واحدة وجملة من غير ما تبصي، وسجلي ٣ دقايق كلام متواصل.</p></section>';
+    '<section class="card"><h4 class="group">Level test</h4>' +
+    '<p class="sub">Before 10 January: a placement test, 40 questions in about 20 minutes. Write the score on its own sheet.</p>' +
+    '<p class="sub">In the last week, 25 April to 1 May: take the same test again and compare.</p></section>' +
+    '<section class="card"><h4 class="group">Every 4 weeks</h4>' +
+    '<p class="sub">20 words from the four weeks: write the meaning and one sentence for each without looking, then record 3 minutes of talking.</p></section>';
 }
 
 document.getElementById('s-today').innerHTML = todayHTML();
 document.getElementById('s-plan').innerHTML = planHTML();
-document.getElementById('s-video').innerHTML = videoHTML() + '<section class="card">' + pLine('الفيديوهات · ' + ar(Math.min(16, seenCount('seen:yt:'))) + ' من ' + ar(16), Math.round(Math.min(16, seenCount('seen:yt:')) / 16 * 100)) + '</section>';
+document.getElementById('s-video').innerHTML = videoHTML() + '<section class="card">' + pLine('Videos · ' + ar(Math.min(16, seenCount('seen:yt:'))) + ' of ' + ar(16), Math.round(Math.min(16, seenCount('seen:yt:')) / 16 * 100)) + '</section>';
 
 const YW = __YW__;
-const DN = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','السبت'];
-const MON2 = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON2 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function dLabel(iso){const d=new Date(iso+'T12:00:00');return ar(d.getDate())+' '+MON2[d.getMonth()];}
 function yearHTML(){
   const rows = YW.map(w => {
-    const badge = w.phase === 1 ? 'مرحلة ١' : 'مرحلة ٢';
-    const sub = w.phase === 1 ? (w.unit || 'مراجعة') : (w.group + ' · B1→C1');
-    const T_WORD = ['دليلك للانجليزي · ٣٠ د','شادوينج · ٤٥ د','الكلمة بقصة · ٣٠ د','سكريبت وتصحيح · ٣٠ د','أسئلة بصوت عالي · ١٥ د'];
-    const T_REV  = ['مراجعة كلمات الأسبوع · ٢٠ د','القاعدة · ٢٠ د','شادوينج · ٣٠ د','كلام بصوت عالي · ١٥ د','تسجيلك · ١٠ د'];
-    const T_P2   = ['قواعد','كلمات','درس ومحادثة','مهارات','كلام بصوت عالي ٥ دقايق'];
+    const badge = w.phase === 1 ? 'Phase 1' : 'Phase 2';
+    const sub = w.phase === 1 ? (w.unit || 'Review') : (w.group + ' · B1→C1');
+    const T_WORD = ['Dalilk · 30m','Shadowing · 45m','Word in a story · 30m','Script and check · 30m','Questions out loud · 15m'];
+    const T_REV  = ['Week word review · 20m','Grammar · 20m','Shadowing · 30m','Speaking out loud · 15m','Your recording · 10m'];
+    const T_P2   = ['Grammar','Words','Lesson and conversation','Skills','Speaking out loud 5 min'];
     const days = w.days.map(dd => {
-      if (dd.rest) return '<li class="day rest"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">راحة · مفيش مهام</span></div></li>';
+      if (dd.rest) return '<li class="day rest"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">Rest · no tasks</span></div></li>';
       const tasks = w.phase === 1 ? (dd.review ? T_REV : T_WORD) : T_P2;
       const chips = tasks.map(t => '<span class="chip">' + t + '</span>').join('');
       if (w.phase === 1) {
-        return '<li class="day"><a href="?d=' + dd.date + '"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'مراجعة الأسبوع' : 'مهام اليوم') + '</span><span class="chev">‹</span></div><div class="dtasks">' + chips + '</div></a></li>';
+        return '<li class="day"><a href="?d=' + dd.date + '"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'Week review' : 'Today\'s tasks') + '</span><span class="chev">‹</span></div><div class="dtasks">' + chips + '</div></a></li>';
       }
-      return '<li class="day"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'مراجعة الأسبوع' : 'مهام اليوم') + '</span></div><div class="dtasks">' + chips + '</div></li>';
+      return '<li class="day"><div class="dhead"><span class="dn">' + dd.name + '</span><span class="dd">' + dLabel(dd.date) + '</span><span class="dt">' + (dd.review ? 'Week review' : 'Today\'s tasks') + '</span></div><div class="dtasks">' + chips + '</div></li>';
     }).join('');
     return '<details class="wk"><summary><span class="wn">' + ar(w.n) + '</span>' +
-      '<span class="wmain"><b class="latin">' + (w.phase === 1 ? (w.unit || 'Review') : (w.group || 'Review')) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + (w.phase === 1 ? 'مرحلة ١' : 'مرحلة ٢') + '</span></span>' +
+      '<span class="wmain"><b class="latin">' + (w.phase === 1 ? (w.unit || 'Review') : (w.group || 'Review')) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + (w.phase === 1 ? 'Phase 1' : 'Phase 2') + '</span></span>' +
       '<span class="wbadge p' + w.phase + '">' + badge + '</span></summary>' +
-      '<ul class="days">' + days + '<li class="day exam"><span class="dn">امتحان</span><span class="dd">آخر الأسبوع</span><span class="dt">امتحان قصير على الأسبوع</span></li></ul></details>';
+      '<ul class="days">' + days + '<li class="day exam"><span class="dn">Exam</span><span class="dd">End of week</span><span class="dt">Short test on the week</span></li></ul></details>';
   }).join('');
-  return '<section class="card hero"><h3>السنة · ٥٢ أسبوع</h3>' +
-    '<p>كل أسبوع ٦ أيام شغل والجمعة راحة. افتحي أي أسبوع تشوفي أيامه ومهام كل يوم، وفي آخر كل أسبوع امتحان قصير.</p>' +
-    '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>المرحلة ١ · من A1 لـ B1</b><span class="yr-meta">١٠ يناير → ١ مايو ٢٠٢٧ · ١٦ أسبوع · تفصيل يوم بيوم</span><span class="yr-now">انتي هنا</span></div>' +
-    '<div class="yr-row"><span class="yr-dot"></span><b>المرحلة ٢ · من B1 لـ C1</b><span class="yr-meta">مايو ٢٠٢٧ → يناير ٢٠٢٨ · ٣٦ أسبوع · أسبوع بأسبوع</span></div></div></section>' +
-    '<section class="card"><h4 class="group">المرحلة ٢ · أربع مجموعات</h4>' +
-    [['مجموعة ١', 'B1+', '٩ أسابيع', 'قواعد الباقية، كلام بصوت عالي كل يوم، ومهمة كلام واحدة في الأسبوع.'],
-     ['مجموعة ٢', 'B2', '٩ أسابيع', 'قراءة أطول وكتابة، ومحادثة أسبوعية ١٥ دقيقة مع شريك كلام.'],
-     ['مجموعة ٣', 'B2+', '٩ أسابيع', 'سمع بسرعة طبيعية، مناقشات، وتصحيح نطق بالتركيز على الفونتكس الصعب.'],
-     ['مجموعة ٤', 'C1', '٩ أسابيع', 'التركيز على الكلام والسمع: محادثة مرتين في الأسبوع، عرض قصير، وتسجيل صوتي أسبوعي.']]
+  return '<section class="card hero"><h3>Year · 52 weeks</h3>' +
+    '<p>Six working days a week, Friday off. Open any week to see its days and each day\'s tasks; every week ends with a short test.</p>' +
+    '<div class="yr"><div class="yr-row"><span class="yr-dot on"></span><b>Phase 1 · A1 to B1</b><span class="yr-meta">10 Jan → 1 May 2027 · 16 weeks · day by day</span><span class="yr-now">you are here</span></div>' +
+    '<div class="yr-row"><span class="yr-dot"></span><b>Phase 2 · B1 to C1</b><span class="yr-meta">May 2027 → Jan 2028 · 36 weeks · week by week</span></div></div></section>' +
+    '<section class="card"><h4 class="group">Phase 2 · four groups</h4>' +
+    [['Group 1', 'B1+', '9 weeks', 'The rest of the grammar, speaking out loud every day, and one speaking task a week.'],
+     ['Group 2', 'B2', '9 weeks', 'Longer reading and writing, plus a 15-minute conversation with a speaking partner each week.'],
+     ['Group 3', 'B2+', '9 weeks', 'Natural-speed listening, discussion, and pronunciation work on the hard phonics.'],
+     ['Group 4', 'C1', '9 weeks', 'Focus on speaking and listening: two conversations a week, a short presentation, and a weekly recording.']]
       .map(([g, lv, wks, d]) => '<div class="exam"><span>' + g + ' <b class="latin">' + lv + '</b></span><span class="d">' + wks + '</span></div><p class="note">' + d + '</p>').join('') +
-    '<p class="note">في آخر مجموعة، ومعاكم كلام كفاية، أحسن خطوة تبقى محادثة أسبوعية مع مدرّس أونلاين أو شريك كلام من برّه — دي أسرع طريقة توصلي C1 بجد.</p></section>' +
-    '<section class="card"><h4 class="group">الأسابيع</h4>' + rows + '</section>';
+    '<p class="note">In the last group, once you have enough speaking, the best next step is a weekly conversation with an online teacher or a speaking partner from outside. That is the fastest way to really reach C1.</p></section>' +
+    '<section class="card"><h4 class="group">Weeks</h4>' + rows + '</section>';
 }
-document.getElementById('s-year').innerHTML = yearHTML() + '<section class="card">' + pLine('الأسابيع · ' + ar(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1))) + ' من ' + ar(52), Math.round(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1)) / 52 * 100)) + '</section>';
+document.getElementById('s-year').innerHTML = yearHTML() + '<section class="card">' + pLine('Weeks · ' + ar(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1))) + ' of ' + ar(52), Math.round(Math.max(1, Math.min(52, Math.floor((now - START) / (7 * 86400000)) + 1)) / 52 * 100)) + '</section>';
 
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-document.getElementById('s-site').innerHTML = siteHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
-document.getElementById('s-pod').innerHTML = podcastHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
-document.getElementById('s-book').innerHTML = bookHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
-document.getElementById('s-exam').innerHTML = examHTML() + '<section class="card">' + pLine('السنة كلها', yearPct()) + '</section>';
+document.getElementById('s-site').innerHTML = siteHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
+document.getElementById('s-pod').innerHTML = podcastHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
+document.getElementById('s-book').innerHTML = bookHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
+document.getElementById('s-exam').innerHTML = examHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
 show(new URLSearchParams(location.search).get('s') || 'today');
 
 const q = document.getElementById('ygq'), go = document.getElementById('yggo');

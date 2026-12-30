@@ -299,7 +299,7 @@ const site = (label, url, title, solid) => {
   const blocked = Object.keys(BLOCKED).some(d => url.indexOf(d) > -1);
   return vbtn(label, { src: url, ext: url, title: title || label, solid: solid, blocked: blocked });
 };
-const READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 const unitHref = n => READY.indexOf(n) > -1 ? 'weeks/w' + n + '/index.html' : '';
 const unit = (n, label, solid) => unitHref(n)
   ? vbtn(label, { src: unitHref(n), ext: unitHref(n), title: 'الوحدة ' + ar(n), solid: solid })

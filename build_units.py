@@ -33,6 +33,17 @@ function show(id){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
 show(new URLSearchParams(location.search).get('p')||'grammar');
+document.addEventListener('click', function(e){
+  var f = e.target.closest ? e.target.closest('.vfacade') : null;
+  if(!f) return;
+  var id = f.getAttribute('data-vid'), t = f.getAttribute('data-title')||'';
+  var d = document.createElement('div'); d.className = 'vframe';
+  d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>';
+  f.parentNode.replaceChild(d, f);
+});
+document.addEventListener('keydown', function(e){
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('vfacade')){ e.preventDefault(); e.target.click(); }
+});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
 function openView(d){
@@ -154,17 +165,21 @@ def render(u, n):
     g = [x for x in VPLAN['grammar'] if x['w'] == n][0]
 
     # ---- grammar ----
-    tbl = ''.join('<tr><td class="latin">%s</td><td class="latin">%s</td><td class="latin">%s</td></tr>' % (a, b, c)
-                  for a, b, c in u['table'])
+    def _row(r):
+        return '<tr>' + ''.join('<td class="latin">%s</td>' % x for x in r) + '</tr>'
+    tbl = ''.join(_row(r) for r in u['table'])
+    EXTRA_TH = '<th class="latin">الشكل التاني</th>' if any(len(r) > 3 for r in u['table']) else ''
     rules = ''.join('<div class="rule">%s</div>' % r for r in u['rules'])
     notes = ''.join('<p class="note">%s</p>' % r for r in u.get('notes', []))
     video = ''
     if g['id']:
         video = ('<div class="card"><h3>فيديو القاعدة</h3>'
                  '<p class="note">المستوى: %s · %s</p>'
-                 '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0&playsinline=1" title="%s" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>'
+                 '<div class="vfacade" data-vid="%s" data-title="%s" role="button" tabindex="0" aria-label="تشغيل الفيديو">'
+                 '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" loading="lazy">'
+                 '<span class="vplay">▶</span></div>'
                  '<p class="note" style="margin-top:8px">%s · %s · engVid</p></div>'
-                 % (g['level'], g['why'], g['id'], esc(g['title']), esc(g['title']), g.get('teacher','Rebecca')))
+                 % (g['level'], g['why'], g['id'], esc(g['title']), g['id'], esc(g['title']), esc(g['title']), g.get('teacher','Rebecca')))
     else:
         video = ('<div class="card"><h3>فيديو القاعدة</h3><p class="note">مفيش فيديو من Rebecca للقاعدة دي.</p></div>')
 
@@ -178,7 +193,7 @@ def render(u, n):
   %s
   <div class="card">
     <h3>التصريف</h3>
-    <table><tr><th>الضمير</th><th class="latin">الشكل</th><th>مثال</th></tr>%s</table>
+    <table><tr><th>الحالة</th><th class="latin">الشكل</th>{EXTRA_TH}<th>مثال</th></tr>%s</table>
     %s
     %s
   </div>
@@ -204,6 +219,7 @@ def render(u, n):
         ''.join(fill_item(i + 1, *x) for i, x in enumerate(u['ex2'])),
         ''.join(mcq_item('g%d' % (k + 1), '<b>%s</b>' % ar(k + 1), opts, c)
                 for k, (opts, c) in enumerate(u['ex3'])))
+    grammar = grammar.replace('{EXTRA_TH}', EXTRA_TH)
 
     # ---- words ----
     out = []
@@ -292,8 +308,9 @@ def render(u, n):
         pairs = ''.join('<span>%s</span>' % esc(x) for x in p.get('pairs', []))
         vid = ''
         if p.get('vid'):
-            vid = ('<div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0&playsinline=1" '
-                   'title="%s" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div>' % (p['vid'], esc(p['ip'])))
+            vid = ('<div class="vfacade" style="margin-top:10px" data-vid="%s" data-title="%s" role="button" tabindex="0" aria-label="تشغيل الفيديو">'
+                   '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" loading="lazy">'
+                   '<span class="vplay">▶</span></div>' % (p['vid'], esc(p['ip']), p['vid'], esc(p['ip'])))
         ph.append('<div class="card"><h3>%s · الصوت <span class="latin">%s</span></h3><p>%s</p>'
                   '<div class="snd"><span class="ip">%s</span><span class="ex">%s</span></div>'
                   '<div class="btnrow">%s</div>%s%s</div>'

@@ -345,7 +345,7 @@ function todayHTML() {
     '<li><span class="num">٢</span><span class="body"><span class="bt">القاعدة<span class="time">٢٠ دقيقة</span></span>' +
       '<span class="links">' + unit(u.n, 'الوحدة ' + ar(u.n) + ' التفاعلية') + '</span></span></li>' +
     '<li><span class="num">٣</span><span class="body"><span class="bt">الشادوينج<span class="time">٣٠ دقيقة</span></span>' +
-      '<span class="links">' + vid('Easy English', wk.easy, 'فيديو الشادوينج') + vid('ELLLO', wk.elllo, 'ELLLO') + '</span></span></li>' +
+      '<span class="links">' + vid('Easy English', wk.easy, 'فيديو الشادوينج') + site('ELLLO', wk.elllo, 'ELLLO') + '</span></span></li>' +
     '<li><span class="num">٤</span><span class="body"><span class="bt">الكلام بصوت عالي<span class="time">١٥ دقيقة</span></span>' +
       '<span class="links">' + site('أسئلة · ' + cap(wk.eslTopic), wk.esl, 'أسئلة · ' + cap(wk.eslTopic)) + '</span></span></li>' +
     '<li><span class="num">٥</span><span class="body"><span class="bt">تسجيلك<span class="time">١٠ دقايق</span></span>' +
@@ -355,7 +355,7 @@ function todayHTML() {
     '<li><span class="num">١</span><span class="body"><span class="bt">دليلك للانجليزي<span class="time">٣٠ دقيقة</span></span>' +
       '<span class="links">' + vid('افتحي من الدقيقة اللي وقفتي عندها', wk.dalilk, 'دليلك للانجليزي', true) + '</span></span></li>' +
     '<li><span class="num">٢</span><span class="body"><span class="bt">الشادوينج<span class="time">٤٥ دقيقة</span></span>' +
-      '<span class="links">' + vid('Easy English', wk.easy, 'Easy English') + vid('ELLLO', wk.elllo, 'ELLLO') + '</span>' +
+      '<span class="links">' + vid('Easy English', wk.easy, 'Easy English') + site('ELLLO', wk.elllo, 'ELLLO') + '</span>' +
       '<span class="note">٥ دقايق راجعي أصعب جزء.</span></span></li>' +
     '<li><span class="num">٣</span><span class="body"><span class="bt">الكلمة بقصة<span class="time">٣٠ دقيقة</span></span>' +
       '<span class="links">' + site('iStoria · قصة A1', 'https://istoria.app', 'iStoria') + '</span>' +
@@ -391,7 +391,7 @@ function planHTML() {
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
     '<span class="note">' + w.unit.ar + '</span>' +
     '<span class="links">' + unit(w.w, 'الوحدة') + vid('دليلك', w.dalilk, 'دليلك · أسبوع ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · أسبوع ' + ar(w.w)) +
-    vid('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul></section>';
+    site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('') + '</ul></section>';
 }
 function videoHTML() {
   const yasmin = [

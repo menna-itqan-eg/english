@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E4">
+<title>الوحدة ٨ · إنجليزي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF4E4'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='34' font-weight='bold' fill='%23B58B34' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF4E4; --paper:#FFFDF8; --line:#EBDFC2; --line-soft:#F2E9D4;
+  --gold:#B58B34; --gold-deep:#8C6820; --gold-wash:#F5E9CC;
+  --ink:#2E2618; --ink-2:#5C5140; --muted:#867654;
+  --ok:#3E7A4E; --ok-wash:#E8F1E6; --no:#9C3A2E; --no-wash:#F8E7E3;
+  --r:16px; --shadow:0 1px 2px rgba(70,52,12,.05), 0 6px 20px -14px rgba(70,52,12,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"El Messiri","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.latin{font-family:"Inter","El Messiri",system-ui,sans-serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,228,.95);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:12px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{font-size:12.5px;color:var(--muted)}
+.brand{font-size:19px;font-weight:700;margin:0}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+nav{display:flex;gap:5px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 11px;
+  border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.screen{display:none;padding-top:16px}
+.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16.5px;font-weight:700}
+.card h4{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--gold-deep)}
+.card p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.hero{background:linear-gradient(180deg,#FFFDF8,#FCF6E8)}
+.unit-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold-deep);
+  background:var(--gold-wash);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+h2.big{margin:0 0 4px;font-size:21px;font-weight:700;line-height:1.4}
+h2.big .latin{display:block;font-size:16px;font-weight:600;color:var(--gold-deep);margin-top:2px}
+ul{margin:0;padding:0;list-style:none}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.latin,th.latin{text-align:left;direction:ltr}
+.rule{background:var(--gold-wash);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.rule b{color:var(--gold-deep)}
+.note{font-size:13px;color:var(--muted)}
+.ex li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.ex li:last-child{border-bottom:0}
+.ex .n{color:var(--muted);font-size:12px;min-width:16px}
+.ex .sen{direction:ltr;text-align:left;flex:1}
+input.fill{font:inherit;font-family:"Inter",system-ui,sans-serif;font-size:14px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;padding:5px 9px;min-width:74px;
+  text-align:center;color:var(--ink)}
+input.fill:focus{outline:2px solid var(--gold-wash);border-color:var(--gold)}
+input.fill.ok{border-color:var(--ok);background:var(--ok-wash)}
+input.fill.no{border-color:var(--no);background:var(--no-wash)}
+.btn{font:inherit;font-size:13px;font-weight:600;border-radius:10px;padding:8px 16px;cursor:pointer;
+  border:1px solid var(--gold);background:#fff;color:var(--gold-deep)}
+.btn.solid{background:var(--gold);color:#fff}
+.btnrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fb{font-size:13px;color:var(--muted)}
+.fb.good{color:var(--ok);font-weight:600}
+.fb.bad{color:var(--no);font-weight:600}
+details.daybox{padding:0;overflow:hidden}
+details.daybox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px}
+details.daybox>summary::-webkit-details-marker{display:none}
+.dnum{width:26px;height:26px;border-radius:8px;background:var(--gold-wash);color:var(--gold-deep);
+  font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.dname{flex:1;font-weight:600;font-size:14.5px}
+.dname small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.dcount{font-size:11.5px;color:var(--muted)}
+.wlist{padding:0 16px 12px}
+.wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0}
+.wmain{flex:1;min-width:0}
+.wmain b{display:block;font-size:14.5px;font-weight:600}
+.wsent{display:block;font-size:13px;color:var(--ink-2);direction:ltr;text-align:left}
+.wgloss{display:block;font-size:12.5px;color:var(--muted)}
+.mini{font:inherit;font-size:11.5px;font-weight:600;color:var(--gold-deep);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;flex:0 0 auto}
+.mini.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.text-en{direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14.5px;
+  line-height:1.85;color:var(--ink);background:#fff;border:1px solid var(--line-soft);
+  border-radius:12px;padding:14px;margin:8px 0}
+.text-en p{margin:0 0 10px;color:var(--ink);font-size:14.5px}
+.text-en p:last-child{margin:0}
+.dlg{display:grid;gap:6px;margin:8px 0}
+.dlg .line{display:flex;gap:8px;direction:ltr;text-align:left;font-family:"Inter",system-ui,sans-serif;font-size:14px}
+.dlg .who{flex:0 0 auto;font-weight:600;color:var(--gold-deep);min-width:22px}
+.mcq{display:grid;gap:7px;margin:6px 0 0}
+.mcq label{display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.mcq label.ok{border-color:var(--ok);background:var(--ok-wash)}
+.mcq label.no{border-color:var(--no);background:var(--no-wash)}
+.skills .card h3{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;color:#fff;background:var(--gold);border-radius:999px;padding:2px 8px}
+.checklist li{font-size:14px;color:var(--ink-2);padding:5px 0 5px 0;border-bottom:1px solid var(--line-soft)}
+.checklist li:last-child{border-bottom:0}
+.snd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.snd:last-child{border-bottom:0}
+.snd .ip{font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--gold-deep);min-width:44px}
+.snd .ex{flex:1;font-size:13.5px;color:var(--ink-2);direction:ltr;text-align:left}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pair span{font-family:"Inter",system-ui,sans-serif;font-size:13px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px}
+/* viewer */
+#view{position:fixed;inset:0;z-index:60;background:var(--cream);display:none}
+#view.on{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.v-close{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:34px;height:34px;cursor:pointer;color:var(--ink-2)}
+.v-title{flex:1;font-size:13.5px;font-weight:600;text-align:center;direction:ltr}
+.v-ext{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+.v-body{flex:1;position:relative;background:#fff}
+.v-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 0}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-fallback{display:none;padding:40px 24px;text-align:center}
+.v-fallback .big{font-size:26px;color:var(--gold);margin-bottom:10px}
+.v-fb-text{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+</style>
+</head>
+<body>
+<div id="view" aria-hidden="true">
+  <div class="v-bar">
+    <button type="button" class="v-close" id="vclose" aria-label="قفل">✕</button>
+    <div class="v-title"></div>
+    <a class="v-ext" target="_blank" rel="noopener" href="#">فتح في تاب</a>
+  </div>
+  <div class="v-body">
+    <iframe title="المحتوى" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+    <div class="v-fallback"><div class="big">↗</div><p class="v-fb-text">الموقع ده مش بيسمح إنه يفتح جوه صفحة تانية. دوسي تحت عشان يفتح في تاب لوحده.</p><a class="btn solid v-fb-btn" target="_blank" rel="noopener" href="#">افتحي في تاب</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/english/">‹ الموقع</a>
+      <h1 class="brand">الوحدة ٨<small class="latin">Possession: my, mine, &#x27;s</small></h1>
+    </div>
+    <nav>
+      <button type="button" data-s="grammar" class="on">القواعد</button>
+      <button type="button" data-s="words">كلمات</button>
+      <button type="button" data-s="lesson">درس ومحادثة</button>
+      <button type="button" data-s="skills">مهارات</button>
+      <button type="button" data-s="phonics">فونتكس</button>
+      <button type="button" data-s="exam">امتحان الوحدة</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="screen on" id="s-grammar">
+  <div class="card hero">
+    <span class="unit-tag">الوحدة ٨ · أسبوع ٨</span>
+    <h2 class="big">الملكية<span class="latin">Possession: my, mine, &#x27;s</span></h2>
+    <p>بنقول الحاجة بتاعة مين بثلاث طرق: my book · it is mine · Menna's book.</p>
+  </div>
+  <div class="card"><h3>فيديو القاعدة</h3><p class="note">المستوى: Level 2 · الفرق بين صفة الملكية وضميرها، وهو نفس لبس الوحدة.</p><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/ZyhKi0pRwEw?rel=0&playsinline=1" title="“MY” or “MINE”? “YOUR” or “YOURS”? Possessive Pronouns &amp; Adjectives" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div><p class="note" style="margin-top:8px">“MY” or “MINE”? “YOUR” or “YOURS”? Possessive Pronouns &amp; Adjectives · Rebecca · engVid</p></div>
+  <div class="card">
+    <h3>التصريف</h3>
+    <table><tr><th>الضمير</th><th class="latin">الشكل</th><th>مثال</th></tr><tr><td class="latin">my / your / his / her</td><td class="latin">مع الاسم</td><td class="latin">my book, her car</td></tr><tr><td class="latin">mine / yours / his / hers</td><td class="latin">لوحده</td><td class="latin">It is mine.</td></tr><tr><td class="latin">our / their</td><td class="latin">مع الاسم</td><td class="latin">our house, their son</td></tr><tr><td class="latin">ours / theirs</td><td class="latin">لوحده</td><td class="latin">The house is ours.</td></tr><tr><td class="latin">'s</td><td class="latin">لحد أو حيوان</td><td class="latin">Menna's bag, the cat's food</td></tr><tr><td class="latin">of</td><td class="latin">للحاجات</td><td class="latin">the door of the car</td></tr></table>
+    <div class="rule">صفة الملكية بتيجي قبل الاسم: <span class='latin'>my, your, his, her, its, our, their</span>.</div><div class="rule">ضمير الملكية بيقف لوحده من غير اسم: <span class='latin'>mine, yours, his, hers, ours, theirs</span>. مبنقولش <span class='latin'>It is mine book</span>.</div><div class="rule"><b class='latin'>'s</b> للحيّ: <span class='latin'>Menna's phone</span>. ولو الجمع بآخر <span class='latin'>s</span> بنحط الفاصلة بس: <span class='latin'>my parents' house</span>.</div><div class="rule">للحاجات بنستخدم <span class='latin'>of</span> أكتر: <span class='latin'>the colour of the wall</span>.</div><div class="rule">خد بالك: <span class='latin'>its</span> = بتاعها (للحاجة)، و<span class='latin'>it's</span> = it is.</div>
+    <p class="note">مبنقولش <span class='latin'>a friend of me</span>. الصح <span class='latin'>a friend of mine</span>.</p><p class="note">مفيش <span class='latin'>'s</span> مع الضماير: <span class='latin'>the book of me</span> غلط، قولي <span class='latin'>my book</span>.</p>
+  </div>
+  <div class="card" id="ex1">
+    <h3>تمرين ١ · ١٥ جملة، حطّي الفعل الصح</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">This is <input class="fill" data-a="my"> bag.</span></li><li><span class="n">٢</span><span class="sen">She lost <input class="fill" data-a="her"> keys.</span></li><li><span class="n">٣</span><span class="sen">The boys cleaned <input class="fill" data-a="their"> room.</span></li><li><span class="n">٤</span><span class="sen">Is this pen <input class="fill" data-a="yours">?</span></li><li><span class="n">٥</span><span class="sen">That car is <input class="fill" data-a="mine">.</span></li><li><span class="n">٦</span><span class="sen">We visited <input class="fill" data-a="our"> grandmother.</span></li><li><span class="n">٧</span><span class="sen">The dog is eating <input class="fill" data-a="its"> food.</span></li><li><span class="n">٨</span><span class="sen">These books are <input class="fill" data-a="theirs">.</span></li><li><span class="n">٩</span><span class="sen">This is <input class="fill" data-a="Menna&#x27;s"> notebook.</span></li><li><span class="n">١٠</span><span class="sen">The colour <input class="fill" data-a="of"> the wall is white.</span></li><li><span class="n">١١</span><span class="sen">My sister borrowed <input class="fill" data-a="my"> jacket.</span></li><li><span class="n">١٢</span><span class="sen">The house is <input class="fill" data-a="ours">.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex1">صحّحي</button><span class="fb" id="ex1-fb"></span></div>
+  </div>
+  <div class="card" id="ex2">
+    <h3>تمرين ٢ · النفي والسؤال (١٠)</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">This is not my phone. It is <input class="fill" data-a="hers">.</span></li><li><span class="n">٢</span><span class="sen">Is that your seat? Yes, it is <input class="fill" data-a="mine">.</span></li><li><span class="n">٣</span><span class="sen">We met a friend of <input class="fill" data-a="ours">.</span></li><li><span class="n">٤</span><span class="sen">The children forgot <input class="fill" data-a="their"> homework.</span></li><li><span class="n">٥</span><span class="sen">This umbrella is <input class="fill" data-a="his">, not mine.</span></li><li><span class="n">٦</span><span class="sen">He is a colleague of <input class="fill" data-a="mine">.</span></li><li><span class="n">٧</span><span class="sen">Her brother took <input class="fill" data-a="her"> book by mistake.</span></li><li><span class="n">٨</span><span class="sen">Those shoes are <input class="fill" data-a="theirs">.</span></li><li><span class="n">٩</span><span class="sen">The end of the film was sad.<input class="fill" data-a=""></span></li><li><span class="n">١٠</span><span class="sen">My parents&#x27; flat is small.<input class="fill" data-a=""></span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex2">صحّحي</button><span class="fb" id="ex2-fb"></span></div>
+  </div>
+  <div class="card" id="ex3">
+    <h3>تمرين ٣ · اختاري الجملة الصح (٨)</h3>
+    <p style="margin-top:12px"><b><b>١</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g1" value="a"><span class="latin">This is mine book.</span></label><label data-v="b"><input type="radio" name="g1" value="b"><span class="latin">This is my book.</span></label><label data-v="c"><input type="radio" name="g1" value="c"><span class="latin">This is book my.</span></label></div><p style="margin-top:12px"><b><b>٢</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g2" value="a"><span class="latin">The bag is my.</span></label><label data-v="b"><input type="radio" name="g2" value="b"><span class="latin">The bag is mine.</span></label><label data-v="c"><input type="radio" name="g2" value="c"><span class="latin">The bag is me.</span></label></div><p style="margin-top:12px"><b><b>٣</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g3" value="a"><span class="latin">She lost hers keys.</span></label><label data-v="b"><input type="radio" name="g3" value="b"><span class="latin">She lost her keys.</span></label><label data-v="c"><input type="radio" name="g3" value="c"><span class="latin">She lost she keys.</span></label></div><p style="margin-top:12px"><b><b>٤</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="g4" value="a"><span class="latin">This is Menna&#x27;s bag.</span></label><label data-v="b"><input type="radio" name="g4" value="b"><span class="latin">This is the bag of Menna&#x27;s.</span></label><label data-v="c"><input type="radio" name="g4" value="c"><span class="latin">This is bag Menna&#x27;s.</span></label></div><p style="margin-top:12px"><b><b>٥</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g5" value="a"><span class="latin">A friend of me helped me.</span></label><label data-v="b"><input type="radio" name="g5" value="b"><span class="latin">A friend of mine helped me.</span></label><label data-v="c"><input type="radio" name="g5" value="c"><span class="latin">A friend of my helped me.</span></label></div><p style="margin-top:12px"><b><b>٦</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g6" value="a"><span class="latin">The dog eats it is food.</span></label><label data-v="b"><input type="radio" name="g6" value="b"><span class="latin">The dog eats its food.</span></label><label data-v="c"><input type="radio" name="g6" value="c"><span class="latin">The dog eats it&#x27;s food.</span></label></div><p style="margin-top:12px"><b><b>٧</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g7" value="a"><span class="latin">This is my parents house.</span></label><label data-v="b"><input type="radio" name="g7" value="b"><span class="latin">This is my parents&#x27; house.</span></label><label data-v="c"><input type="radio" name="g7" value="c"><span class="latin">This is my parent&#x27;s house.</span></label></div><p style="margin-top:12px"><b><b>٨</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="g8" value="a"><span class="latin">These books are their.</span></label><label data-v="b"><input type="radio" name="g8" value="b"><span class="latin">These books are theirs.</span></label><label data-v="c"><input type="radio" name="g8" value="c"><span class="latin">These books are them.</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex3">صحّحي</button><span class="fb" id="ex3-fb"></span></div>
+  </div>
+</section>
+<section class="screen" id="s-words">
+  <div class="card hero">
+    <h3>كلمات الأسبوع · ١٠٠ كلمة</h3>
+    <p>٢٠ كلمة في اليوم، خمس أيام. كل كلمة معاها جملة جاهزة، والكلمات الجديدة معاها معناها بالعربي.</p>
+  </div>
+four · your · door
+</section>
+
+<section class="screen" id="s-lesson">
+  <div class="card">
+    <h3>نص · Whose things are these?</h3>
+    <p class="note">اقري النص مرة واحدة من غير قاموس. بعدين اقري الأسئلة اللي تحته.</p>
+    <div class="text-en"><p>My sister and I share a room, so our things are always mixed. Her books are on the top shelf and mine are near the window.</p><p>Last week she could not find her charger. She looked in my bag and in her school bag, but it was not there. Then she found it in her brother&#x27;s room, under a pile of clothes.</p><p>My father has an old watch. It was his father&#x27;s watch, and now it is his. He says one day it will be my brother&#x27;s.</p><p>My mother keeps all our documents in a box. The box has a label with her name on it, so everybody knows it is hers.</p></div>
+  </div>
+  <div class="card" id="ex4">
+    <h3>أسئلة على النص</h3>
+    <p style="margin-top:12px"><b><b>١ · فين كتب الأخت؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="t1" value="a"><span class="">على الرف العلوي</span></label><label data-v="b"><input type="radio" name="t1" value="b"><span class="">جنب الشباك</span></label><label data-v="c"><input type="radio" name="t1" value="c"><span class="">تحت السرير</span></label></div><p style="margin-top:12px"><b><b>٢ · فين لقيت الشاحن؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t2" value="a"><span class="">في شنطة منة</span></label><label data-v="b"><input type="radio" name="t2" value="b"><span class="">في أوضة أخوها</span></label><label data-v="c"><input type="radio" name="t2" value="c"><span class="">في المطبخ</span></label></div><p style="margin-top:12px"><b><b>٣ · الساعة بتاعة مين زمان؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t3" value="a"><span class="">أبوها</span></label><label data-v="b"><input type="radio" name="t3" value="b"><span class="">جدها</span></label><label data-v="c"><input type="radio" name="t3" value="c"><span class="">أخوها</span></label></div><p style="margin-top:12px"><b><b>٤ · صندوق الأوراق لمين؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="t4" value="a"><span class="">الأب</span></label><label data-v="b"><input type="radio" name="t4" value="b"><span class="">الأم</span></label><label data-v="c"><input type="radio" name="t4" value="c"><span class="">الأخ</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex4">صحّحي</button><span class="fb" id="ex4-fb"></span></div>
+  </div>
+  <div class="card">
+    <h3>محادثة · Is this yours?</h3>
+    <div class="dlg"><div class="line"><span class="who">Omar:</span><span>Excuse me, is this your notebook?</span></div><div class="line"><span class="who">Menna:</span><span>Let me see. No, it is not mine. Mine is blue.</span></div><div class="line"><span class="who">Omar:</span><span>It has a name inside. It says Salma.</span></div><div class="line"><span class="who">Menna:</span><span>Then it is hers. She is in my class.</span></div><div class="line"><span class="who">Omar:</span><span>Where can I find her?</span></div><div class="line"><span class="who">Menna:</span><span>Her desk is near the door. But that is her sister&#x27;s desk, not hers.</span></div><div class="line"><span class="who">Omar:</span><span>They look the same.</span></div><div class="line"><span class="who">Menna:</span><span>I know. Their books are always mixed up.</span></div><div class="line"><span class="who">Omar:</span><span>Thanks. I will leave it on her desk.</span></div><div class="line"><span class="who">Menna:</span><span>Good idea. She will look for it all day.</span></div></div>
+    <p class="note">كلمات الأسبوع: mine · yours · hers · theirs · borrow · lend · share · mixed up.</p>
+  </div>
+  <div class="card" id="ex5">
+    <h3>كمّلي المحادثة</h3>
+    <ul class="ex"><li><span class="n">١</span><span class="sen">Menna: No, it is not <input class="fill" data-a="mine">.</span></li><li><span class="n">٢</span><span class="sen">Omar: Then it is <input class="fill" data-a="hers">.</span></li><li><span class="n">٣</span><span class="sen">Menna: <input class="fill" data-a="Their"> books are always mixed up.</span></li></ul>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex5">صحّحي</button><span class="fb" id="ex5-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen skills" id="s-skills">
+  <div class="card">
+    <h3><span class="badge">استماع</span> اسمعي درس الأسبوع</h3>
+    <p>درس ELLLO للأسبوع ده فيه ناس بتتكلم عن حاجاتها وأسرها.</p>
+    <div class="btnrow">
+      <button type="button" class="mini solid" data-src="https://www.elllo.org/english/grammar/L1-09-ShantelTodd-Celebrities-SubjectPronoun.htm" data-ext="https://www.elllo.org/english/grammar/L1-09-ShantelTodd-Celebrities-SubjectPronoun.htm" data-title="ELLLO · Lesson">افتحي الدرس</button>
+    </div>
+    <p class="note">بعدها قولي ٣ حاجات بتاعتك و٣ بتاعة حد تاني: <span class='latin'>This is my … That is my sister's …</span></p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كلام</span> دقيقة عن حاجاتك</h3>
+    <ul class="checklist"><li>حاجة بتاعتك: <span class='latin'>This is my …</span></li><li>حاجة لوحدها: <span class='latin'>It is mine.</span></li><li>حاجة بتاعة حد في البيت: <span class='latin'>That is my brother's …</span></li><li>حاجة مشتركة: <span class='latin'>We share our …</span></li><li>حاجة بتاعة الجيران أو الأصحاب: <span class='latin'>Their …</span></li><li>حاجة بتاعة حد بعيد: <span class='latin'>A friend of mine …</span></li></ul>
+    <p class="note">سجّلي دقيقة، وبعدين اسمعيها: لو نسيتي القاعدة، أعيديها.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">قراية</span> النص بصوت عالي</h3>
+    <p>ارجعي لنص «Whose things are these?» واقريه بصوت عالي مرتين. المرة التانية في دقيقة ونص.</p>
+    <div class="btnrow"><button type="button" class="btn" data-go="lesson">افتحي النص</button></div>
+  </div>
+  <div class="card">
+    <h3><span class="badge">كتابة</span> سبع جمل عن الملكية</h3>
+    <ul class="checklist"><li>جملتين بـ <span class='latin'>my / her</span></li><li>جملتين بـ <span class='latin'>mine / hers</span></li><li>جملة بـ <span class='latin'>'s</span> لحد</li><li>جملة بـ <span class='latin'>of</span> لحاجة</li></ul>
+    <p class="note">راجعي: <span class="latin">my</span> لازم بعدها اسم، و<span class="latin">mine</span> لوحدها.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-phonics">
+  <div class="card hero">
+    <h3>فونتكس الأسبوع · ٣ أصوات</h3>
+    <p>كل أسبوع ٣ أصوات من كلمات الوحدة. اسمعي الكلمة في YouGlish وكرّريها ٣ مرات بصوت عالي.</p>
+  </div>
+  <div class="card"><h3>١ · الصوت <span class="latin">/eə/</span></h3><p>زي «إيه» بعدها راء خفيفة.</p><div class="snd"><span class="ip">/eə/</span><span class="ex">share · theirs · parents</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/share/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/share/english/us?" data-title="share">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/theirs/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/theirs/english/us?" data-title="theirs">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/parents/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/parents/english/us?" data-title="parents">نطق</button></div><div class="pair"><span>share</span><span>chair</span><span>theirs</span><span>theirs</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/ElcNBKKTVBA?rel=0&playsinline=1" title="/eə/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div><div class="card"><h3>٢ · الصوت <span class="latin">/aɪ/</span></h3><p>زي «آي» في «أيّ».</p><div class="snd"><span class="ip">/aɪ/</span><span class="ex">mine · my · find</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/mine/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/mine/english/us?" data-title="mine">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/my/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/my/english/us?" data-title="my">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/find/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/find/english/us?" data-title="find">نطق</button></div><div class="pair"><span>mine</span><span>man</span><span>find</span><span>found</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/ii0tjtyrtuc?rel=0&playsinline=1" title="/aɪ/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div><div class="card"><h3>٣ · الصوت <span class="latin">/ɔː/</span></h3><p>زي «أو» ممدودة.</p><div class="snd"><span class="ip">/ɔː/</span><span class="ex">four · your · door</span></div><div class="btnrow"><button type="button" class="mini" data-src="https://youglish.com/pronounce/four/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/four/english/us?" data-title="four">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/your/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/your/english/us?" data-title="your">نطق</button><button type="button" class="mini" data-src="https://youglish.com/pronounce/door/english/all/emb=1&amp;e_id=yg1&amp;e_comp=9&amp;e_h=-1&amp;e_notif_h=1&amp;e_cur_w=340" data-ext="https://youglish.com/pronounce/door/english/us?" data-title="door">نطق</button></div><div class="pair"><span>four</span><span>for</span><span>door</span><span>dear</span></div><div class="vframe" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/NUVCtfWZXgU?rel=0&playsinline=1" title="/ɔː/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe></div></div>
+  <div class="card" id="ex6">
+    <h3>دربي ودنك</h3>
+    <p style="margin-top:12px"><b><b>١ · أنهي كلمة فيها /eə/؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p1" value="a"><span class="latin">share</span></label><label data-v="b"><input type="radio" name="p1" value="b"><span class="latin">mine</span></label><label data-v="c"><input type="radio" name="p1" value="c"><span class="latin">four</span></label></div><p style="margin-top:12px"><b><b>٢ · أنهي كلمة فيها /aɪ/؟</b></b></p><div class="mcq" data-a="1"><label data-v="a"><input type="radio" name="p2" value="a"><span class="latin">door</span></label><label data-v="b"><input type="radio" name="p2" value="b"><span class="latin">find</span></label><label data-v="c"><input type="radio" name="p2" value="c"><span class="latin">parents</span></label></div><p style="margin-top:12px"><b><b>٣ · أنهي كلمة فيها /ɔː/؟</b></b></p><div class="mcq" data-a="0"><label data-v="a"><input type="radio" name="p3" value="a"><span class="latin">your</span></label><label data-v="b"><input type="radio" name="p3" value="b"><span class="latin">mine</span></label><label data-v="c"><input type="radio" name="p3" value="c"><span class="latin">share</span></label></div>
+    <div class="btnrow"><button type="button" class="btn solid" data-check="ex6">صحّحي</button><span class="fb" id="ex6-fb"></span></div>
+  </div>
+</section>
+
+<section class="screen" id="s-exam">
+  <div class="card hero">
+    <h3>امتحان الوحدة ٨</h3>
+    <p>١٢ سؤال على القواعد والكلمات والنص والفونتكس. جاوبي وبعدين دوسي «صحّحي» عشان تشوفي نتيجتك.</p>
+    <p class="note" id="exam-best"></p>
+  </div>
+  <div id="exam-box"></div>
+  <div class="card">
+    <div class="btnrow"><button type="button" class="btn solid" id="exam-go">صحّحي الامتحان</button><span class="fb" id="exam-fb"></span></div>
+    <div id="exam-review"></div>
+  </div>
+</section>
+</main>
+<script>
+const tabs=document.querySelectorAll('nav button');
+const screens=document.querySelectorAll('.screen');
+function show(id){
+  screens.forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+show(new URLSearchParams(location.search).get('p')||'grammar');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const viewEl=document.getElementById('view'), frame=viewEl.querySelector('iframe'), fb=viewEl.querySelector('.v-fallback');
+function openView(d){
+  viewEl.querySelector('.v-title').textContent=d.title||'';
+  viewEl.querySelector('.v-ext').href=d.ext||d.src||'#';
+  if(d.blocked==='1'){frame.style.display='none';frame.removeAttribute('src');fb.style.display='block';fb.querySelector('.v-fb-btn').href=d.ext||d.src;}
+  else{fb.style.display='none';frame.style.display='block';frame.src=d.src;}
+  viewEl.classList.add('on');document.body.style.overflow='hidden';
+}
+function closeView(){viewEl.classList.remove('on');frame.removeAttribute('src');document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;e.preventDefault();openView(b.dataset);});
+document.getElementById('vclose').addEventListener('click',closeView);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView();});
+document.querySelectorAll('[data-check]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.check);
+    let ok=0,total=0;
+    box.querySelectorAll('input.fill').forEach(inp=>{
+      total++;
+      const ans=(inp.dataset.a||'').split('|').map(s=>s.trim().toLowerCase());
+      const val=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const good=ans.includes(val);
+      inp.classList.toggle('ok',good);inp.classList.toggle('no',!good);
+      if(good)ok++;
+    });
+    box.querySelectorAll('.mcq').forEach(q=>{
+      const pick=q.querySelector('input:checked');
+      if(!pick)return;
+      total++;
+      const right=q.dataset.a;
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      pick.closest('label').classList.add(pick.value===right?'ok':'no');
+      if(pick.value===right)ok++;
+      else{const t=q.querySelector('label[data-v="'+right+'"]');if(t)t.classList.add('ok');}
+    });
+    const out=document.getElementById(btn.dataset.check+'-fb');
+    if(out){out.textContent=ok+' من '+total+' صح';out.className='fb '+(ok===total?'good':'bad');}
+  });
+});
+
+const EXAM=[{"p":"قواعد","q":"This is ___ book. (بتاعي)","o":["my","mine","me"],"a":0},{"p":"قواعد","q":"The bag is ___.","o":["my","mine","me"],"a":1},{"p":"قواعد","q":"She lost ___ keys.","o":["her","hers","she"],"a":0},{"p":"قواعد","q":"These books are ___.","o":["their","theirs","them"],"a":1},{"p":"قواعد","q":"This is ___ notebook. (بتاع منة)","o":["Menna's","Menna","of Menna"],"a":0},{"p":"كلمات","q":"معنى borrow","o":["يستلف","يسلّف","يبيع"],"a":0},{"p":"كلمات","q":"معنى lend","o":["يسلّف حد","يشتري","ياخد"],"a":0},{"p":"كلمات","q":"كمّلي: We ___ a room. (مشتركين)","o":["share","borrow","keep"],"a":0},{"p":"الدرس","q":"لون نوت بوك منة إيه؟","o":["أزرق","أحمر","أسود"],"a":0},{"p":"الدرس","q":"الساعة هتكون بتاعة مين بعدين؟","o":["منة","أخوها","أختها"],"a":1},{"p":"فونتكس","q":"أنهي كلمة فيها /aɪ/؟","o":["mine","door","share"],"a":0},{"p":"فونتكس","q":"أنهي كلمة فيها /ɔː/؟","o":["find","your","share"],"a":1}];
+const PART_TAB={قواعد:'grammar',كلمات:'words',الدرس:'lesson',فونتكس:'phonics'};
+(function(){
+  const box=document.getElementById('exam-box');
+  if(!box)return;
+  box.innerHTML=EXAM.map((x,i)=>'<div class="card exam-q" data-i="'+i+'"><h3><span class="badge">'+(i+1)+'</span> '+x.p+'</h3>'+
+    '<p class="latin" style="direction:ltr;text-align:left;font-size:15px;color:var(--ink)">'+x.q+'</p>'+
+    '<div class="mcq">'+x.o.map((o,j)=>'<label data-v="'+j+'"><input type="radio" name="e'+i+'" value="'+j+'">'+
+    '<span class="'+([...o].some(c=>c>='A'&&c<='z')?'latin':'')+'">'+o+'</span></label>').join('')+'</div></div>').join('');
+  const bestKey='w8_exam_best';
+  const showBest=()=>{const b=localStorage.getItem(bestKey);if(b)document.getElementById('exam-best').textContent='أعلى نتيجة ليك لحد دلوقتي: '+b+' من '+EXAM.length;};
+  showBest();
+  document.getElementById('exam-go').addEventListener('click',()=>{
+    let ok=0;const wrong=[];
+    EXAM.forEach((x,i)=>{
+      const q=box.querySelector('.exam-q[data-i="'+i+'"]');
+      const pick=q.querySelector('input:checked');
+      q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','no'));
+      q.querySelector('.mcq label[data-v="'+x.a+'"]').classList.add('ok');
+      if(pick&&+pick.value===x.a){ok++;}else{if(pick)pick.closest('label').classList.add('no');wrong.push(x);}
+    });
+    const fb=document.getElementById('exam-fb');
+    fb.textContent=ok+' من '+EXAM.length;
+    fb.className='fb '+(ok===EXAM.length?'good':'bad');
+    const best=parseInt(localStorage.getItem(bestKey)||'0',10);
+    if(ok>best){localStorage.setItem(bestKey,String(ok));}
+    showBest();
+    const rev=document.getElementById('exam-review');
+    if(!wrong.length){rev.innerHTML='<p class="note" style="margin-top:12px">كل حاجة صح. اقفلي الوحدة وروحي لليوم اللي بعده.</p>';}
+    else{
+      const parts=[...new Set(wrong.map(w=>w.p))];
+      rev.innerHTML='<p class="note" style="margin-top:12px">محتاجة مراجعة في: '+parts.map(p=>'<button type="button" class="mini" data-go="'+PART_TAB[p]+'">'+p+'</button>').join(' ')+'</p>';
+      rev.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+    }
+  });
+})();
+</script>
+</body>
+</html>

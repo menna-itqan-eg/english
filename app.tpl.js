@@ -254,7 +254,7 @@ function todayHTML() {
   const getDone = d => { try { return JSON.parse(localStorage.getItem(KEY(d)) || '[]'); } catch (e) { return []; } };
   const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
   const linksHTML = ls => ls.map(l => '<a class="h2l" href="' + l.href + '" data-src="' + (l.src || l.href) + '" data-ext="' + (l.ext || l.href) + '" data-title="' + (l.title || l.label) + '">' + l.label + '</a>').join('');
-  const more = '<nav class="h2more" aria-label="Site sections"><a href="?s=plan">Plan</a><a href="?s=levels">Levels</a><a href="?s=video">Video</a><a href="?s=extras">Extras</a><a href="?s=site">Sites</a><a href="?s=book">Units &amp; words</a></nav>';
+  const more = '<nav class="h2more" aria-label="Site sections"><a href="?s=plan">Plan</a><a href="?s=levels">Levels</a><a href="?s=video">Video</a><a href="?s=extras">Podcasts</a><a href="?s=site">Sites</a><a href="?s=book">Units &amp; words</a></nav>';
   const foot = (dayN, total, words) => {
     const pct = TOTAL_TASKS ? Math.round(doneTotal() / TOTAL_TASKS * 100) : 0;
     return '<div class="h2foot"><span>' + ar(pct) + '% of the year</span>' +

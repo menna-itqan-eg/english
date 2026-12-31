@@ -13,7 +13,95 @@ const STUDY = (() => {
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const yg = w => 'https://youglish.com/pronounce/' + encodeURIComponent(w) + '/english/us?';
 
-const TABS = [['today','Start here'],['plan','Plan'],['levels','Levels'],['video','Video'],['extras','Extras'],['site','Sites'],['book','Books'],['exam','Exams']];
+const TABS = [['today','Start here'],['plan','Plan'],['levels','Levels'],['video','Video'],['extras','Podcasts'],['site','Sites'],['book','Units & words']];
+const UI_TEXT = {"Start here":"ابدئي من هنا",
+"Plan":"الخطة",
+"Levels":"المستويات",
+"Video":"الفيديو",
+"Podcasts":"البودكاست",
+"Sites":"المواقع",
+"Units & words":"الوحدات والكلمات",
+"CEFR levels":"مستويات CEFR",
+"Course blocks between CEFR levels":"مجموعات المنهج بين مستويات CEFR",
+"Block status":"حالة المجموعات",
+"Units · 16":"الوحدات · ١٦",
+"Word book · 80 days":"قاموس الكلمات · ٨٠ يومًا",
+"Practice sites":"مواقع للتدريب",
+"Podcasts by level":"البودكاست حسب المستوى",
+"Units at this level":"الوحدات في هذا المستوى",
+"Unit quiz scores · best score so far":"درجات اختبارات الوحدات · أفضل نتيجة",
+"Open unit":"افتحي الوحدة",
+"Daily video":"فيديو اليوم",
+"Open on YouTube":"افتحي على يوتيوب",
+"Words":"الكلمات",
+"Grammar":"القواعد",
+"Done":"تم",
+"Reset progress":"إعادة ضبط التقدم",
+"tasks left":"مهام متبقية",
+"Tasks for today":"مهام اليوم",
+"First thing to do":"أول مهمة اليوم",
+"Plan not started":"لم تبدأ الخطة بعد",
+"Rest day · no tasks today":"يوم راحة · لا توجد مهام اليوم",
+"all done for today":"انتهت مهام اليوم",
+"Nothing left. The screen is empty.":"لا توجد مهام متبقية.",
+"Week word review":"مراجعة كلمات الأسبوع",
+"Daily Easy English video · shadowing":"فيديو Easy English يوميًا · ترديد",
+"Speaking out loud":"التحدث بصوت عالٍ",
+"Your recording":"تسجيلك",
+"Script and check":"اكتبي وراجعي",
+"Questions out loud":"أسئلة بصوت عالٍ",
+"Words for today":"كلمات اليوم",
+"Watch the day’s video, then repeat the hardest part aloud.":"شاهدي فيديو اليوم ثم كرري أصعب جزء بصوت عالٍ.",
+"Open in tab":"افتحي في صفحة جديدة",
+"Unit quiz":"اختبار الوحدة",
+"Plan completion":"إنجاز الخطة","Open the unit":"افتحي الوحدة","Year plan · A1 to C1":"الخطة السنوية · A1 إلى C1","Word in a story":"كلمة في قصة","From the minute you stopped at.":"كمّلي من الدقيقة التي توقفتِ عندها.","Watch the week’s clip and repeat aloud. Review the hardest part for 5 min.":"شاهدي مقطع الأسبوع وكرريه بصوت عالٍ، ثم راجعي أصعب جزء ٥ دقائق.","5 words from the story, each one in YouGlish.":"اختاري ٥ كلمات من القصة وابحثي عن كل واحدة.","5 sentences in your notebook, read them out loud.":"اكتبي ٥ جمل في دفترك واقرئيها بصوت عالٍ.","5 questions, record your answers.":"اكتبي ٥ أسئلة وسجّلي إجاباتك.","and that is today":"وهذه مهام اليوم","All the words for today":"كل كلمات اليوم","New":"جديدة","Review":"مراجعة","Topic":"الموضوع","Today’s tasks":"مهام اليوم","Week review":"مراجعة الأسبوع","Rest · no tasks":"راحة · لا توجد مهام","Sun":"الأحد","Mon":"الاثنين","Tue":"الثلاثاء","Wed":"الأربعاء","Thu":"الخميس","Fri":"الجمعة","Sat":"السبت"};
+const uiToggle = document.getElementById('ui-lang-toggle');
+let uiLang = localStorage.getItem('english-ui-language') === 'ar' ? 'ar' : 'en';
+function applyUILanguage() {
+  document.documentElement.lang = uiLang === 'ar' ? 'ar' : 'en';
+  tabsEl.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  if (uiToggle) { uiToggle.textContent = uiLang === 'ar' ? 'English' : 'العربية'; uiToggle.setAttribute('aria-label', uiLang === 'ar' ? 'Switch interface language' : 'تغيير لغة الواجهة'); }
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && node.parentElement.id === 'ui-lang-toggle') continue;
+    if (!Object.prototype.hasOwnProperty.call(node, '__uiOriginal')) node.__uiOriginal = node.nodeValue;
+    const original = node.__uiOriginal, trimmed = original.trim();
+    let translated = uiLang === 'ar' ? UI_TEXT[trimmed] : null;
+    if (uiLang === 'ar' && !translated) {
+      const n = trimmed.match(/^Unit (\d+)$/);
+      const words = trimmed.match(/^Words for today · (\d+)$/);
+      const day = trimmed.match(/^Day (\d+) of (\d+)$/);
+      const pct = trimmed.match(/^(\d+)% of the year$/);
+      const date = trimmed.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/);
+      const today = trimmed.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) · day (\d+) of (\d+)$/i);
+      const month = {Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+      const nums = x => String(x).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[+c]);
+      if (n) translated = 'الوحدة ' + nums(n[1]);
+      else if (words) translated = 'كلمات اليوم · ' + nums(words[1]);
+      else if (day) translated = 'اليوم ' + nums(day[1]) + ' من ' + nums(day[2]);
+      else if (pct) translated = nums(pct[1]) + '٪ من السنة';
+      else if (date) translated = UI_TEXT[date[1]] + ' · ' + nums(date[2]) + ' ' + month[date[3]];
+      else if (today) translated = UI_TEXT[today[1]] + ' ' + nums(today[2]) + ' ' + month[today[3]] + ' · اليوم ' + nums(today[4]) + ' من ' + nums(today[5]);
+      else if (trimmed.startsWith('Questions · ')) translated = 'أسئلة · ' + trimmed.slice(12);
+      else if (/^Open Units at (A1|A2|B1|B2)(?: · .*)?$/.test(trimmed)) translated = 'افتحي وحدات ' + trimmed.match(/^Open Units at (A1|A2|B1|B2)/)[1];
+    }
+    if (translated) {
+      const i = original.indexOf(trimmed);
+      node.nodeValue = original.slice(0,i) + translated + original.slice(i+trimmed.length);
+      if (node.parentElement && !node.parentElement.hasAttribute('data-ui-original-dir')) node.parentElement.setAttribute('data-ui-original-dir',node.parentElement.getAttribute('dir') || '');
+      if (node.parentElement) node.parentElement.dir = 'rtl';
+    } else {
+      node.nodeValue = original;
+      if (node.parentElement && node.parentElement.hasAttribute('data-ui-original-dir')) {
+        const oldDir = node.parentElement.getAttribute('data-ui-original-dir');
+        if (oldDir) node.parentElement.setAttribute('dir',oldDir); else node.parentElement.removeAttribute('dir');
+      }
+    }
+  }
+}
+if (uiToggle) uiToggle.addEventListener('click', () => { uiLang = uiLang === 'ar' ? 'en' : 'ar'; localStorage.setItem('english-ui-language', uiLang); applyUILanguage(); });
+
 const tabsEl = document.getElementById('tabs');
 tabsEl.innerHTML = TABS.map(([id,label]) => '<button type="button" data-s="'+id+'">'+label+'</button>').join('');
 function show(id, anchor){
@@ -26,6 +114,7 @@ function show(id, anchor){
   });
 }
 tabsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(b.dataset.s)));
+applyUILanguage();
 
 const SIM = new URLSearchParams(location.search).get('d');
 const now = SIM ? new Date(SIM + 'T12:00:00') : new Date();
@@ -119,6 +208,7 @@ document.addEventListener('click', function (e) {
   if (arr.indexOf(id) < 0) arr.push(id);
   try { localStorage.setItem('done:' + day, JSON.stringify(arr)); } catch (err) {}
   document.getElementById('s-today').innerHTML = todayHTML();
+  applyUILanguage();
 });
 document.addEventListener('click', function (e) {
   const r = e.target.closest ? e.target.closest('#h2reset') : null;
@@ -127,6 +217,7 @@ document.addEventListener('click', function (e) {
   try { Object.keys(localStorage).filter(k => k.indexOf('done:') === 0).forEach(k => localStorage.removeItem(k)); } catch (err) {}
   const host = document.getElementById('s-today');
   if (host) host.innerHTML = todayHTML();
+  applyUILanguage();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeView(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -163,7 +254,7 @@ function todayHTML() {
   const getDone = d => { try { return JSON.parse(localStorage.getItem(KEY(d)) || '[]'); } catch (e) { return []; } };
   const setDone = (d, a) => { try { localStorage.setItem(KEY(d), JSON.stringify(a)); } catch (e) {} };
   const linksHTML = ls => ls.map(l => '<a class="h2l" href="' + l.href + '" data-src="' + (l.src || l.href) + '" data-ext="' + (l.ext || l.href) + '" data-title="' + (l.title || l.label) + '">' + l.label + '</a>').join('');
-  const more = '<nav class="h2more" aria-label="Site sections"><a href="?s=plan">Plan</a><a href="?s=levels">Levels</a><a href="?s=video">Video</a><a href="?s=extras">Extras</a><a href="?s=site">Sites</a><a href="?s=book">Books</a><a href="?s=exam">Exams</a></nav>';
+  const more = '<nav class="h2more" aria-label="Site sections"><a href="?s=plan">Plan</a><a href="?s=levels">Levels</a><a href="?s=video">Video</a><a href="?s=extras">Extras</a><a href="?s=site">Sites</a><a href="?s=book">Units &amp; words</a></nav>';
   const foot = (dayN, total, words) => {
     const pct = TOTAL_TASKS ? Math.round(doneTotal() / TOTAL_TASKS * 100) : 0;
     return '<div class="h2foot"><span>' + ar(pct) + '% of the year</span>' +
@@ -202,12 +293,12 @@ function todayHTML() {
   const tasks = info.review ? [
     {id:'rev-words', t:'Week word review', d:'20 min', n:'Words ' + ar((info.week - 1) * 5 + 1) + '–' + ar(info.week * 5) + ', out loud, with the sentence.', l:[]},
     {id:'rev-gram', t:'Grammar', d:'20 min', n:'', l:[{label:'Unit ' + ar(u.n), href:'weeks/w' + u.n + '/index.html', title:'Unit ' + ar(u.n)}]},
-    {id:'rev-shadow', t:'Shadowing', d:'30 min', n:'', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'rev-shadow', t:'Daily Easy English video · shadowing', d:'30 min', n:'Watch the week’s clip and repeat aloud.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
     {id:'rev-speak', t:'Speaking out loud', d:'15 min', n:'Questions · ' + cap(wk.eslTopic), l:[{label:'Questions', href:wk.esl, title:'Questions · ' + cap(wk.eslTopic)}]},
     {id:'rev-rec', t:'Your recording', d:'10 min', n:'Listen to your week-1 recording, then the one from today, back to back.', l:[]}
   ] : [
     {id:'dalilk', t:'Dalilk English', d:'30 min', n:'From the minute you stopped at.', l:[{label:'Video', href:wk.dalilk, src:ytSrc(wk.dalilk), ext:ytWatch(wk.dalilk), title:'Dalilk English'}]},
-    {id:'shadow', t:'Shadowing', d:'45 min', n:'5 min: review the hardest part.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
+    {id:'shadow', t:'Daily Easy English video · shadowing', d:'45 min', n:'Watch the week’s clip and repeat aloud. Review the hardest part for 5 min.', l:[{label:'Easy English', href:wk.easy, src:ytSrc(wk.easy), ext:ytWatch(wk.easy), title:'Easy English'}, {label:'ELLLO', href:wk.elllo, title:'ELLLO'}]},
     {id:'istory', t:'Word in a story', d:'30 min', n:'5 words from the story, each one in YouGlish.', l:[{label:'iStoria', href:'https://istoria.app', title:'iStoria'}]},
     {id:'write', t:'Script and check', d:'30 min', n:'5 sentences in your notebook, read them out loud.', l:[{label:'QuillBot', href:'https://quillbot.com/grammar-check', title:'QuillBot'}]},
     {id:'speak', t:'Questions out loud', d:'15 min', n:'5 questions, record your answers.', l:[{label:'Questions · ' + cap(wk.eslTopic), href:wk.esl, title:'Questions · ' + cap(wk.eslTopic)}]}
@@ -234,21 +325,21 @@ function todayHTML() {
     goneLine + wordsBlock + more + foot(info.idx, 96, info.review ? 0 : (info.wordDay * 20)) + '</div>';
 }
 
+const UNIT_CEFR = {
+  1:['A1'],2:['A1'],3:['A1'],4:['A1'],5:['A2'],6:['A1','A2'],7:['A1'],8:['A1'],
+  9:['A2','B1'],10:['A2','B1'],11:['A1'],12:['A2','B1'],13:['A1','A2'],14:['A2'],15:['B1'],16:['B1','B2']
+};
+const levelLabel = n => UNIT_CEFR[n].length > 1 ? UNIT_CEFR[n][0] + '–' + UNIT_CEFR[n][UNIT_CEFR[n].length-1] : UNIT_CEFR[n][0];
 function planHTML() {
   const wkDone = Math.max(0, Math.min(16, Math.floor((now - START) / (7 * 86400000)) + 1));
-  const stages = [
-    ['Stage 1 · Units 1–5', WEEKS.slice(0, 5)],
-    ['Stage 2 · Units 6–10', WEEKS.slice(5, 10)],
-    ['Stage 3 · Units 11–16', WEEKS.slice(10, 16)]
-  ];
-  const rows = items => items.map(w =>
+  const rows = WEEKS.slice(0,16).map(w =>
     '<li><span class="num">' + ar(w.w) + '</span><span class="body"><b class="latin">' + w.unit.en + '</b>' +
-    '<span class="links">' + unit(w.w, 'Unit') + vid('Dalilk', w.dalilk, 'Dalilk · week ' + ar(w.w)) + vid('Easy English', w.easy, 'Easy English · week ' + ar(w.w)) +
+    '<span class="note"><span class="pill latin">' + levelLabel(w.w) + '</span></span>' +
+    '<span class="links">' + unit(w.w, 'Open unit') +
     site('ELLLO', w.elllo, 'ELLLO') + site(cap(w.eslTopic), w.esl, cap(w.eslTopic)) + '</span></span></li>').join('');
-  return '<section class="card" id="phase1-block"><h4 class="group">Phase 1 · A1 to B1 · Units 1–16</h4>' +
-    '<p class="sub">The full first phase is the shared path for A1, A2 and B1. Units are not assigned to individual CEFR levels.</p>' +
-    stages.map(([label, items]) => '<h4 class="group">' + label + '</h4><ul class="rows">' + rows(items) + '</ul>').join('') +
-    pLine('Units · ' + ar(wkDone) + ' of ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>';
+  return '<section class="card" id="phase1-block"><h4 class="group">Phase 1 · Units 1–16</h4>' +
+    '<p class="sub">Each unit has its own CEFR range. Some units appear across more than one level.</p>' +
+    '<ul class="rows">' + rows + '</ul>' + pLine('Units · ' + ar(wkDone) + ' of ' + ar(16), Math.round(wkDone / 16 * 100)) + '</section>' + examHTML();
 }
 
 const GV = __GV__;
@@ -271,15 +362,14 @@ function videoHTML() {
     ['Why we understand English but do not speak it', 'The problem and the fix', 'https://www.youtube.com/watch?v=eY9Pz-HmMD4'],
     ['3 ways to improve speaking on your own', 'Solo practice', 'https://www.youtube.com/watch?v=sV3Jnce2BTI']
   ];
-  return grammarVideosHTML() + '<section class="card"><h4 class="group">Dalilk English</h4>' +
-    '<p class="sub">100 hours, 30 minutes a day from the same video. Each week has its start time in the Plan tab.</p>' +
-    '<div class="links">' + vid('Video', 'https://www.youtube.com/watch?v=nSrjNHK6slw', 'Dalilk English', true) +
+  return '<section class="card"><h4 class="group">Dalilk English · daily video</h4>' +
+    '<p class="sub">Watch the day’s video, then repeat the hardest part aloud.</p>' +
+    '<div class="links">' + vid('Daily video', 'https://www.youtube.com/watch?v=nSrjNHK6slw', 'Dalilk English', true) +
     site('Channel', 'https://www.youtube.com/@dalilk4english', 'Dalilk English channel') + '</div></section>' +
-    '<section class="card"><h4 class="group">Easy English · one video a week</h4>' + WEEKS.map(w =>
-      '<a class="linkrow" href="' + w.easy + '" data-src="' + ytSrc(w.easy) + '" data-ext="' + ytWatch(w.easy) + '" data-title="Easy English · week ' + ar(w.w) + '"><span class="num">' + ar(w.w) + '</span><span class="body"><b>Week ' + ar(w.w) + ' video</b></span><span class="chev">‹</span></a>').join('') + '</section>' +
     '<section class="card"><h4 class="group">Yasmin Khalid</h4>' + yasmin.map(([t, d, u]) =>
       '<a class="linkrow" href="' + u + '" data-src="' + ytSrc(u) + '" data-ext="' + ytWatch(u) + '" data-title="' + t + '"><span class="body"><b>' + t + '</b><span class="note">' + d + '</span></span><span class="chev">‹</span></a>').join('') + '</section>';
 }
+
 function siteHTML() {
   const sites = [
     ['ELLLO', 'Listening · weekly lesson + quiz', 'https://www.elllo.org/english/grammar/index-level1.htm'],
@@ -297,19 +387,24 @@ function siteHTML() {
 }
 function podcastHTML() {
   const shows = [
-    ['BBC 6 Minute English', 'A2 – B1', 'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],
-    ['VOA Learning English', 'A1 – B1', 'https://learningenglish.voanews.com/podcasts'],
-    ['ESL Pod', 'A2 – B2', 'https://eslpod.com/'],
-    ['Culips', 'B1 – B2', 'https://www.culips.com/'],
-    ['All Ears English', 'B1 – C1', 'https://www.allearsenglish.com/']
+    {name:'BBC 6 Minute English', range:['A2','B1'], id:'Xeo5bOP7PFc', title:'How to love winter (even if you hate it!) · 6 Minute English'},
+    {name:'VOA Learning English', range:['A1','B1'], id:'hgYzNEivsk0', title:'Birds of prey, Einstein ring, Yellowstone, Superlatives'},
+    {name:'ESL Pod', range:['A2','B2'], id:'ps-oHYO5S6o', title:'Daily English 124 · Asking for Clarification'},
+    {name:'Culips', range:['B1','B2'], id:'wXn0SrrVEnQ', title:'Jeremy’s Trip to Korea · Simplified Speech 56'},
+    {name:'All Ears English', range:['B1','C1'], id:'cUzrwdhQ0-E', title:'Worried, Nervous, or Anxious? What’s the Difference?'}
   ];
-  const rows = shows.map(([name, level, url]) =>
-    '<a class="linkrow" href="' + url + '" data-src="' + url + '" data-ext="' + url + '" data-title="' + name + '" data-blocked="1">' +
-    '<span class="body"><b class="latin">' + name + '</b><span class="note"><span class="pill latin">' + level + '</span></span></span>' +
-    '<span class="chev">‹</span></a>').join('');
-  return '<section class="card" id="podcast-section"><h4 class="group">Podcasts</h4>' + rows + '</section>' +
+  const levels = ['A1','A2','B1','B2','C1'];
+  const card = x => '<article class="podcast-episode"><div class="podcast-episode-meta"><b class="latin">' + x.name + '</b><span class="pill latin">' + x.range[0] + '–' + x.range[1] + '</span></div>' +
+    '<button type="button" class="podcast-play" data-pod-id="' + x.id + '" data-pod-title="' + x.title.replace(/"/g,'&quot;') + '" aria-label="Play ' + x.title.replace(/"/g,'&quot;') + '"><img src="https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg" alt="" loading="lazy"><span class="podcast-play-icon">▶</span></button>' +
+    '<div class="podcast-title latin">' + x.title + '</div><a class="note" href="https://www.youtube.com/watch?v=' + x.id + '" target="_blank" rel="noopener">Open on YouTube</a></article>';
+  const sections = levels.map(level => {
+    const matches = shows.filter(x => levels.indexOf(level) >= levels.indexOf(x.range[0]) && levels.indexOf(level) <= levels.indexOf(x.range[1]));
+    return matches.length ? '<section class="card podcast-level"><h4 class="group">' + level + '</h4><div class="podcast-grid">' + matches.map(card).join('') + '</div></section>' : '';
+  }).join('');
+  return '<section class="card hero" id="podcast-section"><h3>Podcasts by level</h3><p class="sub">Choose an episode. It plays here; the same show can appear under each level in its range.</p></section>' + sections +
     '<section class="card" id="my-podcast" dir="rtl"><h4 class="group">برودكاستي</h4></section>';
 }
+
 const UNIT_CARDS = [
   [1, 'The verb be', 'Introductions and basic personal details', 'am / is / are · questions · negatives'],
   [2, 'The present simple', 'Daily routines and habits', 'verb forms · do / does · don’t / doesn’t'],
@@ -329,17 +424,16 @@ const UNIT_CARDS = [
   [16, 'Relative clauses', 'Describing people and places in one sentence', 'who / which / that / where / whose']
 ];
 function bookHTML() {
-  const stageFor = n => n <= 5 ? 'Stage 1' : n <= 10 ? 'Stage 2' : 'Stage 3';
   const unitCards = UNIT_CARDS.map(([n, title, topic, grammar]) => {
     const href = unitHref(n);
     return '<a class="unit-card" href="' + href + '" data-src="' + href + '" data-ext="' + href + '" data-title="Unit ' + ar(n) + ' · ' + title + '">' +
-      '<span class="unit-card-top"><span class="unit-card-number">Unit ' + ar(n) + '</span><span class="unit-card-stage">' + stageFor(n) + '</span></span>' +
+      '<span class="unit-card-top"><span class="unit-card-number">Unit ' + ar(n) + '</span><span class="unit-card-stage latin">' + levelLabel(n) + '</span></span>' +
       '<span class="unit-card-title latin">' + title + '</span>' +
       '<span class="unit-card-detail"><b>Topic</b><span>' + topic + '</span></span>' +
       '<span class="unit-card-detail"><b>Grammar</b><span class="latin">' + grammar + '</span></span>' +
       '<span class="unit-card-open">Open unit <span aria-hidden="true">›</span></span></a>';
   }).join('');
-  return '<section class="card"><h4 class="group">Units · 16</h4><p class="sub">Each card names the unit topic and grammar focus.</p><div class="unit-card-grid">' + unitCards + '</div></section>' +
+  return '<section class="card"><h4 class="group">Units · 16</h4><p class="sub">Each unit shows its level range and grammar focus.</p><div class="unit-card-grid">' + unitCards + '</div></section>' +
     '<section class="card"><h4 class="group">Word book · 80 days</h4>' +
     '<p class="sub">20 words a day, 7 to 9 of them new. Today’s words show in the Today tab.</p>' +
     '<ul class="rows">' + DAYS.map(d => '<li><span class="num">' + ar(d.d) + '</span><span class="body"><b>' + d.topic + '</b>' +
@@ -347,9 +441,9 @@ function bookHTML() {
 }
 
 const CEFR_LEVELS = [
-  ['A1', 'Basic user', 'Can understand and use familiar everyday phrases, share simple personal details, and take part in a short exchange when the other person speaks clearly and helps.', '?s=plan&jump=phase1-block', 'Phase 1 · Units 1–16'],
-  ['A2', 'Basic user', 'Can understand common phrases for familiar needs, exchange simple information, and describe their background and immediate surroundings.', '?s=plan&jump=phase1-block', 'Phase 1 · Units 1–16'],
-  ['B1', 'Independent user', 'Can follow the main points on familiar topics, handle many travel situations, and describe experiences or plans in connected language.', '?s=plan&jump=phase1-block', 'Phase 1 · Units 1–16'],
+  ['A1', 'Basic user', 'Can understand and use familiar everyday phrases, share simple personal details, and take part in a short exchange when the other person speaks clearly and helps.', '?s=plan&jump=phase1-block', 'Units at A1'],
+  ['A2', 'Basic user', 'Can understand common phrases for familiar needs, exchange simple information, and describe their background and immediate surroundings.', '?s=plan&jump=phase1-block', 'Units at A2'],
+  ['B1', 'Independent user', 'Can follow the main points on familiar topics, handle many travel situations, and describe experiences or plans in connected language.', '?s=plan&jump=phase1-block', 'Units at B1'],
   ['B2', 'Independent user', 'Can understand complex ideas on concrete and abstract topics, take part in fluent conversation, and explain a viewpoint with detail.', '#block2-status', 'Block 2 · 9 weeks', 'Under construction'],
   ['C1', 'Proficient user', 'Can understand demanding longer texts, communicate fluently for social, academic or work purposes, and write clearly about complex subjects.', '#block4-status', 'Block 4 · 9 weeks', 'Under construction'],
   ['C2', 'Proficient user', 'Can understand almost everything heard or read, combine information into a coherent account, and express subtle differences precisely.', '', '', 'No C2 block yet']
@@ -358,6 +452,7 @@ function levelsHTML() {
   const cefr = CEFR_LEVELS.map(([level, group, canDo, href, block, status]) =>
     '<article class="level-card"><div class="level-card-head"><span class="level-card-code latin">' + level + '</span><span class="level-card-group">' + group + '</span></div>' +
     '<p class="level-card-copy">' + canDo + '</p>' +
+    (['A1','A2','B1','B2'].includes(level) ? '<div class="level-unit-links"><b>Units at this level</b><div>' + Object.keys(UNIT_CEFR).filter(n => UNIT_CEFR[n].includes(level)).map(n => '<a class="mini" href="weeks/w' + n + '/index.html">Unit ' + ar(n) + ' · ' + levelLabel(+n) + '</a>').join('') + '</div></div>' : '') +
     (href ? '<a class="btn level-card-link" href="' + href + '">Open ' + block + (status ? ' · ' + status : '') + ' <span aria-hidden="true">›</span></a>' : '<span class="level-card-status">' + (status || block) + '</span>') + '</article>').join('');
   const bridge = [
     ['B1+', 'Block 1 · Units 17–25', 'Under review', ''],
@@ -365,7 +460,7 @@ function levelsHTML() {
   ].map(([level, block, status, href]) => '<article class="level-card level-card-bridge"><div class="level-card-head"><span class="level-card-code latin">' + level + '</span><span class="level-card-group">Course block · not a CEFR level</span></div>' +
     '<p class="level-card-copy">' + block + '</p>' +
     (href ? '<a class="btn level-card-link" href="' + href + '">Open ' + block + ' · ' + status + ' <span aria-hidden="true">›</span></a>' : '<span class="level-card-status">' + status + '</span>') + '</article>').join('');
-  return '<section class="card hero"><h3>CEFR levels</h3><p class="sub">These “can do” descriptions summarize the CEFR level. They describe the framework, not a promise that this course already covers every level.</p></section>' +
+  return '<section class="card hero"><h3>CEFR levels</h3><p class="sub">These “can do” descriptions summarize the CEFR level. They describe the framework, not a promise that this course already covers every level.</p><p class="note">Unit labels are a topic-based guide, not a universal standard; some topics span more than one level.</p></section>' +
     '<div class="level-card-grid">' + cefr + '</div>' +
     '<section class="card"><h4 class="group">Course blocks between CEFR levels</h4><p class="sub">B1+ and B2+ are course block labels here, not CEFR levels.</p><div class="level-card-grid bridge-grid">' + bridge + '</div></section>' +
     '<section class="card"><h4 class="group">Block status</h4><p class="sub">These are roadmap notes only, not published lessons.</p>' +
@@ -375,7 +470,7 @@ function levelsHTML() {
     '<section class="card level-source"><p class="note">CEFR summaries are paraphrased from the Council of Europe global scale.</p><a class="btn" href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" target="_blank" rel="noopener">Council of Europe · CEFR global scale</a></section>';
 }
 function examHTML() {
-  const rows = WEEKS.map(w => {
+  const rows = WEEKS.slice(0,16).map(w => {
     let score = null;
     try {
       const saved = localStorage.getItem('w' + w.w + '_exam_best');
@@ -384,9 +479,10 @@ function examHTML() {
     const result = score === null ? 'Not taken' : ar(score) + ' / ' + ar(12);
     return '<div class="exam"><span>Unit ' + ar(w.w) + ' · ' + w.unit.en + '</span><span class="d latin">' + result + '</span></div>';
   }).join('');
-  return '<section class="card"><h4 class="group">Unit quiz scores · best score so far</h4>' + rows + '</section>';
+  return '<section class="card" id="unit-quiz-scores"><h4 class="group">Unit quiz scores · best score so far</h4>' + rows + '</section>';
 }
 document.getElementById('s-today').innerHTML = todayHTML();
+  applyUILanguage();
 document.getElementById('s-plan').innerHTML = planHTML();
 document.getElementById('s-levels').innerHTML = levelsHTML();
 document.getElementById('s-video').innerHTML = videoHTML() + '<section class="card">' + pLine('Videos · ' + ar(Math.min(16, seenCount('seen:yt:'))) + ' of ' + ar(16), Math.round(Math.min(16, seenCount('seen:yt:')) / 16 * 100)) + '</section>';
@@ -399,7 +495,7 @@ function yearHTML(){
   const rows = YW.map(w => {
     const badge = w.phase === 1 ? 'Phase 1' : 'Phase 2';
     const sub = w.phase === 1 ? (w.unit || 'Review') : (w.group + ' · B1→C1');
-    const T_WORD = ['Dalilk · 30m','Shadowing · 45m','Word in a story · 30m','Script and check · 30m','Questions out loud · 15m'];
+    const T_WORD = ['Dalilk · 30m','Easy English video · daily · 45m','Word in a story · 30m','Script and check · 30m','Questions out loud · 15m'];
     const T_REV  = ['Week word review · 20m','Grammar · 20m','Shadowing · 30m','Speaking out loud · 15m','Your recording · 10m'];
     const T_P2   = ['Grammar','Words','Lesson and conversation','Skills','Speaking out loud 5 min'];
     const days = w.days.map(dd => {
@@ -414,7 +510,7 @@ function yearHTML(){
     return '<details class="wk"><summary><span class="wn">' + ar(w.n) + '</span>' +
       '<span class="wmain"><b class="latin">' + (w.phase === 1 ? (w.unit || 'Review') : (w.group || 'Review')) + '</b><span class="wsub">' + dLabel(w.start) + ' → ' + dLabel(w.end) + ' · ' + (w.phase === 1 ? 'Phase 1' : 'Phase 2') + '</span></span>' +
       '<span class="wbadge p' + w.phase + '">' + badge + '</span></summary>' +
-      '<ul class="days">' + days + '<li class="day exam"><span class="dn">Exam</span><span class="dd">End of week</span><span class="dt">Short test on the week</span></li></ul></details>';
+      '<ul class="days">' + days + '<li class="day exam"><span class="dn">Unit quiz</span><span class="dd">End of week</span><span class="dt">Short test on the unit</span></li></ul></details>';
   }).join('');
   return '<section class="card hero"><h3>Year · 52 weeks</h3>' +
     '<p>Six working days a week, Friday off. Open any week to see its days and each day\'s tasks; every week ends with a short test.</p>' +
@@ -434,11 +530,18 @@ document.getElementById('s-extras').innerHTML = podcastHTML() + '<div id="year-s
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.getElementById('s-site').innerHTML = siteHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
 document.getElementById('s-book').innerHTML = bookHTML() + '<section class="card">' + pLine('Whole year', yearPct()) + '</section>';
-document.getElementById('s-exam').innerHTML = examHTML() + '<section class="card">' + pLine('Plan completion', yearPct()) + '</section>';
+applyUILanguage();
+document.addEventListener('click', e => {
+  const b = e.target.closest('.podcast-play'); if (!b) return;
+  const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.podId + '?rel=0&playsinline=1&autoplay=1';
+  f.title = b.dataset.podTitle || 'Podcast episode'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'origin';
+  f.className = 'podcast-iframe'; b.replaceWith(f);
+});
+
 const requested = new URLSearchParams(location.search).get('s') || 'today';
 const oldExtra = requested === 'year' || requested === 'pod';
 const section = oldExtra ? 'extras' : requested;
-show(['today','plan','levels','video','extras','site','book','exam'].includes(section) ? section : 'today', new URLSearchParams(location.search).get('jump'));
+show(['today','plan','levels','video','extras','site','book'].includes(section) ? section : 'today', new URLSearchParams(location.search).get('jump'));
 if (requested === 'year' || requested === 'pod') {
   const target = document.getElementById(requested === 'year' ? 'year-section' : 'podcast-section');
   if (target) target.scrollIntoView({block:'start', behavior:'instant'});

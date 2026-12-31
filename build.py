@@ -1,6 +1,13 @@
-import json, io
+import json, io, os, re
 
-d = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
+_data_path = '/workspace/english-site/data.json'
+if os.path.exists(_data_path):
+    d = json.load(open(_data_path, encoding='utf-8'))
+else:
+    _html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html'), encoding='utf-8').read()
+    _marker = 'const DATA = '
+    _start = _html.index(_marker) + len(_marker)
+    d = json.loads(_html[_start:_html.index(';</script>', _start)])
 from tr import fix as _fix
 d=_fix(d)
 for _w in d['weeks']:
@@ -77,7 +84,7 @@ HTML = r'''<!doctype html>
 <div class="wrap">
     <div class="brandrow">
       <h1 class="brand">English<small>Year plan · A1 to C1</small></h1>
-      <div class="today-date" id="dateline"></div>
+      <button type="button" class="ui-lang-toggle" id="ui-lang-toggle" aria-label="Switch interface language">العربية</button><div class="today-date" id="dateline"></div>
     </div>
     <nav id="tabs" aria-label="Site sections"></nav>
   </div>
@@ -92,7 +99,6 @@ HTML = r'''<!doctype html>
   <section class="screen" id="s-extras"></section>
   <section class="screen" id="s-site"></section>
   <section class="screen" id="s-book"></section>
-  <section class="screen" id="s-exam"></section>
   </main>
   <footer>English · 10 Jan to 1 May 2027 · Fridays off</footer>
 </div>
@@ -108,5 +114,5 @@ out = HTML.replace('__DATA__', DATA).replace('__GV__', GV).replace('__YW__', YEA
 APPJS = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'app.tpl.js'), encoding='utf-8').read()
 APPJS = APPJS.replace('__READY__', READY).replace('__GV__', GV).replace('__YW__', YEARWEEKS)
 open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'app.js'), 'w', encoding='utf-8').write(APPJS)
-open('/workspace/gh-site/index.html','w',encoding='utf-8').write(out)
+open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'index.html'),'w',encoding='utf-8').write(out)
 print('written', len(out), 'bytes')

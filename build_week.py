@@ -6,7 +6,14 @@ Week 1 is written in full here; weeks 2..16 get their own content blocks later.
 import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
+_data_path = '/workspace/english-site/data.json'
+if os.path.exists(_data_path):
+    DATA = json.load(open(_data_path, encoding='utf-8'))
+else:
+    _html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    _marker = 'const DATA = '
+    _start = _html.index(_marker) + len(_marker)
+    DATA = json.loads(_html[_start:_html.index(';</script>', _start)])
 VPLAN = json.load(open(os.path.join(ROOT, 'video_plan.json'), encoding='utf-8'))
 from tr import fix as _fix
 try:
@@ -53,9 +60,9 @@ def yg_page(w):
     from urllib.parse import quote
     return 'https://youglish.com/pronounce/%s/english/us?' % quote(w)
 
-def ybtn(w, label='YouGlish'):
-    return ('<button type="button" class="mini" data-src="%s" data-ext="%s" data-title="%s">%s</button>'
-            % (html.escape(yg_embed(w), True), html.escape(yg_page(w), True), html.escape(w, True), label))
+def ybtn(w, label='Say it'):
+    return ('<button type="button" class="mini speak-word" data-word="%s" title="Hear %s" aria-label="Hear %s">%s</button>'
+            % (html.escape(w, True), html.escape(w, True), html.escape(w, True), label))
 
 def words_section():
     out = []
@@ -70,7 +77,7 @@ def words_section():
                 '<span class="wsent latin">%s</span>%s</span>%s</li>'
                 % (html.escape(w['w']), html.escape(w['s']),
                    ('<span class="wgloss">%s</span>' % html.escape(g)) if g else '',
-                   ybtn(w['w'], 'Say it')))
+                   ybtn(w['w'])))
         out.append(
             '<details class="card daybox"%s><summary><span class="dnum">%s</span>'
             '<span class="dname">%s<small class="latin">%s</small></span>'
@@ -424,7 +431,7 @@ def build_week1():
 <section class="screen" id="s-phonics">
   <div class="card hero">
     <h3>Phonics this week · 3 sounds</h3>
-    <p>Every week: 3 sounds from the unit words. Listen to the word in YouGlish and repeat it 3 times out loud.</p>
+    <p>Use 3 sounds from the unit words. Use the speaker button and repeat each word 3 times out loud.</p>
   </div>
 
   <div class="card">
@@ -521,7 +528,8 @@ def build_week1():
   <div class="wrap">
     <div class="top">
       <a class="back" href="/english/">‹ Home</a>
-      <h1 class="brand">Unit 1<small class="latin">The verb be</small></h1>
+      <h1 class="brand">Unit 1<small class="latin">The verb be · <span class="unit-level">A1</span></small></h1>
+      <button type="button" class="ui-lang-toggle" id="ui-lang-toggle" aria-label="Switch interface language">العربية</button>
     </div>
     <nav>
       <button type="button" data-s="grammar" class="on">Grammar</button>
@@ -539,7 +547,7 @@ def build_week1():
 <section class="screen" id="s-words">
   <div class="card hero">
     <h3>Words this week · 100 words</h3>
-    <p>20 words a day for five days. Every word has a ready sentence; press Say it to hear the word in real videos.</p>
+    <p>20 words a day for five days. Each word has a ready sentence; press the speaker to hear it.</p>
   </div>
   {{WORDS}}
 </section>

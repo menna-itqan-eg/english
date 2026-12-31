@@ -138,3 +138,5 @@ nav button.on{background:transparent;border-color:transparent;border-bottom-colo
 .btn{border-color:var(--line);border-radius:9px;background:#fff}
 .btn.solid,.btn[onclick]{}
 h2.big{font-size:19px}
+
+.unit-level{font-weight:700;color:var(--gold-deep)}.ui-lang-toggle{font:inherit;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 9px;background:var(--paper);color:var(--gold-deep);cursor:pointer;white-space:nowrap}.speak-word{min-width:38px;font-size:15px;padding:4px 8px}main[dir="ltr"]{text-align:left}.speak-word[hidden]{display:none}

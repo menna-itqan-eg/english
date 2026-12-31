@@ -1,3 +1,21 @@
+const UNIT_UI_TEXT={'‹ Home':'‹ الرئيسية','Grammar':'القواعد','Words':'الكلمات','Explanation':'الشرح','Exercise':'التدريبات','Lesson':'الدرس','Skills':'المهارات','Phonics':'الأصوات','Unit test':'اختبار الوحدة','Say it':'اسمعي النطق','Words this week · 100 words':'كلمات هذا الأسبوع · ١٠٠ كلمة','20 words a day for five days. Every word has a ready sentence; press Say it to hear the word in real videos.':'٢٠ كلمة يوميًا لمدة خمسة أيام. لكل كلمة جملة جاهزة.','20 words a day for five days. Every word comes with a ready sentence, and new words are marked.':'٢٠ كلمة يوميًا لمدة خمسة أيام. لكل كلمة جملة جاهزة والكلمات الجديدة محددة.','Check the test':'تحققي من الاختبار','Open in tab':'افتحي في صفحة جديدة'};
+const uiToggle=document.getElementById('ui-lang-toggle');
+let uiLang=localStorage.getItem('english-ui-language')==='ar'?'ar':'en';
+function applyUnitUI(){
+ document.documentElement.lang=uiLang==='ar'?'ar':'en';
+ document.querySelector('header').dir=uiLang==='ar'?'rtl':'ltr';
+ document.querySelector('main').dir='ltr';
+ if(uiToggle){uiToggle.textContent=uiLang==='ar'?'English':'العربية';uiToggle.setAttribute('aria-label',uiLang==='ar'?'Switch interface language':'تغيير لغة الواجهة');}
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){
+  if(node.parentElement&&node.parentElement.id==='ui-lang-toggle')continue;
+  if(!Object.prototype.hasOwnProperty.call(node,'__uiOriginal'))node.__uiOriginal=node.nodeValue;
+  const original=node.__uiOriginal,trimmed=original.trim(),translated=uiLang==='ar'?UNIT_UI_TEXT[trimmed]:null;
+  if(translated){const i=original.indexOf(trimmed);node.nodeValue=original.slice(0,i)+translated+original.slice(i+trimmed.length);}else node.nodeValue=original;
+ }
+}
+if(uiToggle)uiToggle.addEventListener('click',()=>{uiLang=uiLang==='ar'?'en':'ar';localStorage.setItem('english-ui-language',uiLang);applyUnitUI();});
+applyUnitUI();
 const tabs=document.querySelectorAll('nav button');
 const screens=document.querySelectorAll('.screen');
 function sectionFor(id){return ({grammar:'explanation',lesson:'exercise',skills:'exercise',phonics:'exercise'})[id]||id;}
@@ -8,6 +26,10 @@ function show(id){
   window.scrollTo({top:0,behavior:'instant'});
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+document.querySelectorAll('.speak-word').forEach(function(b){
+ if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined'){b.hidden=true;return;}
+ b.addEventListener('click',function(){const u=new SpeechSynthesisUtterance(b.dataset.word||'');u.lang='en-US';const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en-GB$/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang;}speechSynthesis.cancel();speechSynthesis.speak(u);});
+});
 const requested=new URLSearchParams(location.search).get('p')||'words';
 const target=sectionFor(requested);
 show(['words','explanation','exercise','exam'].includes(target)?target:'words');

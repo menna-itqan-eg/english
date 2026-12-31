@@ -5,7 +5,14 @@ Content lives in UNITS below; run `python3 build_units.py 2 3 4` to build a batc
 import json, os, sys, html, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = json.load(open('/workspace/english-site/data.json', encoding='utf-8'))
+_data_path = '/workspace/english-site/data.json'
+if os.path.exists(_data_path):
+    DATA = json.load(open(_data_path, encoding='utf-8'))
+else:
+    _html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    _marker = 'const DATA = '
+    _start = _html.index(_marker) + len(_marker)
+    DATA = json.loads(_html[_start:_html.index(';</script>', _start)])
 DAYS = DATA['days']
 VPLAN = json.load(open(os.path.join(ROOT, 'video_plan.json'), encoding='utf-8'))
 from tr import fix as _fix
@@ -22,8 +29,8 @@ def yg_page(w): return 'https://youglish.com/pronounce/%s/english/us?' % quote(w
 def esc(s): return html.escape(s, quote=True)
 
 def ybtn(w, label='Say it'):
-    return ('<button type="button" class="mini" data-src="%s" data-ext="%s" data-title="%s">%s</button>'
-            % (esc(yg_embed(w)), esc(yg_page(w)), esc(w), label))
+    return ('<button type="button" class="mini speak-word" data-word="%s" title="Hear %s" aria-label="Hear %s">%s</button>'
+            % (esc(w), esc(w), esc(w), label))
 
 CSS = open(os.path.join(ROOT, 'unit_css.txt'), encoding='utf-8').read()
 
@@ -59,7 +66,8 @@ PAGE = '''<!doctype html>
   <div class="wrap">
     <div class="top">
       <a class="back" href="/english/">‹ Home</a>
-      <h1 class="brand">__UNIT__<small class="latin">__EN__</small></h1>
+      <h1 class="brand">__UNIT__<small class="latin">__EN__ · <span class="unit-level">__LEVEL__</span></small></h1>
+      <button type="button" class="ui-lang-toggle" id="ui-lang-toggle" aria-label="Switch interface language">العربية</button>
     </div>
     <nav>
       <button type="button" data-s="words" class="on">Words</button>
@@ -105,6 +113,7 @@ def mcq_item(name, question, options, correct, note=''):
 def render(u, n):
     wk = DATA['weeks'][n - 1]
     g = [x for x in VPLAN['grammar'] if x['w'] == n][0]
+    unit_levels = {1:'A1',2:'A1',3:'A1',4:'A1',5:'A2',6:'A1–A2',7:'A1',8:'A1',9:'A2–B1',10:'A2–B1',11:'A1',12:'A2–B1',13:'A1–A2',14:'A2',15:'B1',16:'B1–B2'}
 
     # ---- grammar ----
     def _row(r):
@@ -245,7 +254,7 @@ def render(u, n):
     # ---- phonics ----
     ph = []
     for k, p in enumerate(u['phonics'], 1):
-        words = ' · '.join(p['words'])
+        phonics_words = ' · '.join(p['words'])
         btns = ''.join(ybtn(w) for w in p['words'])
         pairs = ''.join('<span>%s</span>' % esc(x) for x in p.get('pairs', []))
         vid = ''
@@ -256,7 +265,7 @@ def render(u, n):
         ph.append('<div class="card"><h3>%s · the sound <span class="latin">%s</span></h3><p>%s</p>'
                   '<div class="snd"><span class="ip">%s</span><span class="ex">%s</span></div>'
                   '<div class="btnrow">%s</div>%s%s</div>'
-                  % (ar(k), p['ip'], p['hint'], p['ip'], words, btns,
+                  % (ar(k), p['ip'], p['hint'], p['ip'], phonics_words, btns,
                      ('<div class="pair">%s</div>' % pairs) if pairs else '', vid))
     pq = ''.join(mcq_item('p%d' % (k + 1), '<b>%s · %s</b>' % (ar(k + 1), q), o, c)
                  for k, (q, o, c) in enumerate(u['pq']))
@@ -264,7 +273,7 @@ def render(u, n):
 <section class="screen" id="s-phonics">
   <div class="card hero">
     <h3>Phonics this week · 3 sounds</h3>
-    <p>Every week: 3 sounds from the unit words. Listen to the word in YouGlish and repeat it 3 times out loud.</p>
+    <p>Use 3 sounds from the unit words. Tap the speaker button and repeat each word 3 times out loud.</p>
   </div>
   %s
   <div class="card" id="ex6">
@@ -308,6 +317,7 @@ def render(u, n):
                 .replace('__UNIT__', 'Unit ' + ar(n))
                 .replace('__UNIT_N__', ar(n))
                 .replace('__EN__', esc(u['title_en']))
+                .replace('__LEVEL__', unit_levels[n])
                 .replace('__CSS__', CSS)
                 .replace('__EXPLANATION__', explanation)
                 .replace('__WORDS__', words)

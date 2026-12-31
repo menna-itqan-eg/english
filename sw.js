@@ -1,5 +1,10 @@
-const C = 'en-site-v7';
-self.addEventListener('install', () => self.skipWaiting());
+const C = 'en-site-v8';
+self.addEventListener('install', () => {
+  self.skipWaiting();
+  caches.open(C).then(c => Promise.all(
+    ['./manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png']
+      .map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))));
+});
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))

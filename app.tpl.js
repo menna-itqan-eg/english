@@ -54,7 +54,7 @@ const UI_TEXT = {"Start here":"ابدئي من هنا",
 "Watch the day’s video, then repeat the hardest part aloud.":"شاهدي فيديو اليوم ثم كرري أصعب جزء بصوت عالٍ.",
 "Open in tab":"افتحي في صفحة جديدة",
 "Unit quiz":"اختبار الوحدة",
-"Plan completion":"إنجاز الخطة","Open the unit":"افتحي الوحدة","Year plan · A1 to C1":"الخطة السنوية · A1 إلى C1","Word in a story":"كلمة في قصة","From the minute you stopped at.":"كمّلي من الدقيقة التي توقفتِ عندها.","Watch the week’s clip and repeat aloud. Review the hardest part for 5 min.":"شاهدي مقطع الأسبوع وكرريه بصوت عالٍ، ثم راجعي أصعب جزء ٥ دقائق.","5 words from the story, each one in YouGlish.":"اختاري ٥ كلمات من القصة وابحثي عن كل واحدة.","5 sentences in your notebook, read them out loud.":"اكتبي ٥ جمل في دفترك واقرئيها بصوت عالٍ.","5 questions, record your answers.":"اكتبي ٥ أسئلة وسجّلي إجاباتك.","and that is today":"وهذه مهام اليوم","All the words for today":"كل كلمات اليوم","New":"جديدة","Review":"مراجعة","Topic":"الموضوع","Today’s tasks":"مهام اليوم","Week review":"مراجعة الأسبوع","Rest · no tasks":"راحة · لا توجد مهام","Sun":"الأحد","Mon":"الاثنين","Tue":"الثلاثاء","Wed":"الأربعاء","Thu":"الخميس","Fri":"الجمعة","Sat":"السبت"};
+"Plan completion":"إنجاز الخطة","Open the unit":"افتحي الوحدة","Year plan · A1 to C1":"الخطة السنوية · A1 إلى C1","Word in a story":"كلمة في قصة","From the minute you stopped at.":"كمّلي من الدقيقة التي توقفتِ عندها.","Watch the week’s clip and repeat aloud. Review the hardest part for 5 min.":"شاهدي مقطع الأسبوع وكرريه بصوت عالٍ، ثم راجعي أصعب جزء ٥ دقائق.","5 words from the story, each one in YouGlish.":"اختاري ٥ كلمات من القصة وابحثي عن كل واحدة.","5 sentences in your notebook, read them out loud.":"اكتبي ٥ جمل في دفترك واقرئيها بصوت عالٍ.","5 questions, record your answers.":"اكتبي ٥ أسئلة وسجّلي إجاباتك.","and that is today":"وهذه مهام اليوم","All the words for today":"كل كلمات اليوم","New":"جديدة","Review":"مراجعة","Topic":"الموضوع","Today’s tasks":"مهام اليوم","Week review":"مراجعة الأسبوع","Rest · no tasks":"راحة · لا توجد مهام","English · 10 Jan to 1 May 2027 · Fridays off":"الإنجليزي · ١٠ يناير إلى ١ مايو ٢٠٢٧ · الجمعة إجازة","Sun":"الأحد","Mon":"الاثنين","Tue":"الثلاثاء","Wed":"الأربعاء","Thu":"الخميس","Fri":"الجمعة","Sat":"السبت"};
 const uiToggle = document.getElementById('ui-lang-toggle');
 let uiLang = localStorage.getItem('english-ui-language') === 'ar' ? 'ar' : 'en';
 function applyUILanguage() {
@@ -72,7 +72,11 @@ function applyUILanguage() {
       const n = trimmed.match(/^Unit (\d+)$/);
       const words = trimmed.match(/^Words for today · (\d+)$/);
       const day = trimmed.match(/^Day (\d+) of (\d+)$/);
-      const pct = trimmed.match(/^(\d+)% of the year$/);
+      const pct = trimmed.match(/^([0-9\u0660-\u0669]+)% of the year$/);
+      const prePlan = trimmed.match(/^Plan not started · ([0-9\u0660-\u0669]+) days to go$/);
+      const startsOn = trimmed.match(/^Starts ([0-9\u0660-\u0669]+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/);
+      const dayOf = trimmed.match(/^Day ([0-9\u0660-\u0669]+) of ([0-9\u0660-\u0669]+)$/);
+      const dateYear = trimmed.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · ([0-9\u0660-\u0669]+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) ([0-9\u0660-\u0669]{4})$/);
       const date = trimmed.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/);
       const today = trimmed.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) · day (\d+) of (\d+)$/i);
       const month = {Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
@@ -81,6 +85,10 @@ function applyUILanguage() {
       else if (words) translated = 'كلمات اليوم · ' + nums(words[1]);
       else if (day) translated = 'اليوم ' + nums(day[1]) + ' من ' + nums(day[2]);
       else if (pct) translated = nums(pct[1]) + '٪ من السنة';
+      else if (prePlan) translated = 'لم تبدأ الخطة بعد · باقي ' + nums(prePlan[1]) + ' يوم';
+      else if (startsOn) translated = 'تبدأ ' + nums(startsOn[1]) + ' ' + month[startsOn[2]];
+      else if (dayOf) translated = 'اليوم ' + dayOf[1] + ' من ' + dayOf[2];
+      else if (dateYear) translated = UI_TEXT[dateYear[1]] + ' · ' + nums(dateYear[2]) + ' ' + month[dateYear[3]] + ' ' + nums(dateYear[4]);
       else if (date) translated = UI_TEXT[date[1]] + ' · ' + nums(date[2]) + ' ' + month[date[3]];
       else if (today) translated = UI_TEXT[today[1]] + ' ' + nums(today[2]) + ' ' + month[today[3]] + ' · اليوم ' + nums(today[4]) + ' من ' + nums(today[5]);
       else if (trimmed.startsWith('Questions · ')) translated = 'أسئلة · ' + trimmed.slice(12);
